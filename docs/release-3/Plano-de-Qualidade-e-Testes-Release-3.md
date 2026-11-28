@@ -1,0 +1,145 @@
+# Plano de Qualidade e Testes — Release 3
+
+## GameKeys \| Release 3 \| Sprint 4 (recorte desta versão) e Sprint 5 \| QA: Pedro Lucas Vaz de Andrade \| Versão 0.1 — 28/11/2026
+
+Situação: **rascunho para a Planning de 01/12/2026**. Nenhum resultado da R3 foi medido. Resultados, aceites do PO e marcações da DoD só entram com evidência (data, commit, ambiente, link). Resultados da R2 aparecem apenas como linha de base e não contam como entrega da R3. A versão oficial deste plano é o documento do Drive [GameKeys - Plano de Qualidade e Testes da Release 3](https://docs.google.com/document/d/1mDdxtrJHCuWBl0R0OGmVV3VwQGZiLs9ScUxhb2EYeUE/edit); esta cópia segue as mesmas nove seções do modelo. Card: [GK-155](https://pedrolucas0721.atlassian.net/browse/GK-155) (subtarefas GK-187 e GK-188).
+
+# 1\. Objetivo, papéis e escopo
+
+**Objetivo de qualidade da Sprint 4:** comprovar que o cliente vê **somente** os próprios pedidos e chaves, que a área administrativa responde apenas ao perfil administrador, que o cancelamento de pedido não pago devolve o estoque sem inconsistência e que a busca funciona sem diferenciar maiúsculas e acentos — tudo sem regressão do fluxo de compra da R2.
+
+Sprint Goal (Jira, Sprint 4, id 39): *"O cliente encontra jogos, consulta suas chaves e pedidos e cancela pedidos não pagos, com seus dados protegidos e acesso controlado por perfil."*
+
+**Papéis na R3:** QA — Pedro (plano, matriz, execução, evidências, bugs, parecer). PO e DevOps — Rodrigo (aceite de negócio, CI, homologação). SM — Wagner (impedimentos, riscos de processo, acompanhamento da DoD).
+
+**Regra de independência (GK-155, cenário 3):** quem implementa não valida a própria entrega. Como o QA também implementa nesta sprint, a validação fica assim:
+
+| Entrega | Implementa | Validação independente | Aceite |
+|---|---|---|---|
+| GK-17 Biblioteca de chaves | Pedro (GK-170, GK-171) | Wagner (GK-172) | Rodrigo |
+| GK-49 Isolamento dos dados | Pedro (GK-173) | Wagner (GK-174) | Rodrigo |
+| GK-70 Driver acesso cruzado | Protocolo: Wagner (GK-162) | Execução: Pedro (GK-163) — revisão das evidências por Wagner | Rodrigo |
+| GK-23 Histórico de pedidos | Wagner (GK-156, GK-157) | Pedro (GK-158) | Rodrigo |
+| GK-19 Acesso por perfil | Wagner (GK-159, GK-160) | Pedro (GK-161) | Rodrigo |
+| GK-18 Cancelar pedido não pago | Rodrigo (GK-164, GK-165) | Pedro (GK-166) | Rodrigo, com evidência independente do QA |
+| GK-20 Busca e filtros | Rodrigo (GK-167, GK-168) | Pedro (GK-169) | Rodrigo, com evidência independente do QA |
+| GK-75 Driver compra sem ajuda | Sessões: Pedro (GK-175) | Consolidação e revisão: Rodrigo (GK-176) | Rodrigo |
+
+**Escopo da Sprint 4 (01 a 10/12/2026, 32 pontos autorizados em 27/11, a ratificar na Planning):** GK-49 (2), GK-70 (3), GK-17 (3), GK-23 (2), GK-18 (3), GK-75 (3), GK-19 (3), GK-20 (5) e os cards de gestão GK-150 a GK-155 (8).
+
+**Fora da Sprint 4:** GK-50, GK-21, GK-22, GK-51, GK-74 (administração e lote de chaves, Sprint 5) e GK-52 (requisito de referência; recebe rastreabilidade das sessões da GK-75 sem pontuação duplicada).
+
+# 2\. Metas da planilha oficial e forma de comprovar
+
+Metas Q-01 a Q-15 conforme a planilha [Plano de Qualidade](https://docs.google.com/spreadsheets/d/1oFIoArPRYugK9tnwQFsLC75rlv7r4TiK/edit). A coluna "Base R2" é histórica; a R3 mede de novo no recorte correto.
+
+| ID | Meta | Base R2 (histórico) | Como comprovar na Sprint 4 |
+|---|---|---|---|
+| Q-01 Senhas protegidas | 100% | Atendido; testes de hash verdes no CI | Regressão: `test_driver_senha_hash.py` e `test_sigilo_conexoes.py` verdes no CI da main; nenhuma rota nova (biblioteca, histórico, admin) devolve `senha_hash` |
+| Q-02 Controle de acesso | 100% das rotas | Token ausente/inválido/expirado cobertos; perfil errado pendente (rotas admin) | Matriz rota × perfil (visitante, cliente A, cliente B, administrador) em **todas** as rotas novas: QA-R3-005, 009, 012, 017 a 024. Rotas de cadastro admin (GK-50) ficam para a Sprint 5 |
+| Q-03 Chave única por pedido | 0 duplicações | 100×20 = 2.000 tentativas, 0 chaves repetidas (CI a cada push) | Manter o teste GK-129 verde; após o cancelamento (GK-18) rodar `backend/qa/sql/chave_em_mais_de_um_pedido.sql` e a disputa pagar × cancelar (QA-R3-015) |
+| Q-04 Tratamento de erros | 100% dos fluxos | Checkout com rollback testado | Cancelamento com falha forçada antes do commit: pedido, itens e chaves voltam ao estado anterior (QA-R3-014) |
+| Q-05 Usabilidade compra | ≥ 4/5 em ≤ 5 min | 5/5, média 186,6 s (24/11, GK-144) | Cinco **novos** participantes, tarefa inclui achar a chave na biblioteca (GK-75; protocolo no pré-relatório) |
+| Q-06 Mensagens claras | 100% | 44/44 (R2) | Telas novas: biblioteca vazia, histórico vazio, cancelamento recusado, acesso negado, busca sem resultado e API indisponível em português (QA-R3-034) |
+| Q-07 Bugs críticos/altos | 0 no fechamento | 0 abertos em 26/11 | Filtro Jira: `project = GK AND issuetype = Bug AND labels in (severidade-critica, severidade-alta) AND statusCategory != Done` |
+| Q-08 Casos executados | 100% | — | Aba "Testes QA" da planilha de acompanhamento R3: todos os casos com status final e evidência |
+| Q-09 Critérios Gherkin | 100% | — | Conferência DoR na Planning (seção 8): GK-20 sem filtros definidos e GK-18 sem regra de repetição de cancelamento |
+| Q-10 Mudanças no escopo | ≤ 20% | — | Histórico da **Sprint 4** no Jira (a planilha do Drive ainda diz "Sprint 2": corrigir) |
+| Q-11 Revisão de código | 100% dos PRs | 32/32 revisados (corte 26/11) | Aprovação formal (APPROVED) de outro integrante em cada PR mesclado na janela da Sprint 4 |
+| Q-12 Estabilidade CI main | ≥ 90% | 96,88% | Execuções do workflow `ci.yml` na main entre 01/12 e 10/12 |
+| Q-13 Previsibilidade | ≤ 20% desvio | 28 pts concluídos na Sprint 3 | SP planejados × concluídos da Sprint 4 (SM) |
+| Q-14 Erros Ruff na main | 0 | 0 | Passos `ruff check .` e `ruff format --check .` do job backend |
+| Q-15 README e docs | 100% checklist | — | README com links R3, `docs/release-3/`, contratos de API das rotas novas, Drive e Jira coerentes |
+
+# 3\. Matriz de testes e rastreabilidade (QA)
+
+Status válidos: PLANEJADO, BLOQUEADO, EXECUTADO/APROVADO, EXECUTADO/FALHOU, NÃO APLICÁVEL. Só marcar EXECUTADO depois de conferir comando ou gravação, resultado, commit e URL da evidência. A matriz completa (cenário, resultado esperado, dados, ambiente) está na aba "Testes QA" de [Acompanhamento-QA-R3.xlsx](Acompanhamento-QA-R3.xlsx).
+
+**Dados isolados:** banco `gamekeys_teste` do CI ou banco local descartável. Massa mínima: cliente A e cliente B, cada um com um pedido pago (com chave entregue) e um aguardando pagamento; cliente C sem pedidos; um administrador **ativo** criado pela fixture (o administrador da carga de demonstração está inativo e com hash fictício, não serve para teste). Nada destrutivo na homologação compartilhada.
+
+| Caso | História | Resumo | Tipo | Valida |
+|---|---|---|---|---|
+| QA-R3-001 a 005 | GK-17 | Chaves por jogo, copiar código, biblioteca vazia com convite ao catálogo, pedido não pago sem código, sem token = 401 | API + UI | Wagner |
+| QA-R3-006 a 009 | GK-23 | Ordem do mais recente ao mais antigo com status e total, histórico vazio, pedido de outro cliente = 404, sem token/perfil indevido | API + UI | Pedro |
+| QA-R3-010 a 016 | GK-18 | Cancelar não pago (status e estoque), recusar pago, pedido de outro cliente, cancelar duas vezes, rollback, disputa pagar × cancelar, histórico de status | API + banco | Pedro |
+| QA-R3-017 a 021 | GK-19 | Admin acessa, cliente negado, visitante negado, token adulterado/expirado, URL direta da área admin no front | API + UI | Pedro |
+| QA-R3-022 a 024 | GK-49 / GK-70 | Acesso cruzado A↔B em todas as rotas de cliente (404 em 100%, 0 dados alheios), troca de id na URL, parâmetro de cliente injetado | API + exploratório | Wagner (GK-49) / execução Pedro, revisão Wagner (GK-70) |
+| QA-R3-025 a 029 | GK-20 | Busca sem maiúsculas/acentos, sem resultado, filtros (bloqueado até definição do PO), `%`, `_` e aspas tratados como texto, busca com paginação | API + UI | Pedro |
+| QA-R3-030 | GK-75 | Cinco sessões, ≥ 4/5 em ≤ 300 s sem ajuda, incluindo achar a chave na biblioteca | Usabilidade | Pedro executa, Rodrigo consolida |
+| QA-R3-031 a 034 | Regressão / Q-06 | Suíte backend + Cypress + integração, Q-03 100×20, smoke da homologação, mensagens em português nas telas novas | CI + manual | Pedro |
+
+# 4\. Riscos prioritários e providências
+
+Fórmula da planilha oficial: **Risco = (6 − P) × S**. 1–5 verde (Monitorar/Prevenir), 6–12 amarelo (Mitigar/Prevenir), 15–25 vermelho (Evitar). Os nove riscos oficiais vêm da [Análise de Riscos baseada em defeitos](https://docs.google.com/spreadsheets/d/1-V-hE9YR3ZEPaU3jr15yCcHHMzlV64ej/edit); RQ-03 é **proposta do QA** e só entra na planilha oficial após aprovação da equipe.
+
+| ID | Risco | P | S | Risco | Estratégia | Providência na Sprint 4 |
+|---|---|---|---|---|---|---|
+| RQ-01 (Segurança, Wagner I2, "Mais") | Cliente ver chaves ou pedidos de outro | 3 | 5 | 15 | Evitar | Filtro pelo dono do token em toda consulta (GK-49), protocolo 404 A↔B (GK-70), casos 022 a 024 |
+| RQ-02 (Segurança, Rodrigo I3, "Mais tarde") | Token vencido aceito ou cliente entrando na área admin | 3 | 4 | 12 | Mitigar | Verificação única de perfil (GK-19) com teste por rota; casos 017 a 021 |
+| RQ-03 (Confiabilidade, proposta QA, "Reverso") | Cancelamento não devolver a chave, devolver chave de pedido pago ou disputar com o pagamento | 3 | 4 | 12 | Mitigar | Cancelamento transacional com bloqueio do pedido (GK-18); casos 010 a 016 |
+| RQ-04 (Confiabilidade, Pedro I1, "Mais") | Mesma chave para dois clientes | 2 | 5 | 20 | Evitar (mitigado na R2) | Manter 100×20 no CI e repetir a consulta SQL depois do cancelamento |
+| RQ-05 (Usabilidade, Pedro I1, "Menos") | Cliente não achar a chave depois da compra | 3 | 3 | 9 | Mitigar | Sessões GK-75 com tarefa "encontre sua chave" |
+| RQ-06 (Usabilidade, Rodrigo I3, "Nenhum") | Telas novas em branco quando a API falha | 2 | 3 | 12 | Mitigar | Aplicar o padrão de três estados da GK-48 em biblioteca, histórico e busca |
+
+**Riscos de processo (registrar com o SM, fora da planilha de defeitos):**
+
+- **Independência do QA:** Pedro implementa GK-17 e GK-49 e executa a GK-163. Mitigação: validação independente de Wagner (GK-172, GK-174) e revisão das evidências da GK-163 por Wagner antes do aceite.
+- **Prazo da GK-75:** as sessões dependem da biblioteca integrada. Se a GK-17 não estiver em homologação até 07/12, as sessões caem para 09/12 ou passam para a Sprint 5, com registro explícito.
+- **DoR incompleta:** "Dependências identificadas" está desmarcada em todas as US da sprint; GK-20 ainda sem filtros definidos; GK-155 com DoR inteira desmarcada.
+
+# 5\. Conferência da DoD pelo QA
+
+DoD de referência: [DoD Sprint e Release](https://docs.google.com/spreadsheets/d/1Mr-6oT0po8POyaRGD75hCEQjqA-TzI4Q/edit) (versão 2.0 da R2, critérios preservados).
+
+**Por história:** critérios de aceite com evidência; testes escritos e passando, com regressão do que foi afetado; CI verde no commit integrado; PR com aprovação de outra pessoa; contrato de API atualizado em `docs/tecnico/api/`; homologação quando exigida; aceite do PO registrado no Jira. Nenhuma caixa marcada por promessa ou por resultado de outra versão.
+
+**Sprint 4:** objetivo da sprint atendido ou parcial com justificativa; itens concluídos com DoD; bugs com severidade e plano; regressão; riscos RQ-01 a RQ-03 atualizados; Q-02, Q-03, Q-06, Q-08, Q-11, Q-12 e Q-14 com valor medido; Jira e atas reais. SM organiza o fechamento, QA entrega o parecer, PO aceita ou recusa.
+
+# 6\. Modelo curto de bug e parecer de QA
+
+**BUG** — título `[BUG] ...`; US relacionada; release e sprint; ambiente e commit; severidade (Crítica, Alta, Média, Baixa); passos; esperado; obtido; evidência; responsável; resultado do reteste. Labels `bug`, `release-3`, `sprint-4`, `severidade-*`. Bug crítico bloqueia a Review e é corrigido no mesmo dia.
+
+**Parecer no PR:** "Revisei [escopo]. Conferi [casos QA-R3-xxx, CI run nº]. [Aprovado para integração / Ajustes solicitados]. Pendente: [ambiente, UI, cenário ou aceite]." A aprovação formal é dada em *Review changes*; comentário isolado não conta para Q-11.
+
+**Parecer no Jira:** "GK-NN: casos QA-R3-xxx a yyy executados no commit `abc1234` em [ambiente]; [n/n] aprovados; evidência [link]. Pendente: [...]." O aceite de negócio é do PO e fica em comentário separado.
+
+# 7\. Evidências e pendências (corte de 28/11/2026)
+
+- Nenhum caso da R3 executado; todos PLANEJADO ou BLOQUEADO.
+- Hoje a API tem apenas `GET /pedidos/{id}` e `POST /pedidos/{id}/pagamento` para pedidos (404 para pedido de outro cliente, 403 para perfil diferente de cliente). Biblioteca, listagem de pedidos, cancelamento, busca e área administrativa ainda não existem.
+- O banco já prevê o status `cancelado` em `vendas.pedidos` e o histórico de status (`0006_historico_status_pedido.sql`).
+- Modelos da R3 no Drive (Plano de Qualidade e Testes, Acompanhamento QA R3) foram criados por Wagner em 27/11 e estão **sem permissão de edição para o QA**: pedir acesso de editor na Planning.
+- A planilha de acompanhamento do Drive cita "Histórico Sprint 2 Jira" na Q-10; corrigir para Sprint 4.
+
+# 8\. Cronograma de trabalho e ponto de controle
+
+| Data | Atividade de QA |
+|---|---|
+| 01/12 (ter) — Planning | Apresentar este plano; levar os pontos de DoR abaixo; confirmar validadores; pedir acesso de edição aos modelos do Drive |
+| 02/12 (qua) | Publicar plano e planilha no Drive; comentar nas subtarefas de validação (GK-158, 161, 166, 169) os casos de cada uma; preparar fixtures de dados isolados |
+| 03 a 05/12 | Validar entregas conforme chegam aos PRs; parecer formal em cada PR |
+| 07/12 (seg) — ponto de controle | Situação da matriz, Q-12 parcial, bugs abertos; confirmar GK-17 em homologação para as sessões |
+| 08/12 (ter) | Sessões GK-75 (cinco participantes novos); acesso cruzado GK-163 na versão integrada |
+| 09/12 (qua) | Regressão completa, consolidação dos indicadores, transformar o pré-relatório em relatório da Sprint 4 |
+| 10/12 (qui) — Review | Parecer de QA, evidências e pendências reais; nada declarado sem prova |
+
+**Pontos de DoR para a Planning (QA):**
+
+1. **GK-20:** PO define quais filtros (gênero, plataforma, faixa de preço) e como se combinam. Sem isso, QA-R3-027 fica BLOQUEADO e a história não cumpre "critérios testáveis".
+2. **GK-18:** definir a resposta de cancelar um pedido já cancelado (repetir devolve o mesmo pedido, como no pagamento, ou 409) e se o cancelamento usa `POST /pedidos/{id}/cancelamento`.
+3. **GK-23 / GK-49 / GK-70:** padronizar a recusa de acesso cruzado em **404** ("não encontrado", sem revelar existência), como no driver e na rota atual. O critério da GK-23 diz "acesso negado"; alinhar a redação.
+4. **GK-19:** confirmar se visitante recebe 401 e cliente 403, e se o front bloqueia a URL direta, não só esconde o menu.
+5. **GK-49:** ratificar os 2 pontos na Planning Poker.
+6. Marcar "Dependências identificadas" em cada US só depois de conferir na reunião.
+
+# 9\. Fontes e links oficiais
+
+- Plano de Qualidade e Testes R3 (Drive, oficial): https://docs.google.com/document/d/1mDdxtrJHCuWBl0R0OGmVV3VwQGZiLs9ScUxhb2EYeUE/edit
+- Acompanhamento QA R3 (Drive): https://docs.google.com/spreadsheets/d/14KzBixl4VSOzBkbSITEfVc2ihrQ2HK34rmzvcPPHFSg/edit — cópia pré-preenchida: [Acompanhamento-QA-R3.xlsx](Acompanhamento-QA-R3.xlsx)
+- Pré-relatório de QA da Sprint 4: [sprint-4/testes/Pre-Relatorio-QA-Sprint-4.md](sprint-4/testes/Pre-Relatorio-QA-Sprint-4.md)
+- Plano da Release 3 (Drive): https://docs.google.com/document/d/1UIElHLsm6CaOhSQMNL3ZmI_nx5MZmNiZEdSxKgUqCdA/edit
+- Plano de Qualidade (Q-01 a Q-15): https://docs.google.com/spreadsheets/d/1oFIoArPRYugK9tnwQFsLC75rlv7r4TiK/edit
+- Análise de Riscos baseada em defeitos: https://docs.google.com/spreadsheets/d/1-V-hE9YR3ZEPaU3jr15yCcHHMzlV64ej/edit
+- DoD Sprint e Release: https://docs.google.com/spreadsheets/d/1Mr-6oT0po8POyaRGD75hCEQjqA-TzI4Q/edit
+- Plano de Qualidade e Testes R2 (modelo): [../release-2/Plano-de-Qualidade-e-Testes-Release-2.md](../release-2/Plano-de-Qualidade-e-Testes-Release-2.md)
+- Jira GK-155: https://pedrolucas0721.atlassian.net/browse/GK-155 \| Sprint 4: `project = GK AND sprint = 39 ORDER BY key`
