@@ -140,5 +140,4 @@ DoD de referência: [DoD Sprint e Release](https://docs.google.com/spreadsheets/
 - Plano de Qualidade (Q-01 a Q-15): https://docs.google.com/spreadsheets/d/1oFIoArPRYugK9tnwQFsLC75rlv7r4TiK/edit
 - Análise de Riscos baseada em defeitos: https://docs.google.com/spreadsheets/d/1-V-hE9YR3ZEPaU3jr15yCcHHMzlV64ej/edit
 - DoD Sprint e Release: https://docs.google.com/spreadsheets/d/1Mr-6oT0po8POyaRGD75hCEQjqA-TzI4Q/edit
-- Plano de Qualidade e Testes R2 (modelo): [../release-2/Plano-de-Qualidade-e-Testes-Release-2.md](../release-2/Plano-de-Qualidade-e-Testes-Release-2.md)
 - Jira GK-155: https://pedrolucas0721.atlassian.net/browse/GK-155 \| Sprint 4: `project = GK AND sprint = 39 ORDER BY key`
