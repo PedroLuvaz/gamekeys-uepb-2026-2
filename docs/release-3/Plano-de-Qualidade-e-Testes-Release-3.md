@@ -68,18 +68,17 @@ Status válidos: PLANEJADO, BLOQUEADO, EXECUTADO/APROVADO, EXECUTADO/FALHOU, NÃ
 | QA-R3-030 | GK-75 | Cinco sessões, ≥ 4/5 em ≤ 300 s sem ajuda, incluindo achar a chave na biblioteca | Usabilidade | Pedro executa, Rodrigo consolida |
 | QA-R3-031 a 034 | Regressão / Q-06 | Suíte backend + Cypress + integração, Q-03 100×20, smoke da homologação, mensagens em português nas telas novas | CI + manual | Pedro |
 
-# 4\. Riscos prioritários e providências
+# 4\. Riscos da Release 3 e como vamos tratar
 
-Fórmula da planilha oficial: **Risco = (6 − P) × S**. 1–5 verde (Monitorar/Prevenir), 6–12 amarelo (Mitigar/Prevenir), 15–25 vermelho (Evitar). Os nove riscos oficiais vêm da [Análise de Riscos baseada em defeitos](https://docs.google.com/spreadsheets/d/1-V-hE9YR3ZEPaU3jr15yCcHHMzlV64ej/edit); RQ-03 é **proposta do QA** e só entra na planilha oficial após aprovação da equipe.
+Somente os riscos cuja providência está na Release 3. Os riscos já tratados em releases anteriores ficam apenas na regressão (casos QA-R3-031 a 033). Fórmula da [Análise de Riscos baseada em defeitos](https://docs.google.com/spreadsheets/d/1-V-hE9YR3ZEPaU3jr15yCcHHMzlV64ej/edit): **Risco = (6 − P) × S**; 6–12 Mitigar, 15–25 Evitar. RQ-03 é **proposta do QA** e depende de aprovação da equipe.
 
-| ID | Risco | P | S | Risco | Estratégia | Providência na Sprint 4 |
-|---|---|---|---|---|---|---|
-| RQ-01 (Segurança, Wagner I2, "Mais") | Cliente ver chaves ou pedidos de outro | 3 | 5 | 15 | Evitar | Filtro pelo dono do token em toda consulta (GK-49), protocolo 404 A↔B (GK-70), casos 022 a 024 |
-| RQ-02 (Segurança, Rodrigo I3, "Mais tarde") | Token vencido aceito ou cliente entrando na área admin | 3 | 4 | 12 | Mitigar | Verificação única de perfil (GK-19) com teste por rota; casos 017 a 021 |
-| RQ-03 (Confiabilidade, proposta QA, "Reverso") | Cancelamento não devolver a chave, devolver chave de pedido pago ou disputar com o pagamento | 3 | 4 | 12 | Mitigar | Cancelamento transacional com bloqueio do pedido (GK-18); casos 010 a 016 |
-| RQ-04 (Confiabilidade, Pedro I1, "Mais") | Mesma chave para dois clientes | 2 | 5 | 20 | Evitar (mitigado na R2) | Manter 100×20 no CI e repetir a consulta SQL depois do cancelamento |
-| RQ-05 (Usabilidade, Pedro I1, "Menos") | Cliente não achar a chave depois da compra | 3 | 3 | 9 | Mitigar | Sessões GK-75 com tarefa "encontre sua chave" |
-| RQ-06 (Usabilidade, Rodrigo I3, "Nenhum") | Telas novas em branco quando a API falha | 2 | 3 | 12 | Mitigar | Aplicar o padrão de três estados da GK-48 em biblioteca, histórico e busca |
+| ID | Atributo (dono, palavra guia) | Defeito | P | S | Risco | Estratégia | Como vamos tratar | Sprint | Cards | Casos |
+|---|---|---|---|---|---|---|---|---|---|---|
+| RQ-01 | Segurança (Wagner I2, "Mais") | Cliente ver chaves ou pedidos de outro cliente | 3 | 5 | 15 | Evitar | Filtrar toda consulta de pedido e chave pelo dono do token no servidor, não só na tela; responder 404 sem revelar que o dado existe; protocolo com os clientes A e B rodando no CI a cada push | 4 | GK-49, GK-17, GK-23, GK-70 | 001, 004, 008, 022 a 024 |
+| RQ-02 | Segurança (Rodrigo I3, "Mais tarde") | Token vencido aceito ou cliente entrando em função de administrador | 3 | 4 | 12 | Mitigar | Uma única verificação de token e perfil para toda rota protegida; teste por rota sem token, com token vencido ou adulterado e com perfil errado. Sprint 4: área administrativa. Sprint 5: rotas de cadastro de jogos e chaves | 4 e 5 | GK-19; GK-50, GK-21, GK-22 | 017 a 021 (Sprint 4) |
+| RQ-03 | Confiabilidade (proposta do QA, "Reverso") | Cancelamento não devolver a chave, devolver chave de pedido pago ou disputar com o pagamento | 3 | 4 | 12 | Mitigar | Cancelar só pedido aguardando pagamento, numa transação com bloqueio do pedido; chaves voltam a disponível e a mudança entra no histórico de status; testes de rollback, de disputa pagar × cancelar e consulta SQL de chave duplicada | 4 | GK-18 | 010 a 016 |
+| RQ-04 | Confiabilidade (Rodrigo I3, "Parte de") | Só parte de um lote de chaves ser gravado quando uma linha tem erro ou chave repetida | 3 | 3 | 9 | Mitigar | Cadastro em lote numa transação única, tudo ou nada, validando duplicadas antes de gravar; teste com chave repetida no meio do lote, contando as chaves antes e depois | 5 | GK-22, GK-51, GK-74 | definir na Planning da Sprint 5 |
+| RQ-05 | Usabilidade (Pedro I1, "Menos") | Cliente não concluir a compra ou não achar a chave depois | 3 | 3 | 9 | Mitigar | Cinco sessões com participantes que nunca usaram o sistema, com a tarefa "compre um jogo e mostre sua chave"; cada travamento vira US ou bug de ajuste | 4 | GK-75 (rastreia GK-52), GK-17 | 030 |
 
 **Riscos de processo (registrar com o SM, fora da planilha de defeitos):**
 
