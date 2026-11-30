@@ -85,11 +85,10 @@ Regras do protocolo: participantes diferentes dos cinco da R2; ambiente e commit
 | ID | Risco | Situação no início | Situação no fechamento | Evidência |
 |---|---|---|---|---|
 | RQ-01 | Acesso cruzado a pedidos e chaves | Aberto (15, Evitar) | a preencher | — |
-| RQ-02 | Perfil indevido na área admin | Parcial (12, Mitigar) | a preencher | — |
-| RQ-03 | Cancelamento inconsistente (proposta QA) | Novo (12, Mitigar) | a preencher | — |
-| RQ-04 | Chave duplicada | Mitigado na R2 (20) | a preencher | — |
-| RQ-05 | Cliente não acha a chave | Aberto (9, Mitigar) | a preencher | — |
-| RQ-06 | Telas novas sem estado de erro | Aberto (12, Mitigar) | a preencher | — |
+| RQ-02 | Perfil indevido em função de administrador | Parcial (12, Mitigar) | a preencher (área admin; rotas de cadastro na Sprint 5) | — |
+| RQ-03 | Cancelamento inconsistente (proposta do QA) | Novo (12, Mitigar) | a preencher | — |
+| RQ-04 | Lote de chaves gravado pela metade | Aberto (9, Mitigar) | Fora da Sprint 4 (tratado na Sprint 5) | — |
+| RQ-05 | Cliente não conclui a compra ou não acha a chave | Aberto (9, Mitigar) | a preencher | — |
 
 ## 7\. Parecer de QA
 
