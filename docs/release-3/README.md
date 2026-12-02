@@ -2,7 +2,7 @@
 
 Modelos criados em 27/11/2026 a partir dos documentos da Release 2 e da Sprint 3. Mantêm a estrutura de seções e tabelas; resultados, presenças, aceites e decisões devem ser registrados durante o trabalho, com evidências.
 
-A versão de trabalho é a do [Google Drive — Release 3](https://drive.google.com/drive/folders/1oHkpLxIkcZD1gFPe6j438dS8p6hzlz0B). As cópias deste diretório representam o modelo inicial e devem ser sincronizadas após o preenchimento, seguindo o fluxo de PR do projeto.
+A versão de trabalho é a do [Google Drive — Release 3](https://drive.google.com/drive/folders/1oHkpLxIkcZD1gFPe6j438dS8p6hzlz0B). As cópias devem ser sincronizadas após o preenchimento, seguindo o fluxo de PR do projeto. A Ata da Planning da Sprint 4 recebeu em 02/12/2026 a confirmação do escopo de 32 pontos e da disponibilidade flexível, sem horas fixadas. Os demais arquivos preservam seus modelos para atualização durante a execução.
 
 ## Documentos e responsáveis
 
@@ -37,4 +37,4 @@ Os modelos de protocolo dos drivers estão em [GK-70 — isolamento](sprint-4/te
 - [Sprint 5 no Drive](https://drive.google.com/drive/folders/1oVCDWW1cuWwKn5j5KKDoTU6oa6TpCbiJ): pasta reservada para a próxima sprint; seus documentos serão preparados no planejamento correspondente.
 - Release 3: término previsto em 22/12/2026.
 
-Papéis na Release 3: Wagner (Scrum Master), Rodrigo (Product Owner e DevOps), Pedro (QA). Todos também participam do desenvolvimento conforme os cards atribuídos no Jira. Os 32 pontos planejados da Sprint 4 permanecem nos cards; os campos de aprovação do planejamento aguardam a reunião da equipe.
+Papéis na Release 3: Wagner (Scrum Master), Rodrigo (Product Owner e DevOps), Pedro (QA). Todos também participam do desenvolvimento conforme os cards atribuídos no Jira. A equipe confirmou os 32 pontos da Sprint 4 (Wagner 11, Rodrigo 11 e Pedro 10), com execução conforme disponibilidade individual. O [registro da GK-177](sprint-4/Planejamento-GK-177.json) reúne o escopo e a conferência da cópia da ata.
