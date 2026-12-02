@@ -115,6 +115,7 @@ export function destinoAposLogin(retorno: string | null) {
   // Só permite voltar para rotas internas conhecidas; nunca para endereço externo.
   return retorno &&
     (retorno === "/carrinho" ||
+      retorno === "/administracao" ||
       /^\/pedidos\/\d+$/.test(retorno) ||
       /^\/jogos\/\d+\/?(?:\?origem=\d+)?$/.test(retorno))
     ? retorno
@@ -283,6 +284,49 @@ function usuarioValido(corpo: unknown): corpo is ClienteCadastrado {
     "perfil" in corpo &&
     (corpo.perfil === "cliente" || corpo.perfil === "administrador")
   );
+}
+
+async function consultarRecursoAutenticado(
+  token: string,
+  caminho: string,
+  falha: string,
+  signal?: AbortSignal,
+): Promise<unknown> {
+  let resposta: Response;
+  try {
+    resposta = await fetch(`${baseDaApi}${caminho}`, {
+      signal,
+      headers: { Authorization: `Bearer ${token}` },
+      cache: "no-store",
+    });
+  } catch {
+    throw new ErroDaApi(
+      "Não foi possível conectar ao servidor. Tente novamente.",
+      0,
+    );
+  }
+  const corpo = (await resposta.json().catch(() => null)) as unknown;
+  if (!resposta.ok)
+    throw new ErroDaApi(mensagemDaApi(corpo) || falha, resposta.status);
+  return corpo;
+}
+
+export async function consultarAdministracao(
+  token: string,
+  signal?: AbortSignal,
+): Promise<ClienteCadastrado> {
+  const corpo = await consultarRecursoAutenticado(
+    token,
+    "/administracao",
+    "Não foi possível carregar a administração.",
+    signal,
+  );
+  if (!usuarioValido(corpo) || corpo.perfil !== "administrador")
+    throw new ErroDaApi(
+      "O servidor retornou um acesso administrativo inválido.",
+      0,
+    );
+  return corpo;
 }
 
 export async function adicionarAoCarrinho(
