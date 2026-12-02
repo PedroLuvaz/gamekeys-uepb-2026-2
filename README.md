@@ -555,6 +555,17 @@ verifica pedidos pagos e pendentes após aumento ou redução do catálogo, alé
 confirmar que compras novas usam o preço atualizado. Os quatro cenários fazem
 parte da regressão do backend no CI.
 
+## Controle de acesso por perfil (GK-19)
+
+Administradores acessam `/administracao` pelo menu. A API `GET /administracao`
+confere o usuário ativo e seu perfil atual no banco; clientes recebem 403 e
+visitantes ou sessões inválidas recebem 401. Alterar o perfil na sessão do
+navegador não concede permissão. Os próximos endpoints administrativos podem
+reutilizar a dependência `administrador_atual`.
+
+O contrato e os testes estão em
+[GK-19 — acesso por perfil](docs/tecnico/api/GK-19-acesso-por-perfil.md).
+
 ## Commits e branches
 
 - Branch: `<tipo>/GK-<número>-descricao-curta` (ex.: `feature/GK-12-carrinho-alterar-itens`)
