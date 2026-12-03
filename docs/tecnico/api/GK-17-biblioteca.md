@@ -39,6 +39,8 @@ Resposta HTTP 200:
 
 Sem compras entregues: `{"total_chaves": 0, "jogos": []}`.
 
+A resposta sai com `Cache-Control: no-store`: ela traz códigos de ativação, então nenhum cliente HTTP, proxy ou navegador compartilhado pode guardá-la.
+
 Regras:
 
 - Entram só pedidos com status `entregue` e chaves com status `vendida`. Pedido aguardando

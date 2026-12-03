@@ -39,6 +39,7 @@ def test_cliente_ve_as_chaves_entregues_agrupadas_por_jogo(acervo):
 
     resposta = consultar(acervo, headers)
     assert resposta.status_code == 200
+    assert resposta.headers["cache-control"] == "no-store"
     dados = resposta.json()
     assert dados["total_chaves"] == 3
     por_jogo = {jogo["jogo_id"]: jogo for jogo in dados["jogos"]}
