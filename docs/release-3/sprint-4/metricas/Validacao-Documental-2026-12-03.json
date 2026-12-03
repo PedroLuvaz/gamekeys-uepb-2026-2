@@ -1,0 +1,37 @@
+{
+  "corte": "2026-12-03T10:24:00-03:00",
+  "cards": [
+    "GK-151",
+    "GK-152",
+    "GK-179",
+    "GK-181",
+    "GK-182"
+  ],
+  "escopo": {
+    "cards": 14,
+    "pontos": 32,
+    "em_revisao": 5,
+    "em_andamento": 18,
+    "backlog": 9,
+    "concluidos": 0
+  },
+  "conferencia": "Jira, histórico completo e Planning reconciliados; as nove páginas da exportação PDF nativa foram inspecionadas.",
+  "documentos": [
+    {
+      "arquivo": "docs/release-3/sprint-4/Acompanhamento-e-Resultados-Sprint-4.docx",
+      "sha256": "2add2e57e573dcedc7a74fc0e923bf0bb7c157f15c98a35f87bc4e64be65562c",
+      "pdf_sha256": "46bb4cdaa5f6c79545e24614a8ab51038efb448eb21d51ff298a371f80c54a07",
+      "paginas_pdf_nativo": 5,
+      "tabelas": 7
+    },
+    {
+      "arquivo": "docs/release-3/Relatorio-de-Metricas-R3.docx",
+      "sha256": "1d50a986c9041c6407a56405c95cfcf87993166170f21353967b5a842a3ec375",
+      "pdf_sha256": "ce27300bd40bacf26db4f82cfdf63a1a958f5ab11c72a65567135cd76ad3f3c8",
+      "paginas_pdf_nativo": 4,
+      "tabelas": 6
+    }
+  ],
+  "render_docx_local": "Indisponível: LibreOffice ausente no runtime fornecido; a verificação visual usa a exportação PDF do documento nativo vigente.",
+  "sprint": "ativa; corte parcial, sem encerramento ou aceite antecipado"
+}
