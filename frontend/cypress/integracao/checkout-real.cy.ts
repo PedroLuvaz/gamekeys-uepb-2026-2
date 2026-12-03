@@ -76,6 +76,50 @@ describe("GK-14 — finalização com API e PostgreSQL reais", () => {
       );
   }
 
+  it("GK-23 mostra histórico vazio para cliente autenticado sem compras", () => {
+    entrar();
+    cy.get('[data-cy="menu-pedidos"]').click();
+    cy.location("pathname").should("eq", "/pedidos");
+    cy.get('[data-cy="historico-vazio"]').should(
+      "contain.text",
+      "Você ainda não fez pedidos",
+    );
+    cy.get('[data-cy="historico-pedido"]').should("not.exist");
+  });
+
+  it("GK-23 acompanha o pedido real antes e depois do pagamento com preço preservado", () => {
+    entrar();
+    adicionar();
+    cy.get('[data-cy="finalizar-compra"]').click();
+    cy.get('[data-cy="total-pedido"]').should("contain.text", "19,90");
+    cy.location("pathname").then((caminho) => {
+      cy.get('[data-cy="menu-pedidos"]').click();
+      cy.get('[data-cy="historico-pedido"]')
+        .should("have.length", 1)
+        .and("contain.text", "Aguardando pagamento")
+        .and("contain.text", "19,90");
+      cy.get('[data-cy="historico-pedido"] a')
+        .should("have.attr", "href", caminho)
+        .click();
+    });
+    cy.get('[data-cy="confirmar-pagamento"]').click();
+    cy.get('[data-cy="chave-entregue"]').should("have.length", 1);
+    cy.then(() =>
+      cy.task(
+        "checkout:alterar-preco",
+        { chave: fixture!.chave },
+        { log: false },
+      ),
+    );
+    cy.get('[data-cy="menu-pedidos"]').click();
+    cy.get('[data-cy="historico-pedido"]')
+      .should("have.length", 1)
+      .and("contain.text", "Entregue")
+      .and("contain.text", "19,90");
+    cy.contains("GK-DEMO-SEM-VALOR").should("not.exist");
+    cy.screenshot("GK-23-historico-api-postgres-reais");
+  });
+
   it("cria o pedido, congela o preço e entrega somente após pagar o valor gravado", () => {
     entrar();
     adicionar();
