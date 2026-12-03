@@ -388,5 +388,18 @@
     "matriz_defeitos": "Probabilidades, severidades, fórmulas e históricos preservados.",
     "conclusao": "Corte parcial; não encerra a sprint, os cards de acompanhamento ou a release."
   },
-  "consulta_inicial_utc": "2026-12-03T13:23:57Z"
+  "consulta_inicial_utc": "2026-12-03T13:23:57Z",
+  "impedimentos": [
+    {
+      "id": "I-S4-01",
+      "data_abertura": "2026-12-03",
+      "escopo": "Complemento documental posterior ao corte numérico de 10h24.",
+      "descricao": "Publicação do adendo no Registro de Riscos central recusada pelo Drive por falta de edição.",
+      "responsavel": "Wagner (SM), encaminhar ao proprietário do arquivo.",
+      "acao": "Obter acesso de edição e incluir o adendo preparado; acompanhamento disponível no documento S4 e no Git.",
+      "marco": "Antes da consolidação final da Sprint 4.",
+      "situacao": "Aberto",
+      "resolvido_em": null
+    }
+  ]
 }
