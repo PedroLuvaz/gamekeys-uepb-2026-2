@@ -57,6 +57,8 @@ def test_devolve_as_chaves_por_jogo_do_cliente_da_sessao(api, monkeypatch):
     monkeypatch.setattr(biblioteca, "consultar_biblioteca", consultar)
     resposta = api.get("/biblioteca")
     assert resposta.status_code == 200
+    # Os códigos de ativação não podem ficar guardados em cache do cliente HTTP.
+    assert resposta.headers["cache-control"] == "no-store"
     assert resposta.json() == {
         "total_chaves": 2,
         "jogos": [

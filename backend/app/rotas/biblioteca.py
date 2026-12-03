@@ -3,7 +3,7 @@
 from typing import Annotated
 
 import psycopg
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Response
 from psycopg_pool import PoolTimeout
 
 from app.db import BancoNaoConfigurado
@@ -26,8 +26,12 @@ router = APIRouter(prefix="/biblioteca", tags=["biblioteca"])
 )
 def consultar_minha_biblioteca(
     cliente: Annotated[ClienteCadastrado, Depends(usuario_atual)],
+    resposta: Response,
 ) -> Biblioteca:
     """Lista, por jogo, as chaves entregues ao cliente da sessão."""
+    # A resposta traz códigos de ativação: nenhum cliente HTTP, proxy ou navegador
+    # compartilhado pode guardá-la.
+    resposta.headers["Cache-Control"] = "no-store"
     try:
         return biblioteca.consultar_biblioteca(cliente)
     except carrinho.ClienteNaoPermitido as erro:
