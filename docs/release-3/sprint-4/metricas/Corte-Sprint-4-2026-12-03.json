@@ -1,0 +1,405 @@
+{
+  "cards": [
+    "GK-151",
+    "GK-152",
+    "GK-179",
+    "GK-181",
+    "GK-182"
+  ],
+  "corte_utc": "2026-12-03T13:24:00Z",
+  "corte_local": "2026-12-03T10:24:00-03:00",
+  "timezone": "America/Fortaleza",
+  "sprint": {
+    "id": 39,
+    "nome": "Sprint 4",
+    "estado": "active",
+    "inicio": "2026-12-01T16:26:43.198Z",
+    "fim_previsto": "2026-12-11T02:30:00Z",
+    "pontos_planejados": 32,
+    "disponibilidade": "Flexível, sem horas fixadas; escopo confirmado pela equipe em 02/12."
+  },
+  "itens": [
+    {
+      "key": "GK-17",
+      "title": "[US-17] Biblioteca de chaves",
+      "pontos": 3,
+      "responsavel": "Pedro Lucas Vaz Andrade",
+      "situacao": "Em andamento",
+      "transicoes": [
+        {
+          "em": "2026-12-02T09:13:12.159-0300",
+          "de": "Backlog",
+          "para": "Em andamento"
+        }
+      ]
+    },
+    {
+      "key": "GK-18",
+      "title": "[US-18] Cancelar pedido não pago",
+      "pontos": 3,
+      "responsavel": "Rodrigo Almeida Gomes",
+      "situacao": "Backlog",
+      "transicoes": []
+    },
+    {
+      "key": "GK-19",
+      "title": "[US-19] Controle de acesso por perfil",
+      "pontos": 3,
+      "responsavel": "WAGNER TIBURCIO DA SILVA JUNIOR",
+      "situacao": "Em revisão",
+      "transicoes": [
+        {
+          "em": "2026-12-02T21:03:42.699-0300",
+          "de": "Backlog",
+          "para": "Em revisão"
+        }
+      ]
+    },
+    {
+      "key": "GK-20",
+      "title": "[US-20] Busca e filtros",
+      "pontos": 5,
+      "responsavel": "Rodrigo Almeida Gomes",
+      "situacao": "Em andamento",
+      "transicoes": [
+        {
+          "em": "2026-12-01T13:27:04.790-0300",
+          "de": "Backlog",
+          "para": "Em andamento"
+        }
+      ]
+    },
+    {
+      "key": "GK-23",
+      "title": "[US-23] Histórico de pedidos",
+      "pontos": 2,
+      "responsavel": "WAGNER TIBURCIO DA SILVA JUNIOR",
+      "situacao": "Em revisão",
+      "transicoes": [
+        {
+          "em": "2026-12-02T21:12:33.357-0300",
+          "de": "Backlog",
+          "para": "Em revisão"
+        }
+      ]
+    },
+    {
+      "key": "GK-49",
+      "title": "[US-49] RNF: Cliente acessa só as próprias chaves e pedidos",
+      "pontos": 2,
+      "responsavel": "Pedro Lucas Vaz Andrade",
+      "situacao": "Em andamento",
+      "transicoes": [
+        {
+          "em": "2026-12-02T09:13:13.280-0300",
+          "de": "Backlog",
+          "para": "Em andamento"
+        }
+      ]
+    },
+    {
+      "key": "GK-70",
+      "title": "[DA-SEG-I2-01] Cliente acessa só os próprios pedidos e chaves",
+      "pontos": 3,
+      "responsavel": "WAGNER TIBURCIO DA SILVA JUNIOR",
+      "situacao": "Em andamento",
+      "transicoes": [
+        {
+          "em": "2026-12-01T13:26:56.554-0300",
+          "de": "Backlog",
+          "para": "Em andamento"
+        }
+      ]
+    },
+    {
+      "key": "GK-75",
+      "title": "[DA-USA-I1-03] Fluxo de compra sem ajuda",
+      "pontos": 3,
+      "responsavel": "Pedro Lucas Vaz Andrade",
+      "situacao": "Backlog",
+      "transicoes": []
+    },
+    {
+      "key": "GK-150",
+      "title": "[US-150] Reunião da Equipe - Sprint 4",
+      "pontos": 1,
+      "responsavel": "WAGNER TIBURCIO DA SILVA JUNIOR",
+      "situacao": "Em andamento",
+      "transicoes": [
+        {
+          "em": "2026-12-02T21:03:41.217-0300",
+          "de": "Backlog",
+          "para": "Em andamento"
+        }
+      ]
+    },
+    {
+      "key": "GK-151",
+      "title": "[US-151] Resultados da Sprint 4",
+      "pontos": 1,
+      "responsavel": "WAGNER TIBURCIO DA SILVA JUNIOR",
+      "situacao": "Em andamento",
+      "transicoes": [
+        {
+          "em": "2026-12-03T10:23:49.800-0300",
+          "de": "Backlog",
+          "para": "Em andamento"
+        }
+      ]
+    },
+    {
+      "key": "GK-152",
+      "title": "[US-152] Impedimentos e plano de ação da Retrospectiva - Sprint 4",
+      "pontos": 1,
+      "responsavel": "WAGNER TIBURCIO DA SILVA JUNIOR",
+      "situacao": "Em andamento",
+      "transicoes": [
+        {
+          "em": "2026-12-03T10:23:50.972-0300",
+          "de": "Backlog",
+          "para": "Em andamento"
+        }
+      ]
+    },
+    {
+      "key": "GK-153",
+      "title": "[US-153] Planejamento da Release 3",
+      "pontos": 2,
+      "responsavel": "Rodrigo Almeida Gomes",
+      "situacao": "Backlog",
+      "transicoes": []
+    },
+    {
+      "key": "GK-154",
+      "title": "[US-154] Acompanhamento do pipeline e homologação - Sprint 4",
+      "pontos": 1,
+      "responsavel": "Rodrigo Almeida Gomes",
+      "situacao": "Backlog",
+      "transicoes": []
+    },
+    {
+      "key": "GK-155",
+      "title": "[US-155] Planejamento e acompanhamento de QA - Sprint 4",
+      "pontos": 2,
+      "responsavel": "Pedro Lucas Vaz Andrade",
+      "situacao": "Em andamento",
+      "transicoes": [
+        {
+          "em": "2026-12-01T13:27:08.921-0300",
+          "de": "Backlog",
+          "para": "Em andamento"
+        }
+      ]
+    }
+  ],
+  "por_situacao": {
+    "Em andamento": {
+      "items": 8,
+      "points": 18,
+      "keys": [
+        "GK-17",
+        "GK-20",
+        "GK-49",
+        "GK-70",
+        "GK-150",
+        "GK-151",
+        "GK-152",
+        "GK-155"
+      ]
+    },
+    "Backlog": {
+      "items": 4,
+      "points": 9,
+      "keys": [
+        "GK-18",
+        "GK-75",
+        "GK-153",
+        "GK-154"
+      ]
+    },
+    "Em revisão": {
+      "items": 2,
+      "points": 5,
+      "keys": [
+        "GK-19",
+        "GK-23"
+      ]
+    }
+  },
+  "concluidos": {
+    "itens": 0,
+    "pontos": 0,
+    "percentual": 0
+  },
+  "burndown": {
+    "convencao": "Referência linear em oito dias de segunda a sexta da janela; não representa carga horária.",
+    "dias": [
+      {
+        "data": "2026-12-01",
+        "ideal": 28,
+        "real": 32,
+        "tipo": "fim do dia"
+      },
+      {
+        "data": "2026-12-02",
+        "ideal": 24,
+        "real": 32,
+        "tipo": "fim do dia"
+      },
+      {
+        "data": "2026-12-03",
+        "ideal": 20,
+        "real": 32,
+        "tipo": "parcial às 10h24"
+      },
+      {
+        "data": "2026-12-04",
+        "ideal": 16,
+        "real": null,
+        "tipo": "não medido"
+      },
+      {
+        "data": "2026-12-07",
+        "ideal": 12,
+        "real": null,
+        "tipo": "não medido"
+      },
+      {
+        "data": "2026-12-08",
+        "ideal": 8,
+        "real": null,
+        "tipo": "não medido"
+      },
+      {
+        "data": "2026-12-09",
+        "ideal": 4,
+        "real": null,
+        "tipo": "não medido"
+      },
+      {
+        "data": "2026-12-10",
+        "ideal": 0,
+        "real": null,
+        "tipo": "não medido"
+      }
+    ]
+  },
+  "historico": {
+    "fonte": "https://docs.google.com/document/d/1IyVjX6vxpduGJTnIEaqRWyqQ4TeakPdtwjvTaTtG8oQ/edit",
+    "sprints": [
+      {
+        "sprint": 1,
+        "pontos": 28
+      },
+      {
+        "sprint": 2,
+        "pontos": 35
+      },
+      {
+        "sprint": 3,
+        "pontos": 28
+      }
+    ],
+    "media": 30.333333333333332
+  },
+  "indicadores": {
+    "bugs_abertos_no_projeto": 0,
+    "merges_no_periodo": 0,
+    "ci_push_main_no_periodo": 0,
+    "taxa_ci_main": null,
+    "q05_r3": "Aplicação ainda não registrada; resultado R2 não reutilizado.",
+    "aceite_PO_S4": "Nenhum aceite final registrado nas fontes consultadas."
+  },
+  "riscos": [
+    [
+      "R01",
+      "Disponibilidade variável: acompanhar capacidade e redistribuir atraso real; GK-150/GK-152.",
+      "Wagner (SM)",
+      "03/12",
+      "Risco acompanhado. Sem horas fixadas. Rever no próximo ponto de controle."
+    ],
+    [
+      "R05",
+      "Código em revisão sem aceite ainda não reduz o burndown; acompanhar GK-19/GK-23 e QA.",
+      "Wagner; Pedro/QA e Rodrigo/PO",
+      "03/12",
+      "5 pontos em revisão. Conferir a cada atualização; não há atraso de mais de 3 dias em execução no corte."
+    ],
+    [
+      "R08",
+      "Cypress local sem binário; executar os cenários no CI e vincular os relatórios.",
+      "Wagner; Rodrigo/DevOps",
+      "02/12",
+      "Contornado no mesmo dia pelo CI verde de #83–#85. Execução local de navegador permanece indisponível."
+    ],
+    [
+      "R10",
+      "Conflitos de README/imports na combinação de #82 com #83–#85; conferir os dois routers antes do merge.",
+      "Rodrigo/DevOps e autores",
+      "02/12",
+      "Resolvidos na cópia local 187f291 em 02/12. Integração definitiva e novo CI a conferir antes do merge."
+    ],
+    [
+      "SEG I2",
+      "Titularidade de pedidos/chaves: integrar GK-17/GK-23/GK-49 e repetir o protocolo GK-70.",
+      "Pedro (QA); Wagner acompanha",
+      "02/12",
+      "20 controles locais aprovados, 4/4 recusas 404, zero vazamentos. Revisão independente GK-163 e aceite seguem no fluxo."
+    ],
+    [
+      "SEG I3",
+      "Perfil atual e sessão: manter os controles de GK-19 nas próximas funções administrativas.",
+      "Wagner; Pedro/QA",
+      "02/12",
+      "#83 com CI verde; cliente 403 e sessão inválida 401. Conferir em GK-161 e nas próximas rotas."
+    ]
+  ],
+  "acoes_retro": [
+    [
+      "Validar QA e aceitar PO em até 2 dias úteis após merge",
+      "Pedro (QA), Rodrigo (PO); Wagner acompanha",
+      "Proposta da Sprint 3; decisão da equipe não consta neste corte",
+      "Retrospectiva S3, seção 3. PRs #83–#85 ainda abertos."
+    ],
+    [
+      "Concentrar alterações de publicação na primeira metade da sprint e ensaiar antes da Review",
+      "Rodrigo (DevOps)",
+      "Proposta da Sprint 3; confirmar aplicação pela equipe",
+      "GK-154. Alteração no CI do #85 ocorreu em 02/12; não comprova acordo."
+    ],
+    [
+      "Atualizar o Drive antes da cópia do Git",
+      "Wagner (SM)",
+      "Aplicado na atualização documental; acordo coletivo ainda não confirmado",
+      "Planning atualizada no Drive e sincronizada no #79; mesmo fluxo neste corte."
+    ]
+  ],
+  "fontes": {
+    "jira": "https://pedrolucas0721.atlassian.net/issues/?jql=project%20%3D%20GK%20AND%20sprint%20%3D%2039",
+    "acompanhamento": "https://docs.google.com/document/d/1dnJtUIsGdtrfEzQE59f_-gBvbER_oQbhG32hsmRUJ7w/edit",
+    "metricas": "https://docs.google.com/document/d/1Pvz3QL33Nh5OqpxwA-Qte-b-u_0nWsn2vCcnTabvQ5M/edit",
+    "retro3": "https://docs.google.com/document/d/1bb2QoZqK2gICaA3sgv0O6bkjFgrjSicQrlgVzDwDs8M/edit",
+    "registro_riscos": "https://docs.google.com/document/d/1oSEonzAulY87ssaz6TzGdNFTCswyxCbSTtn1_LtVj8g/edit",
+    "matriz_defeitos": "https://drive.google.com/file/d/1-V-hE9YR3ZEPaU3jr15yCcHHMzlV64ej/view"
+  },
+  "limites": {
+    "cerimonias": "Review/Retrospectiva previstas para 10/12, não declaradas realizadas.",
+    "registro_central": "Conexão tem apenas leitura; adendo publicado no Acompanhamento S4 e preparado no Git.",
+    "matriz_defeitos": "Probabilidades, severidades, fórmulas e históricos preservados.",
+    "conclusao": "Corte parcial; não encerra a sprint, os cards de acompanhamento ou a release."
+  },
+  "consulta_inicial_utc": "2026-12-03T13:23:57Z",
+  "impedimentos": [
+    {
+      "id": "I-S4-01",
+      "data_abertura": "2026-12-03",
+      "escopo": "Complemento documental posterior ao corte numérico de 10h24.",
+      "descricao": "Publicação do adendo no Registro de Riscos central recusada pelo Drive por falta de edição.",
+      "responsavel": "Wagner (SM), encaminhar ao proprietário do arquivo.",
+      "acao": "Obter acesso de edição e incluir o adendo preparado; acompanhamento disponível no documento S4 e no Git.",
+      "marco": "Antes da consolidação final da Sprint 4.",
+      "situacao": "Aberto",
+      "resolvido_em": null
+    }
+  ]
+}
