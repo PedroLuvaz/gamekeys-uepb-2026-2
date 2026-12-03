@@ -25,7 +25,7 @@ Sprint Goal (Jira, Sprint 4, id 39): *"O cliente encontra jogos, consulta suas c
 | GK-20 Busca e filtros | Rodrigo (GK-167, GK-168) | Pedro (GK-169) | Rodrigo, com evidência independente do QA |
 | GK-75 Driver compra sem ajuda | Sessões: Pedro (GK-175) | Consolidação e revisão: Rodrigo (GK-176) | Rodrigo |
 
-**Escopo da Sprint 4 (01 a 10/12/2026, 32 pontos autorizados em 27/11, a ratificar na Planning):** GK-49 (2), GK-70 (3), GK-17 (3), GK-23 (2), GK-18 (3), GK-75 (3), GK-19 (3), GK-20 (5) e os cards de gestão GK-150 a GK-155 (8).
+**Escopo da Sprint 4 (01 a 10/12/2026, 32 pontos autorizados em 27/11 e confirmados pela equipe em 02/12):** GK-49 (2), GK-70 (3), GK-17 (3), GK-23 (2), GK-18 (3), GK-75 (3), GK-19 (3), GK-20 (5) e os cards de gestão GK-150 a GK-155 (8).
 
 **Fora da Sprint 4:** GK-50, GK-21, GK-22, GK-51, GK-74 (administração e lote de chaves, Sprint 5) e GK-52 (requisito de referência; recebe rastreabilidade das sessões da GK-75 sem pontuação duplicada).
 
