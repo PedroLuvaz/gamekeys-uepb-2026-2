@@ -569,6 +569,10 @@ cliente e ordenação; deve ser aplicada pelo responsável do banco antes da
 homologação. Não altera dados, papéis ou permissões. Consulte o
 [contrato e validação da GK-23](docs/tecnico/api/GK-23-historico-de-pedidos.md).
 
+O [protocolo de isolamento GK-70/GK-162](docs/tecnico/qa/GK-70-protocolo-isolamento.md)
+exercita duas contas e pedidos pagos no banco local. O CI publica seu relatório
+de pedidos; a verificação completa também exige a biblioteca integrada.
+
 ## Commits e branches
 
 - Branch: `<tipo>/GK-<número>-descricao-curta` (ex.: `feature/GK-12-carrinho-alterar-itens`)
