@@ -1,0 +1,15 @@
+{
+  "card": "GK-177",
+  "data": "2026-12-02",
+  "cards": 14,
+  "pontos": 32,
+  "distribuicao": {
+    "Wagner": 11,
+    "Rodrigo": 11,
+    "Pedro": 10
+  },
+  "disponibilidade": "Flexivel, sem horas fixadas, conforme confirmacao de Wagner em 02/12/2026",
+  "paginas_pdf": 3,
+  "docx_sha256": "eec81890ca1719ce616236b47ed61fc94b273ef00a27ce29cc9ee803bc109859",
+  "confirmacao_usuario": "Escopo confirmado; cada integrante trabalha quando tem tempo. Nenhum horario fixo combinado."
+}
