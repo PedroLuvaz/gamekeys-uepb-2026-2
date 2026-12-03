@@ -36,7 +36,7 @@ def verificar_casos(
     """Só registra resultados; tokens, IDs pessoais e códigos não entram no relatório."""
     if len(clientes) != 2 or clientes[0].codigo == clientes[1].codigo:
         raise ValueError("O protocolo exige dois clientes com chaves distintas")
-    if biblioteca and not any(getattr(r, "path", None) == "/biblioteca" for r in api.app.routes):
+    if biblioteca and "get" not in api.app.openapi().get("paths", {}).get("/biblioteca", {}):
         raise ValueError("A biblioteca precisa estar integrada para o escopo completo")
     casos = []
     cruzadas = recusadas = vazamentos = 0
@@ -158,7 +158,7 @@ def executar(url: str, *, biblioteca: bool) -> dict:
     from qa.gk129_reserva_concorrente import limpar_rodada, preparar_rodada
 
     app = criar_app()
-    if biblioteca and not any(getattr(r, "path", None) == "/biblioteca" for r in app.routes):
+    if biblioteca and "get" not in app.openapi().get("paths", {}).get("/biblioteca", {}):
         raise ValueError(
             "Integre a GK-17 antes do protocolo completo; "
             "use --escopo pedidos para a parte disponível"
