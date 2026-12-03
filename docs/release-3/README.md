@@ -2,7 +2,7 @@
 
 Modelos criados em 27/11/2026 a partir dos documentos da Release 2 e da Sprint 3. Mantêm a estrutura de seções e tabelas; resultados, presenças, aceites e decisões devem ser registrados durante o trabalho, com evidências.
 
-A versão de trabalho é a do [Google Drive — Release 3](https://drive.google.com/drive/folders/1oHkpLxIkcZD1gFPe6j438dS8p6hzlz0B). As cópias devem ser sincronizadas após o preenchimento, seguindo o fluxo de PR do projeto. A Ata da Planning da Sprint 4 recebeu em 02/12/2026 a confirmação do escopo de 32 pontos e da disponibilidade flexível, sem horas fixadas. Os demais arquivos preservam seus modelos para atualização durante a execução.
+A versão de trabalho é a do [Google Drive — Release 3](https://drive.google.com/drive/folders/1oHkpLxIkcZD1gFPe6j438dS8p6hzlz0B). As cópias devem ser sincronizadas após o preenchimento, seguindo o fluxo de PR do projeto. A Ata da Planning da Sprint 4 recebeu em 02/12/2026 a confirmação do escopo de 32 pontos e da disponibilidade flexível, sem horas fixadas. O Acompanhamento da Sprint 4 e o Relatório de Métricas R3 receberam o corte parcial de 03/12/2026; as demais atas preservam seus modelos para atualização nas cerimônias correspondentes.
 
 ## Documentos e responsáveis
 
@@ -23,6 +23,25 @@ A versão de trabalho é a do [Google Drive — Release 3](https://drive.google.
 Os modelos de protocolo dos drivers estão em [GK-70 — isolamento](sprint-4/testes/GK-70-isolamento.md) e [GK-75 — usabilidade](sprint-4/testes/GK-75-usabilidade.md). Seguem a organização dos registros de teste da Sprint 3. O protocolo da GK-75 foi preenchido em 03/12; as sessões e os resultados dos dois drivers ainda serão medidos.
 
 ## Uso pela equipe e pelos assistentes
+
+### Corte parcial de 03/12/2026
+
+No corte das 10h24 (Fortaleza), a Sprint 4 está ativa: 14 cards, 32 pontos,
+5 pontos em revisão, 18 em andamento, 9 no backlog e nenhum card concluído.
+O burndown usa as transições reais do Jira; PRs verdes não são contados como
+pontos aceitos. Não houve merge nem execução de CI de push na main no período
+da sprint até o corte. Os relatórios dos PRs têm seu recorte próprio.
+
+- [Dados e histórico usados no corte](sprint-4/metricas/Corte-Sprint-4-2026-12-03.json).
+- [Riscos, ocorrências locais e propostas de melhoria](sprint-4/Registro-Riscos-Sprint-4.md).
+
+O acompanhamento dos riscos está no documento vigente da Sprint 4. A conexão tem
+somente leitura do Registro de Riscos central; o adendo acima está preparado para
+inclusão quando houver acesso de edição. As três ações da Retrospectiva da Sprint 3
+permanecem propostas até confirmação da equipe. As classificações das fontes
+históricas e a matriz de defeitos foram preservadas.
+
+### Fluxo de atualização
 
 1. Ler o card e seus critérios de aceite, DoR e DoD antes de preencher.
 2. Abrir o documento indicado no comentário do card. Usar este índice ou o [índice em JSON](INDICE-DOCUMENTOS.json) para localizar os demais materiais.
