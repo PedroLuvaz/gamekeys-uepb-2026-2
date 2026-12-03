@@ -1,8 +1,8 @@
 # Plano de Qualidade e Testes — Release 3
 
-## GameKeys \| Release 3 \| Sprint 4 (recorte desta versão) e Sprint 5 \| QA: Pedro Lucas Vaz de Andrade \| Versão 0.1 — 28/11/2026
+## GameKeys \| Release 3 \| Sprint 4 (recorte desta versão) e Sprint 5 \| QA: Pedro Lucas Vaz de Andrade \| Versão 0.2 — 03/12/2026
 
-Situação: **rascunho para a Planning de 01/12/2026**. Nenhum resultado da R3 foi medido. Resultados, aceites do PO e marcações da DoD só entram com evidência (data, commit, ambiente, link). Resultados da R2 aparecem apenas como linha de base e não contam como entrega da R3. A versão oficial deste plano é o documento do Drive [GameKeys - Plano de Qualidade e Testes da Release 3](https://docs.google.com/document/d/1mDdxtrJHCuWBl0R0OGmVV3VwQGZiLs9ScUxhb2EYeUE/edit); esta cópia segue as mesmas nove seções do modelo. Card: [GK-155](https://pedrolucas0721.atlassian.net/browse/GK-155) (subtarefas GK-187 e GK-188).
+Situação: **em execução. A Sprint 4 começou em 01/12/2026 e o último corte é de 03/12/2026.** Os resultados parciais estão na seção 7 e no pré-relatório. Resultados, aceites do PO e marcações da DoD só entram com evidência (data, commit, ambiente, link). Resultados da R2 aparecem apenas como linha de base e não contam como entrega da R3. A versão oficial deste plano é o documento do Drive [GameKeys - Plano de Qualidade e Testes da Release 3](https://docs.google.com/document/d/1mDdxtrJHCuWBl0R0OGmVV3VwQGZiLs9ScUxhb2EYeUE/edit); esta cópia segue as mesmas nove seções do modelo. Card: [GK-155](https://pedrolucas0721.atlassian.net/browse/GK-155) (subtarefas GK-187 e GK-188).
 
 # 1\. Objetivo, papéis e escopo
 
@@ -102,13 +102,23 @@ DoD de referência: [DoD Sprint e Release](https://docs.google.com/spreadsheets/
 
 **Parecer no Jira:** "GK-NN: casos QA-R3-xxx a yyy executados no commit `abc1234` em [ambiente]; [n/n] aprovados; evidência [link]. Pendente: [...]." O aceite de negócio é do PO e fica em comentário separado.
 
-# 7\. Evidências e pendências (corte de 28/11/2026)
+# 7\. Evidências e pendências (corte de 03/12/2026)
 
-- Nenhum caso da R3 executado; todos PLANEJADO ou BLOQUEADO.
-- Hoje a API tem apenas `GET /pedidos/{id}` e `POST /pedidos/{id}/pagamento` para pedidos (404 para pedido de outro cliente, 403 para perfil diferente de cliente). Biblioteca, listagem de pedidos, cancelamento, busca e área administrativa ainda não existem.
-- O banco já prevê o status `cancelado` em `vendas.pedidos` e o histórico de status (`0006_historico_status_pedido.sql`).
-- Modelos da R3 no Drive (Plano de Qualidade e Testes, Acompanhamento QA R3) foram criados por Wagner em 27/11 e estão **sem permissão de edição para o QA**: pedir acesso de editor na Planning.
-- A planilha de acompanhamento do Drive cita "Histórico Sprint 2 Jira" na Q-10; corrigir para Sprint 4.
+**Executado:**
+
+- **GK-19 (PR #83, `7f55989`):** QA-R3-017 a 021 executados pelo QA, 5 de 5 aprovados. Inclui tokens adulterados, assinados com outra chave, com `alg: none` e expirados, e o perfil relido do banco a cada requisição.
+- **GK-23 (PR #84, `ab0cdd7`):** QA-R3-006 a 009 executados pelo QA, 4 de 4 aprovados, mais um caso extra de paginação também aprovado. Inclui os ids de outro cliente na URL e o 404 igual ao de pedido inexistente.
+- **GK-17 e GK-49 (PR #82, `2c45694`):** backend da biblioteca com 15 testes do autor. A validação independente é do Wagner (GK-172 e GK-174) e ainda não foi registrada.
+- O CI está verde nos PRs #82, #83, #84 e #85. Nenhum bug está aberto no Jira.
+- Evidências: [Registro de QA de 03/12](sprint-4/testes/REGISTRO-QA-2026-12-03.md) e [pré-relatório da Sprint 4](sprint-4/testes/Pre-Relatorio-QA-Sprint-4.md).
+
+**Pendências:**
+
+- **Nada foi integrado à `main` na Sprint 4.** Os PRs #79 e #81 a #86 estão abertos e sem revisão. Os resultados acima valem para os commits dos PRs, e a regressão depois do merge continua pendente (QA-R3-031).
+- **Ordem de integração:** o PR #84 está empilhado sobre o #83, e o #85 sobre o #84. A ordem precisa ser #83, depois #84, depois #85.
+- **Planilha de acompanhamento duplicada:** o PR #79 e o PR #81 adicionam o mesmo arquivo `docs/release-3/Acompanhamento-QA-R3.xlsx`. Combinar qual versão fica antes do merge.
+- **Decisões de DoR:** a Ata da Planning de 02/12 registrou escopo e capacidade, mas não os pontos de DoR da seção 8. QA-R3-013 (GK-18) e QA-R3-027 (GK-20) continuam bloqueados.
+- **GK-18 e GK-20:** a GK-18 está no Backlog e a GK-20 em andamento, ambas sem PR. A GK-75 depende da biblioteca em homologação até 07/12.
 
 # 8\. Cronograma de trabalho e ponto de controle
 

@@ -18,7 +18,7 @@ A versão que vale é a do Google Drive, onde a equipe preenche. As cópias dest
 | `release-2/sprint-3/`        | Ata da Planning (realizada em 17/11), Acompanhamento, roteiro e atas da Review e da Retrospectiva da Sprint 3, preparados antes das reuniões                                                                                                                                                                                                           |
 | `release-2/sprint-3/testes/` | Roteiros e evidências de teste da Sprint 3, incluindo o [Registro QA de 24/11/2026](release-2/sprint-3/testes/REGISTRO-QA-2026-11-24.md), o [Ensaio Q-05 automatizado](release-2/sprint-3/testes/REGISTRO-Q05-AUTOMACAO-2026-11-24.md) e o [Resultado presencial da Q-05](release-2/sprint-3/testes/REGISTRO-Q05-PRESENCIAL-2026-11-24.md) para GK-144 |
 | `release-3/`                 | Plano de Qualidade e Testes da R3 (rascunho de 28/11 para a Planning da Sprint 4) e [Acompanhamento QA R3](release-3/Acompanhamento-QA-R3.xlsx) pré-preenchido (34 casos, 5 riscos da R3, Q-01 a Q-15 a medir) |
-| `release-3/sprint-4/testes/` | [Pré-relatório de QA da Sprint 4](release-3/sprint-4/testes/Pre-Relatorio-QA-Sprint-4.md), com protocolo das sessões da GK-75 e tabela do driver GK-70, a preencher durante a sprint |
+| `release-3/sprint-4/testes/` | [Pré-relatório de QA da Sprint 4](release-3/sprint-4/testes/Pre-Relatorio-QA-Sprint-4.md) (corte de 03/12), [Registro de QA de 03/12](release-3/sprint-4/testes/REGISTRO-QA-2026-12-03.md) com a validação da GK-19 e da GK-23, e os scripts de QA em `qa/` |
 
 ## Onde colocar um documento novo
 
