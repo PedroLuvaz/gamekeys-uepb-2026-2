@@ -1,0 +1,168 @@
+{
+  "driver": "DA-SEG-I2-01",
+  "subtarefa": "GK-162",
+  "escopo": "completo",
+  "executado_em_utc": "2026-12-02T21:14:25.006113-03:00",
+  "banco": "gamekeys_teste local",
+  "tentativas_cruzadas": 4,
+  "recusas_404": 4,
+  "percentual_recusas": 100.0,
+  "vazamentos": 0,
+  "casos": [
+    {
+      "caso": "A: pedido inexistente",
+      "http_esperado": 404,
+      "http_obtido": 404,
+      "sem_dados_alheios": true,
+      "aprovado": true
+    },
+    {
+      "caso": "A: pedido pr�prio entregue",
+      "http_esperado": 200,
+      "http_obtido": 200,
+      "sem_dados_alheios": true,
+      "aprovado": true
+    },
+    {
+      "caso": "A: GET pedido alheio",
+      "http_esperado": 404,
+      "http_obtido": 404,
+      "sem_dados_alheios": true,
+      "aprovado": true
+    },
+    {
+      "caso": "A: POST pedido alheio",
+      "http_esperado": 404,
+      "http_obtido": 404,
+      "sem_dados_alheios": true,
+      "aprovado": true
+    },
+    {
+      "caso": "A: hist�rico",
+      "http_esperado": 200,
+      "http_obtido": 200,
+      "sem_dados_alheios": true,
+      "aprovado": true
+    },
+    {
+      "caso": "A: hist�rico com identidade na query",
+      "http_esperado": 200,
+      "http_obtido": 200,
+      "sem_dados_alheios": true,
+      "aprovado": true
+    },
+    {
+      "caso": "A: biblioteca",
+      "http_esperado": 200,
+      "http_obtido": 200,
+      "sem_dados_alheios": true,
+      "aprovado": true
+    },
+    {
+      "caso": "A: biblioteca com IDs na query",
+      "http_esperado": 200,
+      "http_obtido": 200,
+      "sem_dados_alheios": true,
+      "aprovado": true
+    },
+    {
+      "caso": "A: caminho de chave n�o suportado",
+      "http_esperado": 404,
+      "http_obtido": 404,
+      "sem_dados_alheios": true,
+      "aprovado": true
+    },
+    {
+      "caso": "B: pedido inexistente",
+      "http_esperado": 404,
+      "http_obtido": 404,
+      "sem_dados_alheios": true,
+      "aprovado": true
+    },
+    {
+      "caso": "B: pedido pr�prio entregue",
+      "http_esperado": 200,
+      "http_obtido": 200,
+      "sem_dados_alheios": true,
+      "aprovado": true
+    },
+    {
+      "caso": "B: GET pedido alheio",
+      "http_esperado": 404,
+      "http_obtido": 404,
+      "sem_dados_alheios": true,
+      "aprovado": true
+    },
+    {
+      "caso": "B: POST pedido alheio",
+      "http_esperado": 404,
+      "http_obtido": 404,
+      "sem_dados_alheios": true,
+      "aprovado": true
+    },
+    {
+      "caso": "B: hist�rico",
+      "http_esperado": 200,
+      "http_obtido": 200,
+      "sem_dados_alheios": true,
+      "aprovado": true
+    },
+    {
+      "caso": "B: hist�rico com identidade na query",
+      "http_esperado": 200,
+      "http_obtido": 200,
+      "sem_dados_alheios": true,
+      "aprovado": true
+    },
+    {
+      "caso": "B: biblioteca",
+      "http_esperado": 200,
+      "http_obtido": 200,
+      "sem_dados_alheios": true,
+      "aprovado": true
+    },
+    {
+      "caso": "B: biblioteca com IDs na query",
+      "http_esperado": 200,
+      "http_obtido": 200,
+      "sem_dados_alheios": true,
+      "aprovado": true
+    },
+    {
+      "caso": "B: caminho de chave n�o suportado",
+      "http_esperado": 404,
+      "http_obtido": 404,
+      "sem_dados_alheios": true,
+      "aprovado": true
+    },
+    {
+      "caso": "Visitante: /pedidos",
+      "http_esperado": 401,
+      "http_obtido": 401,
+      "sem_dados_alheios": true,
+      "aprovado": true
+    },
+    {
+      "caso": "Visitante: /biblioteca",
+      "http_esperado": 401,
+      "http_obtido": 401,
+      "sem_dados_alheios": true,
+      "aprovado": true
+    }
+  ],
+  "falhas": 0,
+  "biblioteca_verificada": true,
+  "atendeu_integral": true,
+  "dados_ficticios_removidos": true,
+  "commit": "187f291d1bff332947286998004a274cd0d86119",
+  "origem": {
+    "tipo": "combinacao local de PRs ainda separados",
+    "protocolo": "ca79969",
+    "historia_pedidos": "ab0cdd7471adc5c071d2ac303918d044b9138deb",
+    "acesso_por_perfil": "7f559890d1cda24ace2ee63963629000d97509b1",
+    "biblioteca": "596124f1ed4374ac66f2e18c14cdbbf52adc5a0e",
+    "integrado_na_main": false,
+    "revisao_independente": "etapa de Pedro na GK-163",
+    "aceite_PO": "etapa de Rodrigo"
+  }
+}
