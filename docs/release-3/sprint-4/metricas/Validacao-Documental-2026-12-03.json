@@ -15,19 +15,19 @@
     "backlog": 9,
     "concluidos": 0
   },
-  "conferencia": "Jira, histórico completo e Planning reconciliados; as nove páginas da exportação PDF nativa foram inspecionadas.",
+  "conferencia": "Jira, histórico completo e Planning reconciliados; as nove páginas da exportação PDF nativa foram inspecionadas, incluindo o complemento documental I-S4-01.",
   "documentos": [
     {
       "arquivo": "docs/release-3/sprint-4/Acompanhamento-e-Resultados-Sprint-4.docx",
-      "sha256": "2add2e57e573dcedc7a74fc0e923bf0bb7c157f15c98a35f87bc4e64be65562c",
-      "pdf_sha256": "46bb4cdaa5f6c79545e24614a8ab51038efb448eb21d51ff298a371f80c54a07",
+      "sha256": "bb9089bc7b29ac4dda6f63b9bef25007f6fbe3dd6814ecbb3c3e7a129d1f8957",
+      "pdf_sha256": "74024ab3e3bf8d3797530632d20fefec57e2267d9d1c32a4d7f3f6bb12eed8c5",
       "paginas_pdf_nativo": 5,
       "tabelas": 7
     },
     {
       "arquivo": "docs/release-3/Relatorio-de-Metricas-R3.docx",
-      "sha256": "1d50a986c9041c6407a56405c95cfcf87993166170f21353967b5a842a3ec375",
-      "pdf_sha256": "ce27300bd40bacf26db4f82cfdf63a1a958f5ab11c72a65567135cd76ad3f3c8",
+      "sha256": "a7e61d3db0bed65e9383390a3772244275b97387ef1ef8a54145e9f307fab1b3",
+      "pdf_sha256": "6d0f7b715087980b029e20b41437eda1c4419ed431963256eba2e1cf92dd25d4",
       "paginas_pdf_nativo": 4,
       "tabelas": 6
     }

@@ -37,7 +37,9 @@ da sprint até o corte. Os relatórios dos PRs têm seu recorte próprio.
 
 O acompanhamento dos riscos está no documento vigente da Sprint 4. A conexão tem
 somente leitura do Registro de Riscos central; o adendo acima está preparado para
-inclusão quando houver acesso de edição. As três ações da Retrospectiva da Sprint 3
+inclusão quando houver acesso de edição. Essa restrição foi registrada como
+impedimento documental I-S4-01, com encaminhamento de Wagner ao proprietário antes
+da consolidação final. As três ações da Retrospectiva da Sprint 3
 permanecem propostas até confirmação da equipe. As classificações das fontes
 históricas e a matriz de defeitos foram preservadas.
 
