@@ -31,7 +31,7 @@ O PR #84 está empilhado sobre o #83, e o #85 (GK-162) sobre o #84. A ordem de i
 | QA-R3-018 | Cliente chama a área admin | 403, "Esta área é exclusiva de administradores." | Igual ao esperado | EXECUTADO/APROVADO |
 | QA-R3-019 | Visitante sem token ou com esquema diferente de Bearer | 401 | Igual ao esperado | EXECUTADO/APROVADO |
 | QA-R3-020 | Token com assinatura alterada, assinado com outra chave, com `alg: none` ou expirado | 401 nos quatro | Igual ao esperado | EXECUTADO/APROVADO |
-| QA-R3-021 | Perfil vem do banco, não do token | Cliente recebe 403; depois de promovido no banco, 200 com o mesmo token | Igual ao esperado | EXECUTADO/APROVADO (API) |
+| QA-R3-021 | Perfil vem do banco, não do token | Cliente recebe 403; depois de promovido no banco, 200 com o mesmo token | Igual ao esperado | EXECUTADO/APROVADO, só na parte de API |
 | QA-R3-006 | Três pedidos com datas diferentes, um deles entregue | Do mais recente ao mais antigo, com status e total corretos, sem códigos de chave | Igual ao esperado | EXECUTADO/APROVADO |
 | QA-R3-007 | Cliente sem pedidos | 200 com lista vazia e totais zero | Igual ao esperado | EXECUTADO/APROVADO |
 | QA-R3-008 | Cliente A tenta ver o pedido de B, pela lista com `usuario_id` e `cliente_id` de B e pelo detalhe | Lista só com pedidos de A; detalhe responde 404 igual ao de pedido inexistente | Igual ao esperado | EXECUTADO/APROVADO |
@@ -47,7 +47,7 @@ Suítes completas no mesmo ambiente:
 
 ## Limites desta validação
 
-- A parte de interface do QA-R3-021 (cliente digitando `/administracao`) foi conferida pela leitura do código. A tela pergunta ao servidor e mostra "Acesso restrito" quando recebe 403. A execução automatizada dessa parte é o cenário Cypress do autor, que roda no job `frontend` do CI. O Cypress não foi executado neste ambiente.
+- **QA-R3-021, cobertura separada.** A parte de API (perfil relido do banco a cada requisição) foi executada pelo QA e aprovada. A parte de tela (cliente digitando `/administracao`) não teve execução independente: foi conferida pela leitura do código, que pergunta ao servidor e mostra "Acesso restrito" quando recebe 403. A evidência dessa parte é do autor: `frontend/cypress/e2e/administracao.feature` do PR #83, cenários "Cliente tenta abrir a área diretamente" e "Sessão local adulterada não substitui a autorização do servidor", executados no job `frontend` do [run 46997749231](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/actions/runs/46997749231). A execução independente da tela continua pendente.
 - Os casos rodaram contra os PRs, não contra a `main`. A regressão depois do merge (QA-R3-031) continua pendente.
 - O isolamento da GK-23 também entra no protocolo da GK-70 (PR #85), que será executado na GK-163 com a versão integrada.
 
