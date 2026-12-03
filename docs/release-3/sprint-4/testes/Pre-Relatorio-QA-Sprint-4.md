@@ -2,41 +2,42 @@
 
 ## GameKeys \| Release 3 \| Sprint 4 (01 a 10/12/2026) \| QA: Pedro Lucas Vaz de Andrade \| Estrutura preparada em 28/11/2026
 
-Situação: **estrutura para preenchimento durante a sprint.** Todos os campos estão "a medir". Só preencher com evidência conferida (data, commit, ambiente, link). Na Review de 10/12 este arquivo passa a ser o Relatório de QA da Sprint 4. Plano de referência: [Plano de Qualidade e Testes R3](../../Plano-de-Qualidade-e-Testes-Release-3.md). Card: GK-155 / GK-188.
+Situação: **em preenchimento. Último corte em 03/12/2026.** O que ainda não foi medido segue como "a medir". Só preencher com evidência conferida (data, commit, ambiente, link). Na Review de 10/12 este arquivo passa a ser o Relatório de QA da Sprint 4. Plano de referência: [Plano de Qualidade e Testes R3](../../Plano-de-Qualidade-e-Testes-Release-3.md). Card: GK-155 / GK-188.
 
 ## 1\. Identificação da versão testada
 
 | Campo | Valor |
 |---|---|
-| Commit da main no corte | a preencher |
-| Versão (`/saude/versao`) | a preencher |
-| Run do CI no commit | a preencher |
-| Homologação (web e API) | a preencher |
-| Data e hora do corte | a preencher |
+| Commit da main no corte | `26e3354`, sem mudança desde 26/11: nenhum PR da Sprint 4 foi integrado até 03/12 |
+| Versões testadas no corte de 03/12 | PR #83 `7f55989` (GK-19) e PR #84 `ab0cdd7` (GK-23), em PostgreSQL local isolado. Detalhes no [Registro de QA de 03/12](REGISTRO-QA-2026-12-03.md) |
+| Versão (`/saude/versao`) | a preencher no corte final, depois dos merges |
+| Run do CI no commit | PR #83 [46997749231](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/actions/runs/46997749231); PR #84 [47000353505](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/actions/runs/47000353505); PR #82 [46878808942](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/actions/runs/46878808942) |
+| Homologação (web e API) | não usada: as entregas da Sprint 4 ainda não foram publicadas |
+| Data e hora do corte | 03/12/2026 |
 
 ## 2\. Resultado por história
 
 | Chave | Casos | Aprovados / executados | Validou | PR e revisão | CI | Homologação | Aceite PO | Situação |
 |---|---|---|---|---|---|---|---|---|
-| GK-17 Biblioteca | QA-R3-001 a 005 | — / 5 | Wagner (GK-172) | — | — | — | — | a medir |
-| GK-23 Histórico | QA-R3-006 a 009 | — / 4 | Pedro (GK-158) | — | — | — | — | a medir |
-| GK-18 Cancelar não pago | QA-R3-010 a 016 | — / 7 | Pedro (GK-166) | — | — | — | — | a medir |
-| GK-19 Acesso por perfil | QA-R3-017 a 021 | — / 5 | Pedro (GK-161) | — | — | — | — | a medir |
-| GK-49 Isolamento | QA-R3-022 a 024 | — / 3 | Wagner (GK-174) | — | — | — | — | a medir |
-| GK-70 Driver acesso cruzado | QA-R3-022 a 024 (versão integrada) | — / 3 | Execução Pedro (GK-163), revisão Wagner | — | — | — | — | a medir |
-| GK-20 Busca e filtros | QA-R3-025 a 029 | — / 5 | Pedro (GK-169) | — | — | — | — | a medir |
+| GK-17 Biblioteca | QA-R3-001 a 005 | — / 5 (validação independente pendente) | Wagner (GK-172) | PR #82 aberto, sem revisão | Verde | — | — | Backend pronto; testes do autor cobrem 001, 003, 004 e 005; tela (GK-171) pendente |
+| GK-23 Histórico | QA-R3-006 a 009 + extra | **5 / 5** | Pedro (GK-158), 03/12 | PR #84 aberto, sem revisão | Verde | — | — | Validado pelo QA no PR; aguarda revisão, merge e aceite |
+| GK-18 Cancelar não pago | QA-R3-010 a 016 | — / 7 | Pedro (GK-166) | sem PR | — | — | — | Não iniciado no Jira; QA-R3-013 aguarda decisão do PO |
+| GK-19 Acesso por perfil | QA-R3-017 a 021 | **5 / 5** | Pedro (GK-161), 03/12 | PR #83 aberto, sem revisão | Verde | — | — | Validado pelo QA no PR; aguarda revisão, merge e aceite |
+| GK-49 Isolamento | QA-R3-022 a 024 | — / 3 (validação independente pendente) | Wagner (GK-174) | PR #82 (biblioteca) | Verde | — | — | Biblioteca isolada (testes do autor); histórico isolado (QA-R3-008 aprovado); cancelamento ainda sem rota |
+| GK-70 Driver acesso cruzado | QA-R3-022 a 024 (versão integrada) | — / 3 | Execução Pedro (GK-163), revisão Wagner | PR #85 (protocolo, GK-162) aberto, sem revisão | Verde | — | — | Protocolo pronto; execução depende da versão integrada |
+| GK-20 Busca e filtros | QA-R3-025 a 029 | — / 5 | Pedro (GK-169) | sem PR | — | — | — | Em andamento no Jira; QA-R3-027 aguarda a definição dos filtros |
 | GK-75 Driver compra sem ajuda | QA-R3-030 | — / 5 sessões | Pedro executa, Rodrigo consolida (GK-176) | N/A | N/A | — | — | a medir |
 
 ## 3\. Drivers arquiteturais
 
-**GK-70 — DA-SEG-I2-01.** Medida: 100% das tentativas de acesso cruzado recusadas com 404 e 0 dados de outro cliente.
+**GK-70 — DA-SEG-I2-01.** Medida: 100% das tentativas de acesso cruzado recusadas com 404 e 0 dados de outro cliente. A medida do driver só vale na versão integrada (GK-163). Os resultados de 03/12 abaixo são uma prévia nos PRs.
 
 | Rota | A → B | B → A | Dado alheio exposto? | Evidência |
 |---|---|---|---|---|
-| `GET /pedidos/{id}` | — | — | — | — |
+| `GET /pedidos/{id}` | prévia: 404 igual ao de inexistente (PR #84, QA-R3-008) | — | Não | [Registro 03/12](REGISTRO-QA-2026-12-03.md) |
 | `POST /pedidos/{id}/pagamento` | — | — | — | — |
 | Cancelamento do pedido (GK-18) | — | — | — | — |
-| Listagem de pedidos (GK-23) | — | — | — | — |
+| Listagem de pedidos (GK-23) | prévia: ids de B na URL ignorados (PR #84, QA-R3-008) | — | Não | [Registro 03/12](REGISTRO-QA-2026-12-03.md) |
 | Biblioteca de chaves (GK-17) | — | — | — | — |
 | Carrinho (`/carrinho/itens/{id}`) | — | — | — | — |
 | **Total** | **— / —** | | **—** | |
@@ -58,20 +59,20 @@ Regras do protocolo: participantes diferentes dos cinco da R2; ambiente e commit
 
 | ID | Meta | Resultado Sprint 4 | Evidência |
 |---|---|---|---|
-| Q-01 | 100% | a medir | — |
-| Q-02 | 100% das rotas | a medir | — |
-| Q-03 | 0 duplicações | a medir | — |
+| Q-01 | 100% | parcial em 03/12: testes de senha verdes nos PRs #82 a #84; nenhuma rota nova devolve senha | CI dos PRs |
+| Q-02 | 100% das rotas | parcial em 03/12: 3 de 5 rotas novas com teste de acesso negado (`/administracao`, `GET /pedidos`, `/biblioteca`); cancelamento e busca ainda sem rota | [Registro 03/12](REGISTRO-QA-2026-12-03.md), PR #82 |
+| Q-03 | 0 duplicações | parcial em 03/12: teste 100×20 verde no CI dos PRs #82 a #85; nova medição depois do cancelamento (GK-18) | CI dos PRs |
 | Q-04 | 100% dos fluxos | a medir | — |
 | Q-05 | ≥ 4/5 em ≤ 5 min | a medir | — |
 | Q-06 | 100% | a medir | — |
-| Q-07 | 0 no fechamento | a medir | — |
-| Q-08 | 100% | a medir (— de 34 casos) | — |
-| Q-09 | 100% | a medir | — |
+| Q-07 | 0 no fechamento | 0 bugs abertos em 03/12 | Filtro de bugs do Jira |
+| Q-08 | 100% | parcial em 03/12: 9 de 34 casos da matriz executados pelo QA (26%), todos aprovados, mais 1 caso extra de paginação | [Registro 03/12](REGISTRO-QA-2026-12-03.md) |
+| Q-09 | 100% | em risco: a Ata da Planning não registrou as decisões de DoR (filtros da GK-20 e cancelamento repetido da GK-18) | Ata da Planning, 02/12 |
 | Q-10 | ≤ 20% | a medir (SM/PO) | — |
-| Q-11 | 100% dos PRs | a medir | — |
-| Q-12 | ≥ 90% | a medir | — |
+| Q-11 | 100% dos PRs | sem amostra em 03/12: nenhum PR integrado na sprint; os PRs #79 e #81 a #86 estão abertos e sem revisão | GitHub |
+| Q-12 | ≥ 90% | sem amostra em 03/12: nenhuma execução do CI na `main` desde 01/12 | GitHub Actions |
 | Q-13 | ≤ 20% desvio | a medir (SM) | — |
-| Q-14 | 0 | a medir | — |
+| Q-14 | 0 | parcial em 03/12: 0 erros do Ruff nos PRs #82 a #84 (`main` sem execução na sprint) | CI dos PRs e execução local |
 | Q-15 | 100% checklist | a medir | — |
 
 ## 5\. Bugs da sprint
@@ -82,13 +83,13 @@ Regras do protocolo: participantes diferentes dos cinco da R2; ambiente e commit
 
 ## 6\. Riscos (situação no fechamento)
 
-| ID | Risco | Situação no início | Situação no fechamento | Evidência |
-|---|---|---|---|---|
-| RQ-01 | Acesso cruzado a pedidos e chaves | Aberto (15, Evitar) | a preencher | — |
-| RQ-02 | Perfil indevido em função de administrador | Parcial (12, Mitigar) | a preencher (área admin; rotas de cadastro na Sprint 5) | — |
-| RQ-03 | Cancelamento inconsistente (proposta do QA) | Novo (12, Mitigar) | a preencher | — |
-| RQ-04 | Lote de chaves gravado pela metade | Aberto (9, Mitigar) | Fora da Sprint 4 (tratado na Sprint 5) | — |
-| RQ-05 | Cliente não conclui a compra ou não acha a chave | Aberto (9, Mitigar) | a preencher | — |
+| ID | Risco | Situação no início | Situação em 03/12 | Situação no fechamento | Evidência |
+|---|---|---|---|---|---|
+| RQ-01 | Acesso cruzado a pedidos e chaves | Aberto (15, Evitar) | Em tratamento: biblioteca e histórico isolados nos PRs #82 e #84, com testes A↔B; nada integrado ainda | a preencher | PR #82, [Registro 03/12](REGISTRO-QA-2026-12-03.md) |
+| RQ-02 | Perfil indevido em função de administrador | Parcial (12, Mitigar) | Em tratamento: área admin validada pelo QA no PR #83 (QA-R3-017 a 021); rotas de cadastro na Sprint 5 | a preencher | [Registro 03/12](REGISTRO-QA-2026-12-03.md) |
+| RQ-03 | Cancelamento inconsistente (proposta do QA) | Novo (12, Mitigar) | Sem tratamento: GK-18 no Backlog; aprovação do risco pela equipe ainda não registrada | a preencher | — |
+| RQ-04 | Lote de chaves gravado pela metade | Aberto (9, Mitigar) | Fora da Sprint 4 | Fora da Sprint 4 (tratado na Sprint 5) | — |
+| RQ-05 | Cliente não conclui a compra ou não acha a chave | Aberto (9, Mitigar) | Aguardando: GK-75 depende da biblioteca em homologação (prazo 07/12) | a preencher | — |
 
 ## 7\. Parecer de QA
 
@@ -99,3 +100,4 @@ A preencher na Review de 10/12: o que foi comprovado, o que ficou pendente e as 
 | Data | Registro | Responsável |
 |---|---|---|
 | 28/11/2026 | Estrutura do pré-relatório preparada; nenhum resultado medido | Pedro (QA) |
+| 03/12/2026 | Corte parcial: GK-19 e GK-23 validadas pelo QA nos PRs (9 casos da matriz e 1 extra, todos aprovados); indicadores parciais; riscos com situação de 03/12 | Pedro (QA) |
