@@ -82,3 +82,20 @@ Para fechar o driver: Pedro confere a execução integrada e explora a interface
 (GK-163); Wagner realiza a validação independente da entrega GK-49 (GK-174),
 sem revisar a própria implementação; Rodrigo registra o aceite. O protocolo e
 seu relatório não substituem essas etapas.
+
+## Verificação local da combinação — 02/12/2026
+
+Execução de Wagner às 21h14 (Fortaleza), combinando localmente a entrega do
+protocolo `ca79969` com a biblioteca de Pedro `2c45694`. Snapshot local completo:
+`187f291d1bff332947286998004a274cd0d86119`. A resolução de conflitos apenas
+preservou os imports/registro das duas rotas e as duas seções do README.
+Essa combinação não foi enviada à `main` ou incorporada aos PRs de implementação.
+
+Resultado: **20 controles aprovados, 4/4 tentativas cruzadas recusadas com 404
+(100%), zero vazamentos e dados fictícios removidos**. Os controles positivos de
+pedido e biblioteca foram aprovados para os dois clientes, assim como as
+tentativas de substituir identidade pela query. O JSON não contém credenciais,
+tokens ou códigos: [relatório publicável](evidencias/GK-70-combinacao-local-2026-12-02.json).
+
+O resultado comprova a execução técnica dessa combinação. GK-163, integração
+definitiva, validação independente e aceite do PO seguem o fluxo dos cards.
