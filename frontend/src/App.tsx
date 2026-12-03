@@ -5,6 +5,7 @@ import AdicionarAoCarrinho from "./AdicionarAoCarrinho";
 import Carrinho from "./Carrinho";
 import LimiteDeErro from "./LimiteDeErro";
 import Pedido from "./Pedido";
+import Administracao from "./Administracao";
 import {
   cadastrarCliente,
   destinoAposLogin,
@@ -872,9 +873,13 @@ function Conta({
 
 const ROTA_DE_PEDIDO = /^[/]pedidos[/][0-9]+$/;
 const rotaProtegida = (caminho: string) =>
-  ["/conta", "/carrinho"].includes(caminho) || ROTA_DE_PEDIDO.test(caminho);
+  ["/conta", "/carrinho", "/administracao"].includes(caminho) ||
+  ROTA_DE_PEDIDO.test(caminho);
 const retornoDaRota = (caminho: string) =>
-  caminho === "/carrinho" || ROTA_DE_PEDIDO.test(caminho) ? caminho : undefined;
+  ["/carrinho", "/administracao"].includes(caminho) ||
+  ROTA_DE_PEDIDO.test(caminho)
+    ? caminho
+    : undefined;
 
 function RedirecionarParaLogin({ retorno }: { retorno?: string }) {
   useEffect(() => {
@@ -910,6 +915,7 @@ export default function App() {
   const ehLogin = url.pathname === "/login";
   const ehConta = url.pathname === "/conta";
   const ehCarrinho = url.pathname === "/carrinho";
+  const ehAdministracao = url.pathname === "/administracao";
   const pedido = url.pathname.match(/^[/]pedidos[/]([1-9][0-9]{0,15})$/);
 
   const expirarSessao = useCallback((retorno?: string) => {
@@ -987,6 +993,15 @@ export default function App() {
             )}
             {sessao ? (
               <>
+                {sessao.usuario.perfil === "administrador" && (
+                  <Link
+                    href="/administracao"
+                    aria-current={ehAdministracao ? "page" : undefined}
+                    data-cy="menu-administracao"
+                  >
+                    Administração
+                  </Link>
+                )}
                 {sessao.usuario.perfil === "cliente" && (
                   <Link
                     href="/carrinho"
@@ -1038,6 +1053,16 @@ export default function App() {
               <Conta sessao={sessao} aoExpirar={expirarSessao} aoSair={sair} />
             ) : (
               <RedirecionarParaLogin />
+            )
+          ) : ehAdministracao ? (
+            sessao ? (
+              <Administracao
+                key={sessao.usuario.id}
+                sessao={sessao}
+                aoExpirar={() => expirarSessao("/administracao")}
+              />
+            ) : (
+              <RedirecionarParaLogin retorno="/administracao" />
             )
           ) : ehCarrinho ? (
             sessao ? (

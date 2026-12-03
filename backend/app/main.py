@@ -20,6 +20,7 @@ from fastapi.responses import JSONResponse
 from app.config import Configuracoes, carregar
 from app.db import fechar_pool
 from app.rotas import (
+    administracao,
     autenticacao,
     biblioteca,
     carrinho,
@@ -65,6 +66,7 @@ def criar_app(config: Configuracoes | None = None) -> FastAPI:
     app.include_router(catalogo.router)
     app.include_router(clientes.router)
     app.include_router(autenticacao.router)
+    app.include_router(administracao.router)
     app.include_router(carrinho.router)
     app.include_router(reservas.router)
     app.include_router(pedidos.router)
