@@ -1,6 +1,8 @@
 """GK-162: protocolo de pedidos com duas sessões e PostgreSQL local reais."""
 
 import pytest
+from fastapi import FastAPI
+from fastapi.testclient import TestClient
 from test_carrinho_banco import ambiente  # noqa: F401
 from test_pagamentos_banco import loja, pagar  # noqa: F401
 from test_reservas_banco import reserva  # noqa: F401
@@ -44,11 +46,8 @@ def test_acesso_cruzado_nao_revela_pedidos_ou_chaves(participantes):
     )
 
 
-def test_rota_ausente_nao_e_usada_como_prova_de_titularidade(participantes):
-    api, clientes = participantes
-    # Simula uma versão anterior à biblioteca, mesmo quando a GK-17 for integrada.
-    api.app.router.routes[:] = [
-        r for r in api.app.router.routes if getattr(r, "path", None) != "/biblioteca"
-    ]
-    with pytest.raises(ValueError, match="biblioteca precisa estar integrada"):
-        verificar_casos(api, clientes, biblioteca=True)
+def test_rota_ausente_nao_e_usada_como_prova_de_titularidade():
+    clientes = [ClienteDoProtocolo(n, {}, n, n, f"chave-ficticia-{n}") for n in (1, 2)]
+    with TestClient(FastAPI()) as api:
+        with pytest.raises(ValueError, match="biblioteca precisa estar integrada"):
+            verificar_casos(api, clientes, biblioteca=True)
