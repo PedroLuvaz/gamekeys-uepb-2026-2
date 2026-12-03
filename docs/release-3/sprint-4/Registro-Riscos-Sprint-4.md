@@ -14,10 +14,15 @@ preservando o registro histórico e as classificações existentes.
 
 ## Situação e ações
 
-Não há bloqueio ativo formalmente relatado pela equipe no corte. A disponibilidade
-flexível é uma condição de planejamento confirmada, sem carga horária fixa. As
-duas ocorrências técnicas locais abaixo tiveram contorno em 02/12; não são
-apresentadas como falhas da operação publicada.
+A disponibilidade flexível é uma condição de planejamento confirmada, sem carga
+horária fixa. As duas ocorrências técnicas locais abaixo tiveram contorno em
+02/12. Em complemento ao corte numérico de 10h24, foi registrado o impedimento
+documental I-S4-01 em 03/12: a publicação no Registro central está bloqueada por
+falta de acesso de edição. O acompanhamento da sprint continua disponível.
+
+| Impedimento | Abertura | Responsável | Ação e marco | Situação |
+| --- | --- | --- | --- | --- |
+| I-S4-01 — edição do Registro central recusada pelo Drive | 03/12/2026 | Wagner (SM), encaminhamento ao proprietário do arquivo | Obter edição e incluir este adendo antes da consolidação final da sprint. | Aberto; sem data de resolução. |
 
 | Referência | Situação observada e evidência | Ação e responsável | Marco de conferência |
 | --- | --- | --- | --- |
