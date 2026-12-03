@@ -106,7 +106,7 @@ DoD de referência: [DoD Sprint e Release](https://docs.google.com/spreadsheets/
 
 **Executado:**
 
-- **GK-19 (PR #83, `7f55989`):** QA-R3-017 a 021 executados pelo QA, 5 de 5 aprovados. Inclui tokens adulterados, assinados com outra chave, com `alg: none` e expirados, e o perfil relido do banco a cada requisição.
+- **GK-19 (PR #83, `7f55989`):** QA-R3-017 a 021 executados pelo QA, 5 de 5 aprovados. O QA-R3-021 só na parte de API; a tela tem evidência do autor no Cypress do #83 e segue pendente de execução independente. Inclui tokens adulterados, assinados com outra chave, com `alg: none` e expirados, e o perfil relido do banco a cada requisição.
 - **GK-23 (PR #84, `ab0cdd7`):** QA-R3-006 a 009 executados pelo QA, 4 de 4 aprovados, mais um caso extra de paginação também aprovado. Inclui os ids de outro cliente na URL e o 404 igual ao de pedido inexistente.
 - **GK-17 e GK-49 (PR #82, `596124f`):** backend da biblioteca com 15 testes do autor. A validação independente é do Wagner (GK-172 e GK-174) e ainda não foi registrada.
 - O CI está verde nos PRs #82, #83, #84 e #85. Nenhum bug está aberto no Jira.
@@ -114,9 +114,9 @@ DoD de referência: [DoD Sprint e Release](https://docs.google.com/spreadsheets/
 
 **Pendências:**
 
-- **Nada foi integrado à `main` na Sprint 4.** Os PRs #79 e #81 a #86 estão abertos e sem revisão. Os resultados acima valem para os commits dos PRs, e a regressão depois do merge continua pendente (QA-R3-031).
+- **Nenhum código de produto da Sprint 4 entrou na `main`.** Só o PR #79 (documentos) foi integrado, em 03/12 às 13h22 (Fortaleza), como `94ab68e`. Os resultados acima valem para os commits dos PRs, e a regressão depois do merge continua pendente (QA-R3-031).
 - **Ordem de integração:** o PR #84 está empilhado sobre o #83, e o #85 sobre o #84. A ordem precisa ser #83, depois #84, depois #85.
-- **Planilha de acompanhamento duplicada:** o PR #79 e o PR #81 adicionam o mesmo arquivo `docs/release-3/Acompanhamento-QA-R3.xlsx`. Combinar qual versão fica antes do merge.
+- **Plano oficial no Drive:** o [modelo do Wagner](https://docs.google.com/document/d/1mDdxtrJHCuWBl0R0OGmVV3VwQGZiLs9ScUxhb2EYeUE/edit) continua sem permissão de edição para o QA. Até o acesso ser liberado, a versão em preenchimento é a do Git e a [cópia do QA no Drive](https://docs.google.com/document/d/1D7dcJHas2efj4bj63UX6sHCXiBbMZ-H5wupsVyjl3d8/edit).
 - **Decisões de DoR:** a Ata da Planning de 02/12 registrou escopo e capacidade, mas não os pontos de DoR da seção 8. QA-R3-013 (GK-18) e QA-R3-027 (GK-20) continuam bloqueados.
 - **GK-18 e GK-20:** a GK-18 está no Backlog e a GK-20 em andamento, ambas sem PR. A GK-75 depende da biblioteca em homologação até 07/12.
 
