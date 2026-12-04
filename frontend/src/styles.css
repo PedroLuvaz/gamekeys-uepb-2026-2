@@ -1617,3 +1617,11 @@ p {
 .aviso-finalizacao p {
   margin: 0 0 1rem;
 }
+.link-biblioteca {
+  display: inline-block;
+  margin-top: 14px;
+  color: #31571d;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: underline;
+}

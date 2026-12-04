@@ -560,7 +560,9 @@ parte da regressão do backend no CI.
 `GET /biblioteca`, autenticado como cliente, lista por jogo as chaves dos pedidos
 entregues. O dono vem só do token: a rota não aceita identificador de cliente ou
 pedido, então um cliente não lê a biblioteca de outro. Sem compras, a resposta vem
-com a lista vazia. Veja o [contrato](docs/tecnico/api/GK-17-biblioteca.md).
+com a lista vazia. A tela fica em "Minha biblioteca" (`/biblioteca`), com o botão de
+copiar cada código e o convite ao catálogo quando ainda não há compras. Veja o
+[contrato e a tela](docs/tecnico/api/GK-17-biblioteca.md).
 
 ## Controle de acesso por perfil (GK-19)
 

@@ -226,6 +226,13 @@ export default function Pedido({
                     </li>
                   ))}
                 </ul>
+                <a
+                  className="link-biblioteca"
+                  href="/biblioteca"
+                  data-cy="link-biblioteca"
+                >
+                  Ver todas as minhas chaves na biblioteca →
+                </a>
               </section>
             )}
             {estado.pedido.status === "cancelado" && (
