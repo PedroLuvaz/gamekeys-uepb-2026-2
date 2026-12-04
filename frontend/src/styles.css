@@ -1461,6 +1461,8 @@ p {
     width: 100%;
     gap: 6px;
     justify-content: space-between;
+    flex-wrap: wrap;
+    row-gap: 8px;
   }
   .nav-catalogo {
     height: auto;
