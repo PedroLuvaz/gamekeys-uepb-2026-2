@@ -106,7 +106,7 @@ DoD de referência: [DoD Sprint e Release](https://docs.google.com/spreadsheets/
 
 **Executado:**
 
-- **GK-19 (PR #83, `7f55989`):** QA-R3-017 a 021 executados pelo QA, 5 de 5 aprovados. O QA-R3-021 só na parte de API; a tela tem evidência do autor no Cypress do #83 e segue pendente de execução independente. Inclui tokens adulterados, assinados com outra chave, com `alg: none` e expirados, e o perfil relido do banco a cada requisição.
+- **GK-19 (PR #83, `7f55989`):** QA-R3-017 a 021 executados pelo QA, 5 de 5 aprovados. O QA-R3-021 foi executado nas duas partes: API no PR e tela na `main` `34124eb`, com 7 de 7 cenários aprovados. Inclui tokens adulterados, assinados com outra chave, com `alg: none` e expirados, e o perfil relido do banco a cada requisição.
 - **GK-23 (PR #84, `ab0cdd7`):** QA-R3-006 a 009 executados pelo QA, 4 de 4 aprovados, mais um caso extra de paginação também aprovado. Inclui os ids de outro cliente na URL e o 404 igual ao de pedido inexistente.
 - **GK-17 e GK-49 (PR #82, `2c45694`):** backend da biblioteca com 15 testes do autor. A validação independente é do Wagner (GK-172 e GK-174) e ainda não foi registrada.
 - O CI está verde nos PRs #82, #83, #84, #85 e #87. Nenhum bug está aberto no Jira.

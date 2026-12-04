@@ -22,7 +22,7 @@ Situação: **em preenchimento. Corte original em 03/12/2026 (manhã), complemen
 | GK-17 Biblioteca | QA-R3-001 a 005 | — / 5 (validação independente pendente) | Wagner (GK-172) | PR #82 aberto, sem revisão | Verde | — | — | Backend pronto; testes do autor cobrem 001, 003, 004 e 005; tela (GK-171) pendente |
 | GK-23 Histórico | QA-R3-006 a 009 + extra | **5 / 5** | Pedro (GK-158), 03/12 | PR #84 mesclado por engano na branch de base; vai para a `main` pelo PR #87 (CI verde, aguarda revisão) | Verde | — | — | Validado pelo QA; aguarda o #87 e o aceite |
 | GK-18 Cancelar não pago | QA-R3-010 a 016 | — / 7 | Pedro (GK-166) | sem PR | — | — | — | Não iniciado no Jira; QA-R3-013 aguarda decisão do PO |
-| GK-19 Acesso por perfil | QA-R3-017 a 021 | **5 / 5** (QA-R3-021 só na API) | Pedro (GK-161), 03/12 | PR #83 aprovado e integrado à `main` em 03/12 (`34124eb`) | Verde | — | — | Na `main`; falta a execução independente da tela (QA-R3-021) e o aceite do PO |
+| GK-19 Acesso por perfil | QA-R3-017 a 021 | **5 / 5** (QA-R3-021 em API e tela) | Pedro (GK-161), 03/12 | PR #83 aprovado e integrado à `main` em 03/12 (`34124eb`) | Verde | — | — | Na `main`; validado pelo QA em API e tela; falta o aceite do PO |
 | GK-49 Isolamento | QA-R3-022 a 024 | — / 3 (validação independente pendente) | Wagner (GK-174) | PR #82 (biblioteca) | Verde | — | — | Biblioteca isolada (testes do autor); histórico isolado (QA-R3-008 aprovado); cancelamento ainda sem rota |
 | GK-70 Driver acesso cruzado | QA-R3-022 a 024 (versão integrada) | — / 3 | Execução Pedro (GK-163), revisão Wagner | Protocolo (GK-162) do PR #85 segue para a `main` pelo PR #87 | Verde | — | — | Protocolo pronto; execução depende da versão integrada |
 | GK-20 Busca e filtros | QA-R3-025 a 029 | — / 5 | Pedro (GK-169) | sem PR | — | — | — | Em andamento no Jira; QA-R3-027 aguarda a definição dos filtros |
@@ -66,7 +66,7 @@ Regras do protocolo: participantes diferentes dos cinco da R2; ambiente e commit
 | Q-05 | ≥ 4/5 em ≤ 5 min | a medir | — |
 | Q-06 | 100% | a medir | — |
 | Q-07 | 0 no fechamento | 0 bugs abertos em 03/12 | Filtro de bugs do Jira |
-| Q-08 | 100% | parcial em 03/12: 9 de 34 casos da matriz executados pelo QA (26%), todos aprovados, mais 1 caso extra de paginação. O QA-R3-021 conta só a parte de API; a parte de tela tem evidência do autor no Cypress do #83 e segue pendente de execução independente | [Registro 03/12](REGISTRO-QA-2026-12-03.md) |
+| Q-08 | 100% | parcial em 03/12: 9 de 34 casos da matriz executados pelo QA (26%), todos aprovados, mais 1 caso extra de paginação. O QA-R3-021 foi executado nas duas partes: API à tarde, no PR, e tela à noite, na `main` `34124eb` (7 de 7 aprovados) | [Registro 03/12](REGISTRO-QA-2026-12-03.md) |
 | Q-09 | 100% | em risco: a Ata da Planning não registrou as decisões de DoR (filtros da GK-20 e cancelamento repetido da GK-18) | Ata da Planning, 02/12 |
 | Q-10 | ≤ 20% | a medir (SM/PO) | — |
 | Q-11 | 100% dos PRs | parcial em 03/12 (fim do dia): 2 de 2 PRs integrados à `main` na sprint com aprovação de outro integrante (#79, de Wagner, aprovado por Rodrigo; #83, de Wagner, aprovado por Pedro). Os #84 e #85 foram mesclados em branches de base, não na `main`, e não entram na conta | GitHub |
@@ -102,4 +102,4 @@ A preencher na Review de 10/12: o que foi comprovado, o que ficou pendente e as 
 | 28/11/2026 | Estrutura do pré-relatório preparada; nenhum resultado medido | Pedro (QA) |
 | 03/12/2026 (manhã) | Corte parcial: GK-19 e GK-23 validadas pelo QA nos PRs (9 casos da matriz e 1 extra, todos aprovados); indicadores parciais; riscos com situação de 03/12 | Pedro (QA) |
 | 03/12/2026 (tarde) | Complemento: PR #79 integrado à `main` às 13h22 (Fortaleza); primeira amostra da Q-11 e da Q-12; cobertura do QA-R3-021 separada entre API e tela, conforme a revisão do Wagner no PR #81 | Pedro (QA) |
-| 03/12/2026 (fim do dia) | PR #83 (GK-19) integrado à `main` às 15h13; #84 e #85 mesclados em branches de base e encaminhados à `main` pelo PR #87; Q-11 e Q-12 em 2 de 2; plano oficial e planilha oficial do Drive preenchidos | Pedro (QA) |
+| 03/12/2026 (fim do dia) | PR #83 (GK-19) integrado à `main` às 15h13; #84 e #85 mesclados em branches de base e encaminhados à `main` pelo PR #87; Q-11 e Q-12 em 2 de 2; plano oficial e planilha oficial do Drive preenchidos. Tela do QA-R3-021 executada pelo QA na `main` (7 de 7 aprovados), com uma observação de aparência no menu | Pedro (QA) |
