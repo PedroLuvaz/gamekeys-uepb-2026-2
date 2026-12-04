@@ -31,7 +31,7 @@ O PR #84 está empilhado sobre o #83, e o #85 (GK-162) sobre o #84. A ordem de i
 | QA-R3-018 | Cliente chama a área admin | 403, "Esta área é exclusiva de administradores." | Igual ao esperado | EXECUTADO/APROVADO |
 | QA-R3-019 | Visitante sem token ou com esquema diferente de Bearer | 401 | Igual ao esperado | EXECUTADO/APROVADO |
 | QA-R3-020 | Token com assinatura alterada, assinado com outra chave, com `alg: none` ou expirado | 401 nos quatro | Igual ao esperado | EXECUTADO/APROVADO |
-| QA-R3-021 | Perfil vem do banco, não do token | Cliente recebe 403; depois de promovido no banco, 200 com o mesmo token | Igual ao esperado | EXECUTADO/APROVADO, só na parte de API |
+| QA-R3-021 | Perfil vem do banco, não do token | Cliente recebe 403; depois de promovido no banco, 200 com o mesmo token | Igual ao esperado | EXECUTADO/APROVADO (API à tarde; tela à noite, na `main`, ver complemento) |
 | QA-R3-006 | Três pedidos com datas diferentes, um deles entregue | Do mais recente ao mais antigo, com status e total corretos, sem códigos de chave | Igual ao esperado | EXECUTADO/APROVADO |
 | QA-R3-007 | Cliente sem pedidos | 200 com lista vazia e totais zero | Igual ao esperado | EXECUTADO/APROVADO |
 | QA-R3-008 | Cliente A tenta ver o pedido de B, pela lista com `usuario_id` e `cliente_id` de B e pelo detalhe | Lista só com pedidos de A; detalhe responde 404 igual ao de pedido inexistente | Igual ao esperado | EXECUTADO/APROVADO |
@@ -47,7 +47,7 @@ Suítes completas no mesmo ambiente:
 
 ## Limites desta validação
 
-- **QA-R3-021, cobertura separada.** A parte de API (perfil relido do banco a cada requisição) foi executada pelo QA e aprovada. A parte de tela (cliente digitando `/administracao`) não teve execução independente: foi conferida pela leitura do código, que pergunta ao servidor e mostra "Acesso restrito" quando recebe 403. A evidência dessa parte é do autor: `frontend/cypress/e2e/administracao.feature` do PR #83, cenários "Cliente tenta abrir a área diretamente" e "Sessão local adulterada não substitui a autorização do servidor", executados no job `frontend` do [run 46997749231](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/actions/runs/46997749231). A execução independente da tela continua pendente.
+- **QA-R3-021, cobertura separada (resolvida à noite, ver complemento).** A parte de API (perfil relido do banco a cada requisição) foi executada pelo QA e aprovada. A parte de tela (cliente digitando `/administracao`) não teve execução independente: foi conferida pela leitura do código, que pergunta ao servidor e mostra "Acesso restrito" quando recebe 403. A evidência dessa parte é do autor: `frontend/cypress/e2e/administracao.feature` do PR #83, cenários "Cliente tenta abrir a área diretamente" e "Sessão local adulterada não substitui a autorização do servidor", executados no job `frontend` do [run 46997749231](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/actions/runs/46997749231). A execução independente da tela foi feita à noite, na `main`, e está no complemento abaixo.
 - Os casos rodaram contra os PRs, não contra a `main`. A regressão depois do merge (QA-R3-031) continua pendente.
 - O isolamento da GK-23 também entra no protocolo da GK-70 (PR #85), que será executado na GK-163 com a versão integrada.
 
@@ -58,3 +58,30 @@ Suítes completas no mesmo ambiente:
 3. Apague os arquivos copiados depois da execução.
 
 Os arquivos ficam fora de `backend/tests/` de propósito: eles validam PRs que ainda não estão na `main`.
+
+## Complemento de 03/12/2026 (noite): QA-R3-021 na tela
+
+Execução independente da parte de tela do QA-R3-021, que estava só com a evidência do autor. A GK-19 já estava integrada à `main`, então a execução usou o código da `main`.
+
+| Campo | Registro |
+|---|---|
+| Versão | `main` em `34124eb` (PR #83), front e API do mesmo commit |
+| Ambiente | Local: API em 127.0.0.1:8001, front (Vite) em 127.0.0.1:5174, PostgreSQL 16 `gamekeys_teste` |
+| Ferramenta | Playwright com Chromium; o Cypress não pôde ser baixado neste ambiente |
+| Dados | Um cliente e um administrador criados pelo cadastro da API; o administrador foi promovido no banco com `update core.usuarios` |
+| Roteiro | [qa/qa_r3_021_tela.cjs](qa/qa_r3_021_tela.cjs) |
+
+| Cenário | Esperado | Obtido | Status |
+|---|---|---|---|
+| Visitante digita `/administracao` | Vai ao login com `retorno=/administracao`, sem chamar a API | Igual ao esperado | EXECUTADO/APROVADO |
+| Cliente logado | Não vê o menu "Administração" | Igual ao esperado | EXECUTADO/APROVADO |
+| Cliente digita `/administracao` | API responde 403 e a tela mostra "Acesso restrito", sem dado administrativo | Igual ao esperado | EXECUTADO/APROVADO |
+| Cliente altera o perfil para administrador na sessão do navegador | Servidor continua recusando | Igual ao esperado | EXECUTADO/APROVADO |
+| Administrador ativo | Vê o menu e a área autorizada com o próprio nome | Igual ao esperado | EXECUTADO/APROVADO |
+| Administrador rebaixado a cliente no banco, mesma sessão | Ao recarregar, a área passa a ser recusada | Igual ao esperado | EXECUTADO/APROVADO |
+| Token adulterado na sessão local | Volta ao login como sessão expirada, com retorno | Igual ao esperado | EXECUTADO/APROVADO |
+
+Resultado: **7 de 7 aprovados**. Com isso, o QA-R3-021 fica executado nas duas partes, API e tela.
+
+**Observação, sem defeito de segurança:** com a sessão local adulterada, o menu mostra o item "Administração", porque o menu lê o perfil guardado no navegador. A área continua recusada pelo servidor. É só aparência e não abre bug. Fica registrado para o PO decidir se o menu deve esperar a confirmação do servidor.
+
