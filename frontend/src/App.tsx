@@ -6,6 +6,7 @@ import Carrinho from "./Carrinho";
 import LimiteDeErro from "./LimiteDeErro";
 import Pedido from "./Pedido";
 import Administracao from "./Administracao";
+import Biblioteca from "./Biblioteca";
 import {
   cadastrarCliente,
   destinoAposLogin,
@@ -873,10 +874,10 @@ function Conta({
 
 const ROTA_DE_PEDIDO = /^[/]pedidos[/][0-9]+$/;
 const rotaProtegida = (caminho: string) =>
-  ["/conta", "/carrinho", "/administracao"].includes(caminho) ||
+  ["/conta", "/carrinho", "/biblioteca", "/administracao"].includes(caminho) ||
   ROTA_DE_PEDIDO.test(caminho);
 const retornoDaRota = (caminho: string) =>
-  ["/carrinho", "/administracao"].includes(caminho) ||
+  ["/carrinho", "/biblioteca", "/administracao"].includes(caminho) ||
   ROTA_DE_PEDIDO.test(caminho)
     ? caminho
     : undefined;
@@ -916,6 +917,7 @@ export default function App() {
   const ehConta = url.pathname === "/conta";
   const ehCarrinho = url.pathname === "/carrinho";
   const ehAdministracao = url.pathname === "/administracao";
+  const ehBiblioteca = url.pathname === "/biblioteca";
   const pedido = url.pathname.match(/^[/]pedidos[/]([1-9][0-9]{0,15})$/);
 
   const expirarSessao = useCallback((retorno?: string) => {
@@ -1004,6 +1006,16 @@ export default function App() {
                 )}
                 {sessao.usuario.perfil === "cliente" && (
                   <Link
+                    href="/biblioteca"
+                    className="nav-biblioteca"
+                    aria-current={ehBiblioteca ? "page" : undefined}
+                    data-cy="menu-biblioteca"
+                  >
+                    Minha biblioteca
+                  </Link>
+                )}
+                {sessao.usuario.perfil === "cliente" && (
+                  <Link
                     href="/carrinho"
                     className="nav-carrinho"
                     aria-current={ehCarrinho ? "page" : undefined}
@@ -1063,6 +1075,16 @@ export default function App() {
               />
             ) : (
               <RedirecionarParaLogin retorno="/administracao" />
+            )
+          ) : ehBiblioteca ? (
+            sessao ? (
+              <Biblioteca
+                key={sessao.usuario.id}
+                sessao={sessao}
+                aoExpirar={() => expirarSessao("/biblioteca")}
+              />
+            ) : (
+              <RedirecionarParaLogin retorno="/biblioteca" />
             )
           ) : ehCarrinho ? (
             sessao ? (

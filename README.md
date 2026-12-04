@@ -555,6 +555,15 @@ verifica pedidos pagos e pendentes após aumento ou redução do catálogo, alé
 confirmar que compras novas usam o preço atualizado. Os quatro cenários fazem
 parte da regressão do backend no CI.
 
+## Biblioteca de chaves (GK-17 / GK-49)
+
+`GET /biblioteca`, autenticado como cliente, lista por jogo as chaves dos pedidos
+entregues. O dono vem só do token: a rota não aceita identificador de cliente ou
+pedido, então um cliente não lê a biblioteca de outro. Sem compras, a resposta vem
+com a lista vazia. A tela fica em "Minha biblioteca" (`/biblioteca`), com o botão de
+copiar cada código e o convite ao catálogo quando ainda não há compras. Veja o
+[contrato e a tela](docs/tecnico/api/GK-17-biblioteca.md).
+
 ## Controle de acesso por perfil (GK-19)
 
 Administradores acessam `/administracao` pelo menu. A API `GET /administracao`
