@@ -27,12 +27,13 @@
     {
       "ref": "pipeline",
       "title": "GameKeys - Relatório do Pipeline R3",
-      "owner": "Rodrigo",
+      "owner": "Pedro",
       "card": "GK-154",
       "path": "docs/release-3/Relatorio-do-Pipeline-R3.docx",
+      "workingCopy": "docs/release-3/Relatorio-do-Pipeline-R3.md",
       "driveUrl": "https://docs.google.com/document/d/13KxG-uAs2i4-YQUP_LTSt563xYzDFdg1sOwfpxu6Uro/edit?usp=drivesdk",
       "sourceTemplateId": "1ytrAHueI3WjsGOLkoqxo27KSbnhg9-GlQYWEpLBQHkk",
-      "state": "modelo para preenchimento"
+      "state": "preenchido no Drive (corte de 05/12/2026; Pedro assumiu em 05/12)"
     },
     {
       "ref": "notes",
@@ -52,7 +53,7 @@
       "path": "docs/release-3/Plano-de-Qualidade-e-Testes-Release-3.docx",
       "driveUrl": "https://docs.google.com/document/d/1mDdxtrJHCuWBl0R0OGmVV3VwQGZiLs9ScUxhb2EYeUE/edit?usp=drivesdk",
       "sourceTemplateId": "1IFobma41GfA1SwybH1yJDNPN8vf76YyoLbZQ1Cg2DC4",
-      "state": "preenchido no Drive (versão 0.3, corte de 05/12/2026)",
+      "state": "preenchido no Drive (versão 0.4, corte de 05/12/2026)",
       "workingCopy": "docs/release-3/Plano-de-Qualidade-e-Testes-Release-3.md"
     },
     {
