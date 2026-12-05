@@ -68,15 +68,15 @@ impedem que biblioteca ausente seja tratada como prova válida.
 
 ## Evidências, integração e fechamento
 
-O CI executa o escopo de pedidos após a regressão e guarda
-`backend/relatorios/isolamento-gk70-pedidos.json` no artefato
-`relatorios-de-teste`. O relatório é associado ao SHA de cada execução. A descrição
+Desde 05/12/2026, com a biblioteca integrada à `main` pelo PR #82, o CI executa o
+escopo completo depois da regressão e guarda `backend/relatorios/isolamento-gk70.json`
+no artefato `relatorios-de-teste`. Antes disso, rodava só o escopo de pedidos. O relatório é associado ao SHA de cada execução. A descrição
 do PR vincula os runs e artefatos conferidos desse commit, como exige o projeto.
 
-A biblioteca está na entrega independente de Pedro (PR #82). Até sua integração,
-o CI deste PR comprova o recorte de pedidos. A verificação completa pode ser
-reproduzida em combinação local identificada pelos commits das duas entregas;
-isso não afirma que estejam integradas na `main`, homologadas ou aceitas.
+A execução independente do driver na versão integrada (GK-163) foi feita pelo QA em
+05/12 na `main` `04870dc`: 20 controles, 4/4 recusas 404, zero vazamentos
+([registro](../../release-3/sprint-4/testes/REGISTRO-QA-2026-12-05.md)). Isso não
+afirma homologação nem aceite do PO.
 
 Para fechar o driver: Pedro confere a execução integrada e explora a interface
 (GK-163); Wagner realiza a validação independente da entrega GK-49 (GK-174),
