@@ -22,6 +22,7 @@ from test_pagamentos_banco import loja, pagar  # noqa: F401
 from test_reservas_banco import reserva  # noqa: F401
 
 from app.main import criar_app
+from app.servicos import historico_pedidos
 
 INVENTARIO = {
     ("GET", "/auth/me"): "Devolve só a conta do token.",
@@ -34,6 +35,7 @@ INVENTARIO = {
         "/carrinho/itens/{jogo_id}",
     ): "jogo_id é do catálogo; remove só do carrinho do token.",
     ("POST", "/pedidos/reservas"): "Cria o pedido para o dono do token; campos extras recusados.",
+    ("GET", "/pedidos"): "Histórico só do token; IDs de cliente na URL são ignorados (GK-23).",
     ("GET", "/pedidos/{pedido_id}"): "Pedido de outro cliente responde 404 igual ao inexistente.",
     ("POST", "/pedidos/{pedido_id}/pagamento"): "Pedido de outro cliente responde 404 sem pagar.",
     ("GET", "/biblioteca"): "Chaves só dos pedidos do token; IDs na URL são ignorados.",
@@ -58,8 +60,9 @@ def test_inventario_cobre_todas_as_rotas_protegidas():
     assert not removidas, f"Rotas do inventário que não existem mais: {removidas}"
 
 
-def test_cliente_a_nao_ve_nem_altera_dados_do_cliente_b(acervo):  # noqa: F811
+def test_cliente_a_nao_ve_nem_altera_dados_do_cliente_b(acervo, monkeypatch):  # noqa: F811
     """GK-49, cenários 1 e 2: cada rota do inventário chamada por A contra dados de B."""
+    monkeypatch.setattr(historico_pedidos, "obter_pool", lambda: acervo.pool)
     exercitadas = set()
 
     def chamar(metodo, modelo, headers, **opcoes):
@@ -70,7 +73,7 @@ def test_cliente_a_nao_ve_nem_altera_dados_do_cliente_b(acervo):  # noqa: F811
     cliente_a, headers_a = acervo.cliente()
     cliente_b, headers_b = acervo.cliente()
     jogo_a, jogo_b = acervo.jogo_fisico(2), acervo.jogo_fisico(4)
-    _, chaves_a = acervo.comprar(headers_a, jogo_a)
+    pedido_a, chaves_a = acervo.comprar(headers_a, jogo_a)
     pedido_pago_b, chaves_b = acervo.comprar(headers_b, jogo_b)
     pedido_aberto_b = acervo.pedido_reservado(headers_b, jogo_b)
     assert adicionar(acervo, headers_b, jogo_b, 2).status_code == 200
@@ -137,6 +140,12 @@ def test_cliente_a_nao_ve_nem_altera_dados_do_cliente_b(acervo):  # noqa: F811
             json={"metodo": "pix"},
         )
         assert r.status_code == 404 and sem_dados_de_b(r)
+
+    # Histórico: só o pedido de A, mesmo com a identidade de B na URL.
+    r = chamar("GET", "/pedidos", headers_a, params=identidade_b)
+    assert r.status_code == 200 and sem_dados_de_b(r)
+    assert [p["pedido_id"] for p in r.json()["itens"]] == [pedido_a]
+    assert r.json()["total"] == 1
 
     # Biblioteca: só as chaves de A, mesmo com IDs de B na URL.
     r = chamar(

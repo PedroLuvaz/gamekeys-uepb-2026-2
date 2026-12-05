@@ -575,6 +575,23 @@ reutilizar a dependência `administrador_atual`.
 O contrato e os testes estão em
 [GK-19 — acesso por perfil](docs/tecnico/api/GK-19-acesso-por-perfil.md).
 
+## Histórico de pedidos (GK-23)
+
+Clientes acessam **Meus pedidos** em `/pedidos`. A API `GET /pedidos?pagina=1`
+lista apenas pedidos do cliente autenticado, do mais recente ao mais antigo,
+com data, status e valor gravado na compra. Cada página tem até 20 pedidos;
+a listagem não transporta códigos de ativação. Os detalhes usam o endpoint
+existente `/pedidos/{id}`, que retorna 404 para pedidos de outra pessoa.
+
+A migração `0008_historico_pedidos.sql` acrescenta um índice para o filtro por
+cliente e ordenação; deve ser aplicada pelo responsável do banco antes da
+homologação. Não altera dados, papéis ou permissões. Consulte o
+[contrato e validação da GK-23](docs/tecnico/api/GK-23-historico-de-pedidos.md).
+
+O [protocolo de isolamento GK-70/GK-162](docs/tecnico/qa/GK-70-protocolo-isolamento.md)
+exercita duas contas e pedidos pagos no banco local. O CI publica seu relatório
+de pedidos; a verificação completa também exige a biblioteca integrada.
+
 ## Commits e branches
 
 - Branch: `<tipo>/GK-<número>-descricao-curta` (ex.: `feature/GK-12-carrinho-alterar-itens`)

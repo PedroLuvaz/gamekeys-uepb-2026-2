@@ -7,6 +7,7 @@ import LimiteDeErro from "./LimiteDeErro";
 import Pedido from "./Pedido";
 import Administracao from "./Administracao";
 import Biblioteca from "./Biblioteca";
+import HistoricoDePedidos from "./HistoricoDePedidos";
 import {
   cadastrarCliente,
   destinoAposLogin,
@@ -874,11 +875,13 @@ function Conta({
 
 const ROTA_DE_PEDIDO = /^[/]pedidos[/][0-9]+$/;
 const rotaProtegida = (caminho: string) =>
-  ["/conta", "/carrinho", "/biblioteca", "/administracao"].includes(caminho) ||
-  ROTA_DE_PEDIDO.test(caminho);
+  ["/conta", "/carrinho", "/biblioteca", "/administracao", "/pedidos"].includes(
+    caminho,
+  ) || ROTA_DE_PEDIDO.test(caminho);
 const retornoDaRota = (caminho: string) =>
-  ["/carrinho", "/biblioteca", "/administracao"].includes(caminho) ||
-  ROTA_DE_PEDIDO.test(caminho)
+  ["/carrinho", "/biblioteca", "/administracao", "/pedidos"].includes(
+    caminho,
+  ) || ROTA_DE_PEDIDO.test(caminho)
     ? caminho
     : undefined;
 
@@ -918,6 +921,7 @@ export default function App() {
   const ehCarrinho = url.pathname === "/carrinho";
   const ehAdministracao = url.pathname === "/administracao";
   const ehBiblioteca = url.pathname === "/biblioteca";
+  const ehHistorico = url.pathname === "/pedidos";
   const pedido = url.pathname.match(/^[/]pedidos[/]([1-9][0-9]{0,15})$/);
 
   const expirarSessao = useCallback((retorno?: string) => {
@@ -1002,6 +1006,15 @@ export default function App() {
                     data-cy="menu-administracao"
                   >
                     Administração
+                  </Link>
+                )}
+                {sessao.usuario.perfil === "cliente" && (
+                  <Link
+                    href="/pedidos"
+                    aria-current={ehHistorico ? "page" : undefined}
+                    data-cy="menu-pedidos"
+                  >
+                    Meus pedidos
                   </Link>
                 )}
                 {sessao.usuario.perfil === "cliente" && (
@@ -1096,6 +1109,18 @@ export default function App() {
               />
             ) : (
               <RedirecionarParaLogin retorno="/carrinho" />
+            )
+          ) : ehHistorico ? (
+            sessao ? (
+              <HistoricoDePedidos
+                key={`${sessao.usuario.id}-${paginaValida(url.searchParams.get("pagina"))}`}
+                sessao={sessao}
+                pagina={paginaValida(url.searchParams.get("pagina"))}
+                aoExpirar={() => expirarSessao(`${url.pathname}${url.search}`)}
+                aoPaginar={(pagina) => irPara(`/pedidos?pagina=${pagina}`)}
+              />
+            ) : (
+              <RedirecionarParaLogin retorno={`${url.pathname}${url.search}`} />
             )
           ) : pedido ? (
             sessao ? (
