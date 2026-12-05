@@ -52,7 +52,8 @@
       "path": "docs/release-3/Plano-de-Qualidade-e-Testes-Release-3.docx",
       "driveUrl": "https://docs.google.com/document/d/1mDdxtrJHCuWBl0R0OGmVV3VwQGZiLs9ScUxhb2EYeUE/edit?usp=drivesdk",
       "sourceTemplateId": "1IFobma41GfA1SwybH1yJDNPN8vf76YyoLbZQ1Cg2DC4",
-      "state": "modelo para preenchimento"
+      "state": "preenchido no Drive (versão 0.3, corte de 05/12/2026)",
+      "workingCopy": "docs/release-3/Plano-de-Qualidade-e-Testes-Release-3.md"
     },
     {
       "ref": "planning",
@@ -112,7 +113,7 @@
       "path": "docs/release-3/Acompanhamento-QA-R3.xlsx",
       "driveUrl": "https://docs.google.com/spreadsheets/d/14KzBixl4VSOzBkbSITEfVc2ihrQ2HK34rmzvcPPHFSg/edit?usp=drivesdk",
       "sourceTemplateId": "1ZJsomiV2_mLoEhCEVhpdOIKnlsPTkwyq43jIpFViLOQ",
-      "state": "modelo para preenchimento"
+      "state": "preenchida no Drive (corte de 03/12/2026)"
     }
   ]
 }
