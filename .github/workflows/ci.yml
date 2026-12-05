@@ -112,8 +112,8 @@ jobs:
       - name: Protocolo de isolamento de pedidos (GK-162 / GK-70)
         run: |
           set -o pipefail
-          python -m qa.gk70_isolamento --escopo pedidos --commit "$GITHUB_SHA" \
-            | tee relatorios/isolamento-gk70-pedidos.json
+          python -m qa.gk70_isolamento --escopo completo --commit "$GITHUB_SHA" \
+            | tee relatorios/isolamento-gk70.json
 
       # GK-129: 20 compras simultâneas da última chave em 100 rodadas, com o relatório em JSON
       # guardado como evidência (GK-130), usando o serviço real de reserva da GK-15.
