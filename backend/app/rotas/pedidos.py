@@ -3,14 +3,14 @@
 from typing import Annotated
 
 import psycopg
-from fastapi import APIRouter, Depends, HTTPException, Path
+from fastapi import APIRouter, Depends, HTTPException, Path, Query
 from psycopg_pool import PoolTimeout
 
 from app.db import BancoNaoConfigurado
 from app.esquemas.clientes import ClienteCadastrado
-from app.esquemas.pedidos import PedidoDetalhado, SolicitacaoPagamento
+from app.esquemas.pedidos import HistoricoDePedidos, PedidoDetalhado, SolicitacaoPagamento
 from app.rotas.autenticacao import usuario_atual
-from app.servicos import carrinho, pagamentos
+from app.servicos import carrinho, historico_pedidos, pagamentos
 
 router = APIRouter(prefix="/pedidos", tags=["pedidos"])
 
@@ -21,6 +21,20 @@ RESPOSTAS = {
     404: {"description": "Pedido inexistente ou de outro cliente."},
     503: {"description": "Banco indisponível ou tempo limite excedido."},
 }
+
+
+@router.get("", response_model=HistoricoDePedidos, responses=RESPOSTAS)
+def historico(
+    cliente: Annotated[ClienteCadastrado, Depends(usuario_atual)],
+    pagina: Annotated[int, Query(ge=1, le=2147483647)] = 1,
+) -> HistoricoDePedidos:
+    """Lista somente os próprios pedidos, dos mais recentes aos mais antigos."""
+    try:
+        return historico_pedidos.consultar(cliente, pagina)
+    except carrinho.ClienteNaoPermitido as erro:
+        raise HTTPException(403, "O histórico é exclusivo de clientes.") from erro
+    except (BancoNaoConfigurado, psycopg.Error, PoolTimeout) as erro:
+        raise HTTPException(503, "Histórico temporariamente indisponível.") from erro
 
 
 @router.get("/{pedido_id}", response_model=PedidoDetalhado, responses=RESPOSTAS)

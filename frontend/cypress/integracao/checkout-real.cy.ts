@@ -76,6 +76,50 @@ describe("GK-14 — finalização com API e PostgreSQL reais", () => {
       );
   }
 
+  it("GK-23 mostra histórico vazio para cliente autenticado sem compras", () => {
+    entrar();
+    cy.get('[data-cy="menu-pedidos"]').click();
+    cy.location("pathname").should("eq", "/pedidos");
+    cy.get('[data-cy="historico-vazio"]').should(
+      "contain.text",
+      "Você ainda não fez pedidos",
+    );
+    cy.get('[data-cy="historico-pedido"]').should("not.exist");
+  });
+
+  it("GK-23 acompanha o pedido real antes e depois do pagamento com preço preservado", () => {
+    entrar();
+    adicionar();
+    cy.get('[data-cy="finalizar-compra"]').click();
+    cy.get('[data-cy="total-pedido"]').should("contain.text", "19,90");
+    cy.location("pathname").then((caminho) => {
+      cy.get('[data-cy="menu-pedidos"]').click();
+      cy.get('[data-cy="historico-pedido"]')
+        .should("have.length", 1)
+        .and("contain.text", "Aguardando pagamento")
+        .and("contain.text", "19,90");
+      cy.get('[data-cy="historico-pedido"] a')
+        .should("have.attr", "href", caminho)
+        .click();
+    });
+    cy.get('[data-cy="confirmar-pagamento"]').click();
+    cy.get('[data-cy="chave-entregue"]').should("have.length", 1);
+    cy.then(() =>
+      cy.task(
+        "checkout:alterar-preco",
+        { chave: fixture!.chave },
+        { log: false },
+      ),
+    );
+    cy.get('[data-cy="menu-pedidos"]').click();
+    cy.get('[data-cy="historico-pedido"]')
+      .should("have.length", 1)
+      .and("contain.text", "Entregue")
+      .and("contain.text", "19,90");
+    cy.contains("GK-DEMO-SEM-VALOR").should("not.exist");
+    cy.screenshot("GK-23-historico-api-postgres-reais");
+  });
+
   it("cria o pedido, congela o preço e entrega somente após pagar o valor gravado", () => {
     entrar();
     adicionar();
@@ -230,5 +274,47 @@ describe("GK-14 — finalização com API e PostgreSQL reais", () => {
         });
       });
     conferir({ pedidos: 1, reservadas: 1, vendidas: 0, pagamentos: 0 });
+  });
+
+  it("GK-17 mostra biblioteca vazia para cliente autenticado sem compras", () => {
+    entrar();
+    cy.get('[data-cy="menu-biblioteca"]').click();
+    cy.location("pathname").should("eq", "/biblioteca");
+    cy.get('[data-cy="biblioteca-vazia"]').should("be.visible");
+    cy.get('[data-cy="biblioteca-convite"]').should("have.attr", "href", "/");
+    cy.get('[data-cy="biblioteca-chave"]').should("not.exist");
+  });
+
+  it("GK-17 leva a chave paga para a biblioteca só do dono", () => {
+    entrar();
+    adicionar();
+    cy.get('[data-cy="finalizar-compra"]').click();
+    cy.location("pathname").should("match", /^\/pedidos\/\d+$/);
+    cy.get('[data-cy="confirmar-pagamento"]').click();
+    cy.get('[data-cy="chave-entregue"] code')
+      .should("have.length", 1)
+      .invoke("text")
+      .then((codigo) => {
+        cy.get('[data-cy="link-biblioteca"]').click();
+        cy.location("pathname").should("eq", "/biblioteca");
+        cy.get('[data-cy="biblioteca-chave"]').should("have.length", 1);
+        cy.get('[data-cy="biblioteca-codigo"]').should("have.text", codigo);
+        cy.screenshot("GK-17-biblioteca-api-postgres-reais");
+        cy.request({
+          method: "POST",
+          url: "/api/auth/login",
+          body: { email: fixture!.emailMenor, senha: fixture!.senha },
+          log: false,
+        }).then(({ body }) => {
+          cy.request({
+            url: "/api/biblioteca",
+            headers: { Authorization: `Bearer ${body.access_token}` },
+            log: false,
+          }).then(({ body: outra }) => {
+            expect(JSON.stringify(outra)).not.to.contain(codigo);
+          });
+        });
+      });
+    conferir({ pedidos: 1, vendidas: 1, pagamentos: 1 });
   });
 });

@@ -104,6 +104,21 @@ export interface PedidoDetalhado {
   chaves: ChaveEntregue[];
 }
 
+export interface ResumoDoPedido {
+  pedido_id: number;
+  status: StatusDoPedido;
+  valor_total: string;
+  criado_em: string;
+}
+
+export interface HistoricoConsultado {
+  itens: ResumoDoPedido[];
+  pagina: number;
+  por_pagina: number;
+  total: number;
+  total_paginas: number;
+}
+
 export interface PedidoReservado {
   pedido_id: number;
   status: StatusDoPedido;
@@ -115,7 +130,9 @@ export function destinoAposLogin(retorno: string | null) {
   // Só permite voltar para rotas internas conhecidas; nunca para endereço externo.
   return retorno &&
     (retorno === "/carrinho" ||
+      retorno === "/biblioteca" ||
       retorno === "/administracao" ||
+      /^\/pedidos(?:\?pagina=[1-9][0-9]{0,9})?$/.test(retorno) ||
       /^\/pedidos\/\d+$/.test(retorno) ||
       /^\/jogos\/\d+\/?(?:\?origem=\d+)?$/.test(retorno))
     ? retorno
@@ -488,6 +505,52 @@ const ehValor = (valor: unknown): valor is string =>
 const ehIdentificador = (valor: unknown): valor is number =>
   typeof valor === "number" && Number.isInteger(valor) && valor > 0;
 
+export async function consultarHistorico(
+  token: string,
+  pagina: number,
+  signal?: AbortSignal,
+): Promise<HistoricoConsultado> {
+  const corpo = await consultarRecursoAutenticado(
+    token,
+    `/pedidos?pagina=${pagina}`,
+    "Não foi possível carregar seus pedidos.",
+    signal,
+  );
+  const dados = corpo as Partial<HistoricoConsultado> | null;
+  if (
+    !dados ||
+    typeof dados !== "object" ||
+    dados.pagina !== pagina ||
+    dados.por_pagina !== 20 ||
+    !Number.isSafeInteger(dados.total) ||
+    Number(dados.total) < 0 ||
+    dados.total_paginas !== Math.ceil(Number(dados.total) / 20) ||
+    !Array.isArray(dados.itens) ||
+    dados.itens.length !==
+      Math.min(20, Math.max(0, Number(dados.total) - (pagina - 1) * 20)) ||
+    !dados.itens.every(
+      (item) =>
+        item &&
+        ehIdentificador(item.pedido_id) &&
+        Number.isSafeInteger(item.pedido_id) &&
+        ["aguardando_pagamento", "pago", "entregue", "cancelado"].includes(
+          item.status,
+        ) &&
+        ehValor(item.valor_total) &&
+        typeof item.criado_em === "string" &&
+        /^\d{4}-\d{2}-\d{2}T/.test(item.criado_em) &&
+        Number.isFinite(Date.parse(item.criado_em)),
+    ) ||
+    new Set(dados.itens.map((item) => item.pedido_id)).size !==
+      dados.itens.length
+  )
+    throw new ErroDaApi(
+      "O servidor retornou um histórico inválido. Tente novamente.",
+      0,
+    );
+  return dados as HistoricoConsultado;
+}
+
 function reservaValida(corpo: unknown): corpo is PedidoReservado {
   if (!corpo || typeof corpo !== "object") return false;
   const pedido = corpo as Partial<PedidoReservado>;
@@ -745,4 +808,86 @@ export function precoEmReais(preco: string) {
       parte.type === "fraction" ? centavos.padEnd(2, "0") : parte.value,
     )
     .join("");
+}
+
+export interface ChaveNaBiblioteca {
+  codigo: string;
+  pedido_id: number;
+  entregue_em: string;
+}
+
+export interface JogoNaBiblioteca {
+  jogo_id: number;
+  slug: string;
+  nome: string;
+  capa_url: string | null;
+  chaves: ChaveNaBiblioteca[];
+}
+
+export interface BibliotecaConsultada {
+  total_chaves: number;
+  jogos: JogoNaBiblioteca[];
+}
+
+const ehData = (valor: unknown): valor is string =>
+  typeof valor === "string" &&
+  /^\d{4}-\d{2}-\d{2}T/.test(valor) &&
+  Number.isFinite(Date.parse(valor));
+
+function bibliotecaValida(corpo: unknown): corpo is BibliotecaConsultada {
+  if (!corpo || typeof corpo !== "object") return false;
+  const dados = corpo as Partial<BibliotecaConsultada>;
+  if (
+    !Number.isSafeInteger(dados.total_chaves) ||
+    Number(dados.total_chaves) < 0 ||
+    !Array.isArray(dados.jogos)
+  )
+    return false;
+  const jogosValidos = dados.jogos.every(
+    (jogo) =>
+      jogo &&
+      ehIdentificador(jogo.jogo_id) &&
+      typeof jogo.slug === "string" &&
+      typeof jogo.nome === "string" &&
+      jogo.nome.trim() !== "" &&
+      (jogo.capa_url === null || typeof jogo.capa_url === "string") &&
+      Array.isArray(jogo.chaves) &&
+      jogo.chaves.length > 0 &&
+      jogo.chaves.every(
+        (chave) =>
+          chave &&
+          typeof chave.codigo === "string" &&
+          chave.codigo.trim() !== "" &&
+          ehIdentificador(chave.pedido_id) &&
+          ehData(chave.entregue_em),
+      ),
+  );
+  if (!jogosValidos) return false;
+  const codigos = dados.jogos.flatMap((jogo) =>
+    jogo.chaves.map((chave) => chave.codigo),
+  );
+  // O total precisa bater com as chaves recebidas e nenhum código pode se repetir.
+  return (
+    codigos.length === dados.total_chaves &&
+    new Set(codigos).size === codigos.length &&
+    new Set(dados.jogos.map((jogo) => jogo.jogo_id)).size === dados.jogos.length
+  );
+}
+
+export async function consultarBiblioteca(
+  token: string,
+  signal?: AbortSignal,
+): Promise<BibliotecaConsultada> {
+  const corpo = await consultarRecursoAutenticado(
+    token,
+    "/biblioteca",
+    "Não foi possível carregar sua biblioteca.",
+    signal,
+  );
+  if (!bibliotecaValida(corpo))
+    throw new ErroDaApi(
+      "O servidor retornou uma biblioteca inválida. Tente novamente.",
+      0,
+    );
+  return corpo;
 }

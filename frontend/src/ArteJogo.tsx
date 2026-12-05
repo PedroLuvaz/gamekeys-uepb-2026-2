@@ -14,7 +14,7 @@ export default function ArteJogo({
   jogo,
   grande = false,
 }: {
-  jogo: Jogo;
+  jogo: Pick<Jogo, "nome" | "slug" | "capa_url">;
   grande?: boolean;
 }) {
   const uid = useId();
