@@ -22,6 +22,7 @@ from app.db import fechar_pool
 from app.rotas import (
     administracao,
     autenticacao,
+    biblioteca,
     carrinho,
     catalogo,
     clientes,
@@ -69,6 +70,7 @@ def criar_app(config: Configuracoes | None = None) -> FastAPI:
     app.include_router(carrinho.router)
     app.include_router(reservas.router)
     app.include_router(pedidos.router)
+    app.include_router(biblioteca.router)
     return app
 
 

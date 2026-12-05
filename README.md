@@ -555,6 +555,15 @@ verifica pedidos pagos e pendentes após aumento ou redução do catálogo, alé
 confirmar que compras novas usam o preço atualizado. Os quatro cenários fazem
 parte da regressão do backend no CI.
 
+## Biblioteca de chaves (GK-17 / GK-49)
+
+`GET /biblioteca`, autenticado como cliente, lista por jogo as chaves dos pedidos
+entregues. O dono vem só do token: a rota não aceita identificador de cliente ou
+pedido, então um cliente não lê a biblioteca de outro. Sem compras, a resposta vem
+com a lista vazia. A tela fica em "Minha biblioteca" (`/biblioteca`), com o botão de
+copiar cada código e o convite ao catálogo quando ainda não há compras. Veja o
+[contrato e a tela](docs/tecnico/api/GK-17-biblioteca.md).
+
 ## Controle de acesso por perfil (GK-19)
 
 Administradores acessam `/administracao` pelo menu. A API `GET /administracao`
@@ -565,6 +574,23 @@ reutilizar a dependência `administrador_atual`.
 
 O contrato e os testes estão em
 [GK-19 — acesso por perfil](docs/tecnico/api/GK-19-acesso-por-perfil.md).
+
+## Histórico de pedidos (GK-23)
+
+Clientes acessam **Meus pedidos** em `/pedidos`. A API `GET /pedidos?pagina=1`
+lista apenas pedidos do cliente autenticado, do mais recente ao mais antigo,
+com data, status e valor gravado na compra. Cada página tem até 20 pedidos;
+a listagem não transporta códigos de ativação. Os detalhes usam o endpoint
+existente `/pedidos/{id}`, que retorna 404 para pedidos de outra pessoa.
+
+A migração `0008_historico_pedidos.sql` acrescenta um índice para o filtro por
+cliente e ordenação; deve ser aplicada pelo responsável do banco antes da
+homologação. Não altera dados, papéis ou permissões. Consulte o
+[contrato e validação da GK-23](docs/tecnico/api/GK-23-historico-de-pedidos.md).
+
+O [protocolo de isolamento GK-70/GK-162](docs/tecnico/qa/GK-70-protocolo-isolamento.md)
+exercita duas contas e pedidos pagos no banco local. O CI publica seu relatório
+de pedidos; a verificação completa também exige a biblioteca integrada.
 
 ## Commits e branches
 
