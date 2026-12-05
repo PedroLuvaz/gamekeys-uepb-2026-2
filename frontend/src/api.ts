@@ -104,6 +104,21 @@ export interface PedidoDetalhado {
   chaves: ChaveEntregue[];
 }
 
+export interface ResumoDoPedido {
+  pedido_id: number;
+  status: StatusDoPedido;
+  valor_total: string;
+  criado_em: string;
+}
+
+export interface HistoricoConsultado {
+  itens: ResumoDoPedido[];
+  pagina: number;
+  por_pagina: number;
+  total: number;
+  total_paginas: number;
+}
+
 export interface PedidoReservado {
   pedido_id: number;
   status: StatusDoPedido;
@@ -117,6 +132,7 @@ export function destinoAposLogin(retorno: string | null) {
     (retorno === "/carrinho" ||
       retorno === "/biblioteca" ||
       retorno === "/administracao" ||
+      /^\/pedidos(?:\?pagina=[1-9][0-9]{0,9})?$/.test(retorno) ||
       /^\/pedidos\/\d+$/.test(retorno) ||
       /^\/jogos\/\d+\/?(?:\?origem=\d+)?$/.test(retorno))
     ? retorno
@@ -488,6 +504,52 @@ const ehValor = (valor: unknown): valor is string =>
   typeof valor === "string" && /^\d+\.\d{2}$/.test(valor);
 const ehIdentificador = (valor: unknown): valor is number =>
   typeof valor === "number" && Number.isInteger(valor) && valor > 0;
+
+export async function consultarHistorico(
+  token: string,
+  pagina: number,
+  signal?: AbortSignal,
+): Promise<HistoricoConsultado> {
+  const corpo = await consultarRecursoAutenticado(
+    token,
+    `/pedidos?pagina=${pagina}`,
+    "Não foi possível carregar seus pedidos.",
+    signal,
+  );
+  const dados = corpo as Partial<HistoricoConsultado> | null;
+  if (
+    !dados ||
+    typeof dados !== "object" ||
+    dados.pagina !== pagina ||
+    dados.por_pagina !== 20 ||
+    !Number.isSafeInteger(dados.total) ||
+    Number(dados.total) < 0 ||
+    dados.total_paginas !== Math.ceil(Number(dados.total) / 20) ||
+    !Array.isArray(dados.itens) ||
+    dados.itens.length !==
+      Math.min(20, Math.max(0, Number(dados.total) - (pagina - 1) * 20)) ||
+    !dados.itens.every(
+      (item) =>
+        item &&
+        ehIdentificador(item.pedido_id) &&
+        Number.isSafeInteger(item.pedido_id) &&
+        ["aguardando_pagamento", "pago", "entregue", "cancelado"].includes(
+          item.status,
+        ) &&
+        ehValor(item.valor_total) &&
+        typeof item.criado_em === "string" &&
+        /^\d{4}-\d{2}-\d{2}T/.test(item.criado_em) &&
+        Number.isFinite(Date.parse(item.criado_em)),
+    ) ||
+    new Set(dados.itens.map((item) => item.pedido_id)).size !==
+      dados.itens.length
+  )
+    throw new ErroDaApi(
+      "O servidor retornou um histórico inválido. Tente novamente.",
+      0,
+    );
+  return dados as HistoricoConsultado;
+}
 
 function reservaValida(corpo: unknown): corpo is PedidoReservado {
   if (!corpo || typeof corpo !== "object") return false;

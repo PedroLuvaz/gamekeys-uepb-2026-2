@@ -1,25 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { consultarPedido, ErroDaApi, pagarPedido, precoEmReais } from "./api";
-import type {
-  MetodoDePagamento,
-  PedidoDetalhado,
-  SessaoLocal,
-  StatusDoPedido,
-} from "./api";
+import type { MetodoDePagamento, PedidoDetalhado, SessaoLocal } from "./api";
+import { NOME_DO_STATUS } from "./statusPedidos";
 
 type Estado =
   | { tipo: "carregando" }
   | { tipo: "pronto"; pedido: PedidoDetalhado }
   | { tipo: "nao-encontrado" }
   | { tipo: "erro"; mensagem: string };
-
-const NOME_DO_STATUS: Record<StatusDoPedido, string> = {
-  aguardando_pagamento: "Aguardando pagamento",
-  pago: "Pago",
-  entregue: "Entregue",
-  cancelado: "Cancelado",
-};
 
 const METODOS: { valor: MetodoDePagamento; nome: string }[] = [
   { valor: "pix", nome: "Pix" },
