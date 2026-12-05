@@ -11,7 +11,7 @@ Situação: **em preenchimento. Corte original em 03/12/2026 (manhã), complemen
 | Commit da main no corte | Corte original (03/12, manhã): `26e3354`, sem mudança desde 26/11. Complemento: em 03/12 às 13h22 (Fortaleza) o PR #79 (GK-150 e GK-177, só documentos) entrou na `main` como `94ab68e`, com CI verde ([run 47149778910](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/actions/runs/47149778910)). Às 15h13 o PR #83 (GK-19) entrou na `main` como `34124eb`, com CI verde ([run 47171376686](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/actions/runs/47171376686)) |
 | Versões testadas no corte de 03/12 | PR #83 `7f55989` (GK-19) e PR #84 `ab0cdd7` (GK-23), em PostgreSQL local isolado. Detalhes no [Registro de QA de 03/12](REGISTRO-QA-2026-12-03.md) |
 | Versão (`/saude/versao`) | a preencher no corte final, depois dos merges |
-| Run do CI no commit | PR #83 [46997749231](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/actions/runs/46997749231); PR #84 [47000353505](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/actions/runs/47000353505); PR #82 [46878808942](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/actions/runs/46878808942) |
+| Run do CI no commit | PR #83 [46997749231](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/actions/runs/46997749231); PR #84 [47000353505](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/actions/runs/47000353505); PR #82 `736aefb` [47571112446](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/actions/runs/47571112446) (com o #87 integrado) |
 | Homologação (web e API) | não usada: as entregas da Sprint 4 ainda não foram publicadas |
 | Data e hora do corte | 03/12/2026 |
 
