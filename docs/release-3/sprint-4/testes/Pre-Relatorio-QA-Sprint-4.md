@@ -2,7 +2,7 @@
 
 ## GameKeys \| Release 3 \| Sprint 4 (01 a 10/12/2026) \| QA: Pedro Lucas Vaz de Andrade \| Estrutura preparada em 28/11/2026
 
-Situação: **em preenchimento. Corte original em 03/12/2026 (manhã), complementado em 03/12 à tarde e no fim do dia.** O que ainda não foi medido segue como "a medir". Só preencher com evidência conferida (data, commit, ambiente, link). Na Review de 10/12 este arquivo passa a ser o Relatório de QA da Sprint 4. Plano de referência: [Plano de Qualidade e Testes R3](../../Plano-de-Qualidade-e-Testes-Release-3.md). Card: GK-155 / GK-188.
+Situação: **em preenchimento. Corte original em 03/12/2026 (manhã), complementado em 03/12 à tarde e no fim do dia e em 05/12.** O que ainda não foi medido segue como "a medir". Só preencher com evidência conferida (data, commit, ambiente, link). Na Review de 10/12 este arquivo passa a ser o Relatório de QA da Sprint 4. Plano de referência: [Plano de Qualidade e Testes R3](../../Plano-de-Qualidade-e-Testes-Release-3.md). Card: GK-155 / GK-188.
 
 ## 1\. Identificação da versão testada
 
@@ -19,12 +19,12 @@ Situação: **em preenchimento. Corte original em 03/12/2026 (manhã), complemen
 
 | Chave | Casos | Aprovados / executados | Validou | PR e revisão | CI | Homologação | Aceite PO | Situação |
 |---|---|---|---|---|---|---|---|---|
-| GK-17 Biblioteca | QA-R3-001 a 005 | — / 5 (validação independente pendente) | Wagner (GK-172) | PR #82 aberto, sem revisão | Verde | — | — | Backend pronto; testes do autor cobrem 001, 003, 004 e 005; tela (GK-171) pendente |
+| GK-17 Biblioteca | QA-R3-001 a 005 | — / 5 (validação independente pendente) | Wagner (GK-172) | PR #82 aguardando nova aprovação (o backend foi aprovado no `2f0cd67`) | Verde | — | — | Backend e tela prontos (GK-170 e GK-171). Os testes do autor cobrem 001 a 005 na API e na tela |
 | GK-23 Histórico | QA-R3-006 a 009 + extra | **5 / 5** | Pedro (GK-158), 03/12 | PR #84 mesclado por engano na branch de base; vai para a `main` pelo PR #87 (CI verde, aguarda revisão) | Verde | — | — | Validado pelo QA; aguarda o #87 e o aceite |
 | GK-18 Cancelar não pago | QA-R3-010 a 016 | — / 7 | Pedro (GK-166) | sem PR | — | — | — | Não iniciado no Jira; QA-R3-013 aguarda decisão do PO |
 | GK-19 Acesso por perfil | QA-R3-017 a 021 | **5 / 5** (QA-R3-021 em API e tela) | Pedro (GK-161), 03/12 | PR #83 aprovado e integrado à `main` em 03/12 (`34124eb`) | Verde | — | — | Na `main`; validado pelo QA em API e tela; falta o aceite do PO |
-| GK-49 Isolamento | QA-R3-022 a 024 | — / 3 (validação independente pendente) | Wagner (GK-174) | PR #82 (biblioteca) | Verde | — | — | Biblioteca isolada (testes do autor); histórico isolado (QA-R3-008 aprovado); cancelamento ainda sem rota |
-| GK-70 Driver acesso cruzado | QA-R3-022 a 024 (versão integrada) | — / 3 | Execução Pedro (GK-163), revisão Wagner | Protocolo (GK-162) do PR #85 segue para a `main` pelo PR #87 | Verde | — | — | Protocolo pronto; execução depende da versão integrada |
+| GK-49 Isolamento | QA-R3-022 a 024 | — / 3 (validação independente pendente) | Wagner (GK-174) | PR #82 | Verde | — | — | Inventário de titularidade (GK-173): as 11 rotas com token testadas com dois clientes reais; o cancelamento entra quando a rota existir |
+| GK-70 Driver acesso cruzado | QA-R3-022 a 024 (versão integrada) | — / 3 | Execução Pedro (GK-163), revisão Wagner | Protocolo (GK-162) do PR #85 segue para a `main` pelo PR #87 | Verde | — | — | Protocolo pronto, já incluído no #82; a execução oficial depende da versão integrada na `main` |
 | GK-20 Busca e filtros | QA-R3-025 a 029 | — / 5 | Pedro (GK-169) | sem PR | — | — | — | Em andamento no Jira; QA-R3-027 aguarda a definição dos filtros |
 | GK-75 Driver compra sem ajuda | QA-R3-030 | — / 5 sessões | Pedro executa, Rodrigo consolida (GK-176) | N/A | N/A | — | — | a medir |
 
@@ -85,11 +85,11 @@ Regras do protocolo: participantes diferentes dos cinco da R2; ambiente e commit
 
 | ID | Risco | Situação no início | Situação em 03/12 | Situação no fechamento | Evidência |
 |---|---|---|---|---|---|
-| RQ-01 | Acesso cruzado a pedidos e chaves | Aberto (15, Evitar) | Em tratamento: biblioteca e histórico isolados nos PRs #82 e #84, com testes A↔B; nada integrado ainda | a preencher | PR #82, [Registro 03/12](REGISTRO-QA-2026-12-03.md) |
+| RQ-01 | Acesso cruzado a pedidos e chaves | Aberto (15, Evitar) | Em tratamento: biblioteca e histórico isolados, com testes A↔B; inventário de titularidade no PR #82; nada integrado ainda | a preencher | PR #82, [Registro 03/12](REGISTRO-QA-2026-12-03.md) |
 | RQ-02 | Perfil indevido em função de administrador | Parcial (12, Mitigar) | Em tratamento: área admin validada pelo QA no PR #83 (QA-R3-017 a 021); rotas de cadastro na Sprint 5 | a preencher | [Registro 03/12](REGISTRO-QA-2026-12-03.md) |
 | RQ-03 | Cancelamento inconsistente (proposta do QA) | Novo (12, Mitigar) | Sem tratamento: GK-18 no Backlog; aprovação do risco pela equipe ainda não registrada | a preencher | — |
 | RQ-04 | Lote de chaves gravado pela metade | Aberto (9, Mitigar) | Fora da Sprint 4 | Fora da Sprint 4 (tratado na Sprint 5) | — |
-| RQ-05 | Cliente não conclui a compra ou não acha a chave | Aberto (9, Mitigar) | Aguardando: GK-75 depende da biblioteca em homologação (prazo 07/12) | a preencher | — |
+| RQ-05 | Cliente não conclui a compra ou não acha a chave | Aberto (9, Mitigar) | Aguardando: a tela da biblioteca está pronta no PR #82; as sessões da GK-75 dependem do merge e da publicação em homologação (prazo 07/12) | a preencher | [Protocolo GK-75](GK-75-usabilidade.md) |
 
 ## 7\. Parecer de QA
 
@@ -103,3 +103,4 @@ A preencher na Review de 10/12: o que foi comprovado, o que ficou pendente e as 
 | 03/12/2026 (manhã) | Corte parcial: GK-19 e GK-23 validadas pelo QA nos PRs (9 casos da matriz e 1 extra, todos aprovados); indicadores parciais; riscos com situação de 03/12 | Pedro (QA) |
 | 03/12/2026 (tarde) | Complemento: PR #79 integrado à `main` às 13h22 (Fortaleza); primeira amostra da Q-11 e da Q-12; cobertura do QA-R3-021 separada entre API e tela, conforme a revisão do Wagner no PR #81 | Pedro (QA) |
 | 03/12/2026 (fim do dia) | PR #83 (GK-19) integrado à `main` às 15h13; #84 e #85 mesclados em branches de base e encaminhados à `main` pelo PR #87; Q-11 e Q-12 em 2 de 2; plano oficial e planilha oficial do Drive preenchidos. Tela do QA-R3-021 executada pelo QA na `main` (7 de 7 aprovados), com uma observação de aparência no menu | Pedro (QA) |
+| 05/12/2026 | PR #82 com a tela da biblioteca (GK-171), o inventário de titularidade (GK-173) e o #87 integrado; CI verde (385/164/21); ordem #87 → #82 → #81 → #86 testada sem conflito | Pedro (QA) |
