@@ -2,7 +2,7 @@
 
 ## GameKeys \| Release 3 \| Sprint 4 (01 a 10/12/2026) \| QA: Pedro Lucas Vaz de Andrade \| Estrutura preparada em 28/11/2026
 
-Situação: **em preenchimento. Corte original em 03/12/2026 (manhã), complementado em 03/12 à tarde e no fim do dia e em 05/12 (tarde e noite).** O que ainda não foi medido segue como "a medir". Só preencher com evidência conferida (data, commit, ambiente, link). Na Review de 10/12 este arquivo passa a ser o Relatório de QA da Sprint 4. Plano de referência: [Plano de Qualidade e Testes R3](../../Plano-de-Qualidade-e-Testes-Release-3.md). Card: GK-155 / GK-188.
+Situação: **em preenchimento. Corte original em 03/12/2026 (manhã), complementado em 03/12 à tarde e no fim do dia, em 05/12 (tarde e noite) e em 06/12.** O que ainda não foi medido segue como "a medir". Só preencher com evidência conferida (data, commit, ambiente, link). Na Review de 10/12 este arquivo passa a ser o Relatório de QA da Sprint 4. Plano de referência: [Plano de Qualidade e Testes R3](../../Plano-de-Qualidade-e-Testes-Release-3.md). Card: GK-155 / GK-188.
 
 ## 1\. Identificação da versão testada
 
@@ -59,12 +59,12 @@ Regras do protocolo: participantes diferentes dos cinco da R2; ambiente e commit
 
 | ID | Meta | Resultado Sprint 4 | Evidência |
 |---|---|---|---|
-| Q-01 | 100% | parcial em 03/12: testes de senha verdes nos PRs #82 a #84; nenhuma rota nova devolve senha | CI dos PRs |
+| Q-01 | 100% | parcial em 05/12: testes de senha verdes no CI da `main` `04870dc`; nenhum schema da API devolve `senha_hash` (conferido no OpenAPI) | [run 47577590088](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/actions/runs/47577590088) |
 | Q-02 | 100% das rotas | parcial em 05/12: as 3 rotas novas que existem (`/administracao`, `GET /pedidos`, `/biblioteca`) com acesso negado testado; o inventário cobre as 11 rotas com token; cancelamento e busca ainda sem rota | [Registro 05/12](REGISTRO-QA-2026-12-05.md) |
 | Q-03 | 0 duplicações | parcial em 05/12: 100×20 verde no CI da `main` `04870dc` e consulta de duplicidade com 0 linhas; repetir depois do cancelamento (GK-18) | [Registro 05/12](REGISTRO-QA-2026-12-05.md) |
 | Q-04 | 100% dos fluxos | a medir | — |
 | Q-05 | ≥ 4/5 em ≤ 5 min | a medir | — |
-| Q-06 | 100% | a medir | — |
+| Q-06 | 100% | parcial em 06/12: 10 de 10 mensagens das telas novas que existem em português, incluindo a API fora do ar; cancelamento e busca ainda sem tela | [Registro 06/12](REGISTRO-QA-2026-12-06.md) |
 | Q-07 | 0 no fechamento | 0 bugs abertos em 05/12 | Filtro de bugs do Jira |
 | Q-08 | 100% | parcial em 05/12: 19 de 34 casos executados e aprovados (56%), mais 1 extra; 4 bloqueados (013, 027, 030 e 033) | [Registro 05/12](REGISTRO-QA-2026-12-05.md) |
 | Q-09 | 100% | em risco: a Ata da Planning não registrou as decisões de DoR (filtros da GK-20 e cancelamento repetido da GK-18) | Ata da Planning, 02/12 |
@@ -105,3 +105,4 @@ A preencher na Review de 10/12: o que foi comprovado, o que ficou pendente e as 
 | 03/12/2026 (fim do dia) | PR #83 (GK-19) integrado à `main` às 15h13; #84 e #85 mesclados em branches de base e encaminhados à `main` pelo PR #87; Q-11 e Q-12 em 2 de 2; plano oficial e planilha oficial do Drive preenchidos. Tela do QA-R3-021 executada pelo QA na `main` (7 de 7 aprovados), com uma observação de aparência no menu | Pedro (QA) |
 | 05/12/2026 | PR #82 com a tela da biblioteca (GK-171), o inventário de titularidade (GK-173) e o #87 integrado; CI verde (385/164/21); ordem #87 → #82 → #81 → #86 testada sem conflito | Pedro (QA) |
 | 05/12/2026 (noite) | PRs #82 (com o #87), #81 e #86 na `main` (`04870dc`). Wagner validou a GK-172 e a GK-174. QA executou a GK-163 (driver atendido: 4/4 recusas 404, 0 vazamentos), o QA-R3-023, a regressão (031) e a duplicidade (032). Homologação bloqueada pela migração 0008. Q-08 19/34, Q-11 5/5, Q-12 5/5 | Pedro (QA) |
+| 06/12/2026 | QA-R3-034 (Q-06) executado em parte na versão integrada: 10/10 mensagens aprovadas nas telas existentes, incluindo API fora do ar. O caso segue aberto até existirem as telas de cancelamento e busca. Q-01 atualizado com o CI da `main` | Pedro (QA) |
