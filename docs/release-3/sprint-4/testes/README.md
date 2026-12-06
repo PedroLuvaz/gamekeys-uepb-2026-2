@@ -7,7 +7,7 @@ Adicionar aqui os protocolos, roteiros, medições e evidências efetivos, com a
 - [GK-70 — protocolo de isolamento](GK-70-isolamento.md): preencher os casos e registrar as medições e evidências.
 - [GK-75 — protocolo de usabilidade](GK-75-usabilidade.md): protocolo preenchido em 03/12 ([cópia no Drive](https://docs.google.com/document/d/1_tQObHYLsSilWjSeOMpKWz76DX1piYDsLs-RPOlJOU4/edit)); faltam as sessões e os resultados.
 - GK-155: matriz de testes, acompanhamento de riscos e parecer de QA, no [pré-relatório de QA da Sprint 4](Pre-Relatorio-QA-Sprint-4.md) ([Drive](https://docs.google.com/document/d/1F70VIrlUh0ppbFLz5rhlrTt87jBwwUU5yyhOI2yDK5s/edit)).
-- [Registro de QA de 05/12/2026](REGISTRO-QA-2026-12-05.md): versão integrada na `main` `225d61d`. Driver GK-70 executado (GK-163, [evidência JSON](GK-163-isolamento-main-2026-12-05.json)), QA-R3-023 na tela, regressão e duplicidade. Homologação bloqueada.
+- [Registro de QA de 05/12/2026](REGISTRO-QA-2026-12-05.md): versão integrada na `main` `225d61d`. Driver GK-70 executado (GK-163, [evidência JSON](GK-163-isolamento-main-2026-12-05.json)), QA-R3-023 na tela, regressão e duplicidade. Homologação bloqueada ([Drive](https://docs.google.com/document/d/152K64m7dl4E6n0wis1ukiyf0qx-8DqnLG_SC4Zqv5rg/edit)).
 - [Validação GK-172 e GK-174 (Wagner, 05/12)](GK-172-GK-174-validacao-2026-12-05.md): biblioteca e titularidade.
 - [Registro de QA de 03/12/2026](REGISTRO-QA-2026-12-03.md): validação independente da GK-19 (GK-161) e da GK-23 (GK-158), com os scripts em [qa/](qa/) ([Drive](https://docs.google.com/document/d/122w822pMjibWtakXYy8N_tSXFrPltzgB1JxhqT2x8xE/edit)).
 
