@@ -73,7 +73,7 @@ Regras do protocolo: participantes diferentes dos cinco da R2; ambiente e commit
 | Q-12 | ≥ 90% | parcial em 05/12: 5 de 5 execuções do `ci.yml` verdes na `main` desde 01/12 (100%). Fora da Q-12: a homologação publicou 1 de 5 vezes (seção 1) | [run 47577590088](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/actions/runs/47577590088) |
 | Q-13 | ≤ 20% desvio | a medir (SM) | — |
 | Q-14 | 0 | parcial em 05/12: 0 erros do Ruff em todas as execuções da `main`, até `04870dc` | [run 47577590088](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/actions/runs/47577590088) |
-| Q-15 | 100% checklist | a medir | — |
+| Q-15 | 100% checklist | parcial em 06/12: 4 de 5 itens (README com a R3, índice, contratos das 3 rotas novas, 0 links quebrados, Drive e Git iguais nos documentos da R3); falta subir no Drive o Plano de Qualidade.xlsx e a Análise de Riscos atualizados | [README](../../../../README.md) |
 
 ## 5\. Bugs da sprint
 
@@ -106,3 +106,4 @@ A preencher na Review de 10/12: o que foi comprovado, o que ficou pendente e as 
 | 05/12/2026 | PR #82 com a tela da biblioteca (GK-171), o inventário de titularidade (GK-173) e o #87 integrado; CI verde (385/164/21); ordem #87 → #82 → #81 → #86 testada sem conflito | Pedro (QA) |
 | 05/12/2026 (noite) | PRs #82 (com o #87), #81 e #86 na `main` (`04870dc`). Wagner validou a GK-172 e a GK-174. QA executou a GK-163 (driver atendido: 4/4 recusas 404, 0 vazamentos), o QA-R3-023, a regressão (031) e a duplicidade (032). Homologação bloqueada pela migração 0008. Q-08 19/34, Q-11 5/5, Q-12 5/5 | Pedro (QA) |
 | 06/12/2026 | QA-R3-034 (Q-06) executado em parte na versão integrada: 10/10 mensagens aprovadas nas telas existentes, incluindo API fora do ar. O caso segue aberto até existirem as telas de cancelamento e busca. Q-01 atualizado com o CI da `main` | Pedro (QA) |
+| 06/12/2026 (noite) | Q-15 conferida (4 de 5 itens; falta o upload dos xlsx gerais no Drive). README da raiz atualizado com a situação da R3 | Pedro (QA) |
