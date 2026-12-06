@@ -114,7 +114,25 @@
       "path": "docs/release-3/Acompanhamento-QA-R3.xlsx",
       "driveUrl": "https://docs.google.com/spreadsheets/d/14KzBixl4VSOzBkbSITEfVc2ihrQ2HK34rmzvcPPHFSg/edit?usp=drivesdk",
       "sourceTemplateId": "1ZJsomiV2_mLoEhCEVhpdOIKnlsPTkwyq43jIpFViLOQ",
-      "state": "preenchida no Drive (corte de 03/12/2026)"
+      "state": "preenchida no Drive (corte de 05/12/2026)"
+    },
+    {
+      "ref": "qaRecord0312",
+      "title": "GameKeys - Registro de QA - 03/12/2026 (QA Pedro)",
+      "owner": "Pedro",
+      "card": "GK-155",
+      "path": "docs/release-3/sprint-4/testes/REGISTRO-QA-2026-12-03.md",
+      "driveUrl": "https://docs.google.com/document/d/122w822pMjibWtakXYy8N_tSXFrPltzgB1JxhqT2x8xE/edit",
+      "state": "publicado no Drive (03/12/2026)"
+    },
+    {
+      "ref": "qaRecord0512",
+      "title": "GameKeys - Registro de QA - 05/12/2026 (QA Pedro)",
+      "owner": "Pedro",
+      "card": "GK-163",
+      "path": "docs/release-3/sprint-4/testes/REGISTRO-QA-2026-12-05.md",
+      "driveUrl": "https://docs.google.com/document/d/152K64m7dl4E6n0wis1ukiyf0qx-8DqnLG_SC4Zqv5rg/edit",
+      "state": "publicado no Drive (05/12/2026)"
     }
   ]
 }
