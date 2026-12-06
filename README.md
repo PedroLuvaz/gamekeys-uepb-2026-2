@@ -147,13 +147,17 @@ com API, site e proxy no mesmo commit `7572ce5`. O fechamento do relatório em
 
 ### Release 3
 
-Os [modelos da Release 3 e da Sprint 4](docs/release-3/README.md) estão preparados para preenchimento, seguindo as seções e tabelas usadas na Release 2. O índice relaciona cada documento ao responsável, ao card do Jira e à cópia no repositório.
+Os [documentos da Release 3 e da Sprint 4](docs/release-3/README.md) seguem as seções e tabelas usadas na Release 2. O [índice](docs/release-3/INDICE-DOCUMENTOS.json) relaciona cada documento ao responsável, ao card do Jira, à cópia no Drive e ao estado do preenchimento. Situação do QA no corte de 06/12/2026:
+
+- [Plano de Qualidade e Testes R3](docs/release-3/Plano-de-Qualidade-e-Testes-Release-3.md), versão 0.4, e [pré-relatório de QA da Sprint 4](docs/release-3/sprint-4/testes/Pre-Relatorio-QA-Sprint-4.md), com 19 de 34 casos aprovados e os bloqueios explicados.
+- Registros de execução: [03/12](docs/release-3/sprint-4/testes/REGISTRO-QA-2026-12-03.md), [05/12](docs/release-3/sprint-4/testes/REGISTRO-QA-2026-12-05.md) (driver GK-70 na `main`: 4/4 recusas 404 e 0 vazamentos) e [06/12](docs/release-3/sprint-4/testes/REGISTRO-QA-2026-12-06.md) (mensagens das telas novas).
+- [Relatório do Pipeline R3](docs/release-3/Relatorio-do-Pipeline-R3.md): CI da `main` verde. A homologação aguarda a migração `0008` no banco.
 
 - [Pasta da Release 3 no Drive](https://drive.google.com/drive/folders/1oHkpLxIkcZD1gFPe6j438dS8p6hzlz0B): Plano da Release, Release Notes, relatórios de Métricas e Pipeline, Plano de Qualidade e Testes e planilha de Acompanhamento QA.
 - [Sprint 4 no Drive](https://drive.google.com/drive/folders/1CTLFXpnKXIkTyiJthcUiALhgTT-f4YZD): atas da Planning, Review e Retrospectiva, Acompanhamento e Resultados e Roteiro da Review.
 - [Qualidade da Sprint 4](https://drive.google.com/drive/folders/1ftViNscvFUEe5k_hOoq5rCvycuXxa7DX): espaço para protocolos e evidências, incluindo os drivers GK-70 e GK-75.
 
-Modelos iniciais de 27/11/2026, vinculados às GK-150 a GK-155. O Drive é a versão de trabalho; as cópias do Git devem ser sincronizadas após o preenchimento. Resultados, presenças, decisões e aceites aguardam seus registros efetivos.
+Os cards de gestão são as GK-150 a GK-155. O Drive é a versão de trabalho, e as cópias do Git são sincronizadas a cada corte. Os aceites do PO e a publicação em homologação da biblioteca e do histórico ainda não foram registrados.
 
 ## Tecnologias
 
@@ -563,6 +567,11 @@ pedido, então um cliente não lê a biblioteca de outro. Sem compras, a respost
 com a lista vazia. A tela fica em "Minha biblioteca" (`/biblioteca`), com o botão de
 copiar cada código e o convite ao catálogo quando ainda não há compras. Veja o
 [contrato e a tela](docs/tecnico/api/GK-17-biblioteca.md).
+
+O [inventário de titularidade](backend/tests/test_titularidade_gk49.py) lista as
+rotas que exigem token e a regra que isola o dono em cada uma. Uma rota protegida
+nova fora da lista derruba o teste. Com dois clientes reais, o teste chama cada
+rota como cliente A contra os dados do cliente B.
 
 ## Controle de acesso por perfil (GK-19)
 
