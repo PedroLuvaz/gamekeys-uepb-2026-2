@@ -142,6 +142,33 @@
       "path": "docs/release-3/sprint-4/testes/REGISTRO-QA-2026-12-06.md",
       "driveUrl": "https://docs.google.com/document/d/1aHZbX7K2zRUNvn2Z3dWK7WbOY-rtZQvmJ8Ej42tV5tI/edit",
       "state": "publicado no Drive (06/12/2026)"
+    },
+    {
+      "ref": "qaRecord0712",
+      "title": "GameKeys - Registro de QA - 07/12/2026 (QA Pedro)",
+      "owner": "Pedro",
+      "card": "GK-155",
+      "path": "docs/release-3/sprint-4/testes/REGISTRO-QA-2026-12-07.md",
+      "driveUrl": null,
+      "state": "no repositório (07/12/2026); falta publicar no Drive"
+    },
+    {
+      "ref": "qaDodSprint4",
+      "title": "GameKeys - Verificação da DoD pelo QA - Sprint 4",
+      "owner": "Pedro",
+      "card": "GK-155",
+      "path": "docs/release-3/sprint-4/testes/DoD-Sprint-4-QA.md",
+      "driveUrl": null,
+      "state": "no repositório (07/12/2026); falta publicar no Drive"
+    },
+    {
+      "ref": "qaRoteirosGk18Gk20",
+      "title": "GameKeys - Roteiros de QA - GK-18 e GK-20",
+      "owner": "Pedro",
+      "card": "GK-166 / GK-169",
+      "path": "docs/release-3/sprint-4/testes/GK-18-GK-20-roteiros.md",
+      "driveUrl": null,
+      "state": "no repositório (07/12/2026); execução aguarda os PRs"
     }
   ]
 }

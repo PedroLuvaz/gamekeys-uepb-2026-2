@@ -1,0 +1,107 @@
+# Verificação da DoD pelo QA — Sprint 4
+
+## GameKeys \| Release 3 \| Sprint 4 \| QA: Pedro Lucas Vaz de Andrade \| Card GK-155 (GK-188) \| Corte de 07/12/2026, 16h50 (Fortaleza)
+
+O QA conferiu cada item da DoD de cada história da Sprint 4. Cada item leva a evidência que o comprova. A regra é a do [Plano de QA R3](../../Plano-de-Qualidade-e-Testes-Release-3.md), seção 5: nada é marcado por promessa ou por resultado de outra versão. O aceite é do PO (Rodrigo) e a decisão de mover para Concluído também; este documento só diz o que está comprovado.
+
+Legenda: **OK** comprovado; **FALTA** não atendido no corte; **N/A** não se aplica.
+
+**Versão conferida:** `main` em [`46a8b83`](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/commit/46a8b83e69ae03b095598fc00b049b97934d3a3f) (merge do PR #88, 07/12). [CI run 47893754719](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/actions/runs/47893754719) verde: 385 testes do backend, 164 cenários de interface, 21 de integração real, protocolo GK-70 com 0 falhas e 2.000 tentativas da GK-129 com 0 duplicidades. Homologação bloqueada nesse commit ([run 47894324074](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/actions/runs/47894324074), "migrações divergentes").
+
+## Resumo
+
+| Chave | Pts | Jira (07/12) | PR revisado e integrado | Critérios validados pelo QA | Testes | CI | Homologação | Documentação | Aceite PO | Pode ir para Concluído? |
+|---|---|---|---|---|---|---|---|---|---|---|
+| GK-17 Biblioteca | 3 | Em andamento | OK | OK | OK | OK | FALTA | OK | FALTA | Não: homologação e aceite |
+| GK-19 Acesso por perfil | 3 | Em revisão | OK | OK | OK | OK | OK | OK | FALTA | Só falta o aceite |
+| GK-23 Histórico | 2 | Em revisão | OK (com ressalva) | OK | OK | OK | FALTA | OK | FALTA | Não: homologação e aceite |
+| GK-49 Isolamento | 2 | Em andamento | OK | OK | OK | OK | FALTA | OK | FALTA | Não: homologação e aceite |
+| GK-70 Driver acesso cruzado | 3 | Em andamento | OK | OK (falta a revisão do Wagner) | OK | OK | N/A | OK | FALTA | Não: revisão das evidências e aceite |
+| GK-75 Driver compra sem ajuda | 3 | Em andamento | N/A | FALTA | N/A | N/A | FALTA | OK (protocolo) | FALTA | Não: sessões não feitas |
+| GK-18 Cancelar não pago | 3 | Backlog | FALTA | FALTA | FALTA | FALTA | FALTA | FALTA | FALTA | Não: sem PR |
+| GK-20 Busca e filtros | 5 | Em andamento | FALTA | FALTA | FALTA | FALTA | FALTA | FALTA | FALTA | Não: sem PR |
+
+**Leitura para a Review:** dos 24 pontos de produto, **13 estão na `main` com critérios validados** (GK-17, GK-19, GK-23, GK-49 e GK-70). **Nenhum tem aceite do PO** no Jira em 07/12. Só a GK-19 tem todos os outros itens; GK-17, GK-23 e GK-49 dependem da homologação, que está com o DevOps.
+
+## Detalhe por história
+
+### GK-17 — Biblioteca de chaves
+
+| Item | Situação | Evidência |
+|---|---|---|
+| PR revisado e integrado | OK | [PR #82](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/pull/82) (autor Pedro), aprovado pelo Wagner, mesclado em 05/12 |
+| Critérios validados pelo QA | OK | Validação independente do Wagner ([GK-172](https://pedrolucas0721.atlassian.net/browse/GK-172)): QA-R3-001 a 005, 5/5 ([registro](GK-172-GK-174-validacao-2026-12-05.md)) |
+| Testes escritos e passando | OK | `backend/tests/test_biblioteca.py`, `test_biblioteca_banco.py`, `frontend/cypress/e2e/biblioteca.feature`; verdes no run 47893754719 |
+| CI sem falhas | OK | Run 47893754719 |
+| Homologação | FALTA | Publicação recusada em 05/12 e 07/12 (migração 0008 pendente no banco de homologação) |
+| Documentação | OK | [Contrato da API](../../../tecnico/api/GK-17-biblioteca.md) e README |
+| Aceite do PO | FALTA | Nenhum registro no card |
+
+### GK-19 — Controle de acesso por perfil
+
+| Item | Situação | Evidência |
+|---|---|---|
+| PR revisado e integrado | OK | [PR #83](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/pull/83) (autor Wagner), aprovado pelo Pedro, mesclado em 03/12 (`34124eb`) |
+| Critérios validados pelo QA | OK | GK-161: QA-R3-017 a 021, 5/5; tela do QA-R3-021 com 7/7 na `main` ([Registro 03/12](REGISTRO-QA-2026-12-03.md)) |
+| Testes escritos e passando | OK | `backend/tests/test_administracao.py`, `test_administracao_banco.py`, `administracao.feature`; verdes no run 47893754719 |
+| CI sem falhas | OK | Run 47893754719 |
+| Homologação | OK | Publicada em 03/12 no `34124eb` ([run 47171992367](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/actions/runs/47171992367)); a homologação continua nesse commit |
+| Documentação | OK | [Contrato da API](../../../tecnico/api/GK-19-acesso-por-perfil.md) e README |
+| Aceite do PO | FALTA | Nenhum registro no card |
+
+### GK-23 — Histórico de pedidos
+
+| Item | Situação | Evidência |
+|---|---|---|
+| PR revisado e integrado | OK, com ressalva | [PR #84](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/pull/84) (autor Wagner) aprovado pelo Pedro e mesclado na branch da GK-19. O código chegou à `main` pelo [PR #87](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/pull/87), que entrou junto com o PR #82 aprovado pelo Wagner. O #87 não tem aprovação própria |
+| Critérios validados pelo QA | OK | GK-158: QA-R3-006 a 009, 4/4, mais 1 extra de paginação ([Registro 03/12](REGISTRO-QA-2026-12-03.md)); regressão na versão integrada em 05/12 |
+| Testes escritos e passando | OK | `backend/tests/test_historico_pedidos.py`, `test_historico_pedidos_banco.py`, `historico.feature`; verdes no run 47893754719 |
+| CI sem falhas | OK | Run 47893754719 |
+| Homologação | FALTA | A migração `0008_historico_pedidos.sql` é desta história e é ela que bloqueia a publicação |
+| Documentação | OK | [Contrato da API](../../../tecnico/api/GK-23-historico-de-pedidos.md) e README |
+| Aceite do PO | FALTA | Nenhum registro no card |
+
+### GK-49 — Cliente acessa só as próprias chaves e pedidos
+
+| Item | Situação | Evidência |
+|---|---|---|
+| PR revisado e integrado | OK | PR #82, aprovado pelo Wagner |
+| Critérios validados pelo QA | OK | Validação independente do Wagner ([GK-174](https://pedrolucas0721.atlassian.net/browse/GK-174)): QA-R3-022 e 024; protocolo da GK-70 na versão integrada |
+| Testes escritos e passando | OK | `backend/tests/test_titularidade_gk49.py` (inventário das 11 rotas com token; rota protegida nova fora da lista derruba o teste) |
+| CI sem falhas | OK | Run 47893754719 |
+| Homologação | FALTA | Mesmo bloqueio da GK-17 |
+| Documentação | OK | Contrato da biblioteca e [protocolo GK-70](../../../tecnico/qa/GK-70-protocolo-isolamento.md) |
+| Aceite do PO | FALTA | Nenhum registro no card |
+
+### GK-70 — Driver DA-SEG-I2-01 (acesso cruzado)
+
+| Item | Situação | Evidência |
+|---|---|---|
+| PR revisado e integrado | OK | Protocolo: [PR #85](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/pull/85) (Wagner), aprovado pelo Pedro, na `main` pelo #87/#82. Escopo completo no CI: [PR #88](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/pull/88), aprovado pelo Rodrigo em 07/12 |
+| Medida do driver | OK | GK-163 na `main` `225d61d` (05/12): 4/4 recusas 404 (100%) e 0 vazamentos ([JSON](GK-163-isolamento-main-2026-12-05.json)). Repetida no CI de `46a8b83` (07/12): 0 falhas, `atendeu_integral: true` |
+| Revisão das evidências | FALTA | GK-163 está em revisão; falta o parecer do Wagner |
+| CI sem falhas | OK | Run 47893754719 |
+| Homologação | N/A | A medida do driver vale na versão integrada; o protocolo cria e apaga dados e não roda na homologação compartilhada |
+| Aceite do PO | FALTA | Nenhum registro no card |
+
+### GK-75 — Driver DA-USA-I1-03 (compra sem ajuda)
+
+As sessões não foram feitas. O plano dizia que, se a biblioteca não estivesse em homologação até 07/12, as sessões passariam para 09/12 ou para a Sprint 5. A homologação continua bloqueada em 07/12. Proposta do QA ao PO no [Registro de 07/12](REGISTRO-QA-2026-12-07.md).
+
+### GK-18 e GK-20
+
+Sem PR em 07/12. Os critérios foram fechados pelo PO em 07/12 e os roteiros estão prontos ([GK-18 e GK-20](GK-18-GK-20-roteiros.md)). A descrição das duas histórias no Jira ainda tem só os dois cenários originais: as decisões estão nos comentários do PO, não no Gherkin.
+
+### Cards de gestão (GK-150 a GK-155)
+
+A DoD desses cards é documental e quem acompanha é o SM. O QA confere só a GK-155 (própria) no fechamento: plano, matriz, pré-relatório e planilha atualizados, com evidência no repositório e no Drive.
+
+## O que falta para fechar, por responsável
+
+| Responsável | Ação | Libera |
+|---|---|---|
+| Rodrigo (DevOps) | Aplicar a `0008_historico_pedidos.sql` no banco de homologação e republicar a `main` | Homologação de GK-17, GK-23 e GK-49; QA-R3-033; sessões da GK-75 |
+| Rodrigo (PO) | Registrar o aceite (ou a recusa) em cada card, com base nesta tabela | Item "Aceite do PO" de todas as histórias |
+| Rodrigo (PO) | Levar para a descrição da GK-18 e da GK-20 os cenários decididos em 07/12 | Q-09 |
+| Wagner | Revisar as evidências da GK-163 | Driver GK-70 |
+| Pedro (QA) | Executar os roteiros da GK-18 e GK-20 quando os PRs chegarem; sessões da GK-75 | QA-R3-010 a 016, 025 a 030 |
