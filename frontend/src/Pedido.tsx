@@ -1,6 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
-import { consultarPedido, ErroDaApi, pagarPedido, precoEmReais } from "./api";
+import {
+  cancelarPedido,
+  consultarPedido,
+  ErroDaApi,
+  pagarPedido,
+  precoEmReais,
+} from "./api";
 import type { MetodoDePagamento, PedidoDetalhado, SessaoLocal } from "./api";
 import { NOME_DO_STATUS } from "./statusPedidos";
 
@@ -29,6 +35,7 @@ export default function Pedido({
   const [tentativa, setTentativa] = useState(0);
   const [metodo, setMetodo] = useState<MetodoDePagamento>("pix");
   const [pagando, setPagando] = useState(false);
+  const [cancelando, setCancelando] = useState(false);
   const [mensagem, setMensagem] = useState<{
     tipo: "sucesso" | "erro";
     texto: string;
@@ -95,6 +102,13 @@ export default function Pedido({
         aoExpirar();
         return;
       }
+      if (erro instanceof ErroDaApi && erro.status === 409) {
+        await consultarPedido(sessao.token, id)
+          .then((pedido) => {
+            if (ativa.current) setEstado({ tipo: "pronto", pedido });
+          })
+          .catch(() => undefined);
+      }
       setMensagem({
         tipo: "erro",
         texto:
@@ -105,6 +119,47 @@ export default function Pedido({
     } finally {
       enviando.current = false;
       if (ativa.current) setPagando(false);
+    }
+  }
+
+  async function cancelar() {
+    if (enviando.current || !window.confirm("Deseja cancelar este pedido?"))
+      return;
+    enviando.current = true;
+    setCancelando(true);
+    setMensagem(null);
+    try {
+      const pedido = await cancelarPedido(sessao.token, id);
+      if (!ativa.current) return;
+      setEstado({ tipo: "pronto", pedido });
+      setMensagem({
+        tipo: "sucesso",
+        texto: "Pedido cancelado. As chaves voltaram ao estoque.",
+      });
+    } catch (erro) {
+      if (!ativa.current) return;
+      if (erro instanceof ErroDaApi && erro.status === 401) {
+        aoExpirar();
+        return;
+      }
+      if (erro instanceof ErroDaApi && erro.status === 409) {
+        await consultarPedido(sessao.token, id)
+          .then((pedido) => {
+            if (ativa.current) setEstado({ tipo: "pronto", pedido });
+          })
+          .catch(() => undefined);
+      }
+      if (ativa.current)
+        setMensagem({
+          tipo: "erro",
+          texto:
+            erro instanceof Error
+              ? erro.message
+              : "Não foi possível cancelar o pedido.",
+        });
+    } finally {
+      enviando.current = false;
+      if (ativa.current) setCancelando(false);
     }
   }
 
@@ -271,10 +326,10 @@ export default function Pedido({
               <form
                 className="pagamento"
                 onSubmit={pagar}
-                aria-busy={pagando}
+                aria-busy={pagando || cancelando}
                 data-cy="formulario-pagamento"
               >
-                <fieldset disabled={pagando}>
+                <fieldset disabled={pagando || cancelando}>
                   <legend>Forma de pagamento (simulado)</legend>
                   {METODOS.map((opcao) => (
                     <label key={opcao.valor}>
@@ -292,7 +347,7 @@ export default function Pedido({
                 </fieldset>
                 <button
                   className="botao"
-                  disabled={pagando}
+                  disabled={pagando || cancelando}
                   data-cy="confirmar-pagamento"
                 >
                   {pagando ? "Confirmando pagamento…" : "Confirmar pagamento"}
@@ -308,6 +363,18 @@ export default function Pedido({
                   ? "Pedido pago e entregue."
                   : "Não há pagamento pendente neste pedido."}
               </small>
+            )}
+            {estado.pedido.status === "aguardando_pagamento" && (
+              <button
+                type="button"
+                className="botao botao-cancelar"
+                onClick={cancelar}
+                disabled={pagando || cancelando}
+                aria-busy={cancelando}
+                data-cy="cancelar-pedido"
+              >
+                {cancelando ? "Cancelando pedido…" : "Cancelar pedido"}
+              </button>
             )}
           </aside>
         </div>
