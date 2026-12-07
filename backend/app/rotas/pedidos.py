@@ -10,7 +10,7 @@ from app.db import BancoNaoConfigurado
 from app.esquemas.clientes import ClienteCadastrado
 from app.esquemas.pedidos import HistoricoDePedidos, PedidoDetalhado, SolicitacaoPagamento
 from app.rotas.autenticacao import usuario_atual
-from app.servicos import carrinho, historico_pedidos, pagamentos
+from app.servicos import cancelamentos, carrinho, historico_pedidos, pagamentos
 
 router = APIRouter(prefix="/pedidos", tags=["pedidos"])
 
@@ -78,3 +78,27 @@ def pagar(
         raise HTTPException(409, "Este pedido não está aguardando pagamento.") from erro
     except (BancoNaoConfigurado, psycopg.Error, PoolTimeout) as erro:
         raise HTTPException(503, "Pagamento temporariamente indisponível.") from erro
+
+
+@router.post(
+    "/{pedido_id}/cancelamento",
+    response_model=PedidoDetalhado,
+    responses={**RESPOSTAS, 409: {"description": "Pedido pago ou já cancelado."}},
+)
+def cancelar(
+    pedido_id: IdDoPedido,
+    cliente: Annotated[ClienteCadastrado, Depends(usuario_atual)],
+) -> PedidoDetalhado:
+    """Cancela o pedido pendente do cliente e devolve suas chaves ao estoque."""
+    try:
+        return cancelamentos.cancelar_pedido(cliente, pedido_id)
+    except carrinho.ClienteNaoPermitido as erro:
+        raise HTTPException(403, "O cancelamento é exclusivo de clientes.") from erro
+    except pagamentos.PedidoNaoEncontrado as erro:
+        raise HTTPException(404, "Pedido não encontrado.") from erro
+    except cancelamentos.PedidoNaoCancelavel as erro:
+        if str(erro) == "cancelado":
+            raise HTTPException(409, "Este pedido já foi cancelado.") from erro
+        raise HTTPException(409, "Este pedido já foi pago e não pode ser cancelado.") from erro
+    except (BancoNaoConfigurado, psycopg.Error, PoolTimeout) as erro:
+        raise HTTPException(503, "Cancelamento temporariamente indisponível.") from erro
