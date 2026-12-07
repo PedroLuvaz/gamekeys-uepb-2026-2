@@ -27,12 +27,13 @@
     {
       "ref": "pipeline",
       "title": "GameKeys - Relatório do Pipeline R3",
-      "owner": "Rodrigo",
+      "owner": "Pedro",
       "card": "GK-154",
       "path": "docs/release-3/Relatorio-do-Pipeline-R3.docx",
+      "workingCopy": "docs/release-3/Relatorio-do-Pipeline-R3.md",
       "driveUrl": "https://docs.google.com/document/d/13KxG-uAs2i4-YQUP_LTSt563xYzDFdg1sOwfpxu6Uro/edit?usp=drivesdk",
       "sourceTemplateId": "1ytrAHueI3WjsGOLkoqxo27KSbnhg9-GlQYWEpLBQHkk",
-      "state": "modelo para preenchimento"
+      "state": "preenchido no Drive (corte de 05/12/2026; Pedro assumiu em 05/12)"
     },
     {
       "ref": "notes",
@@ -52,7 +53,7 @@
       "path": "docs/release-3/Plano-de-Qualidade-e-Testes-Release-3.docx",
       "driveUrl": "https://docs.google.com/document/d/1mDdxtrJHCuWBl0R0OGmVV3VwQGZiLs9ScUxhb2EYeUE/edit?usp=drivesdk",
       "sourceTemplateId": "1IFobma41GfA1SwybH1yJDNPN8vf76YyoLbZQ1Cg2DC4",
-      "state": "preenchido no Drive (versão 0.3, corte de 05/12/2026)",
+      "state": "preenchido no Drive (versão 0.4, corte de 05/12/2026)",
       "workingCopy": "docs/release-3/Plano-de-Qualidade-e-Testes-Release-3.md"
     },
     {
@@ -113,7 +114,34 @@
       "path": "docs/release-3/Acompanhamento-QA-R3.xlsx",
       "driveUrl": "https://docs.google.com/spreadsheets/d/14KzBixl4VSOzBkbSITEfVc2ihrQ2HK34rmzvcPPHFSg/edit?usp=drivesdk",
       "sourceTemplateId": "1ZJsomiV2_mLoEhCEVhpdOIKnlsPTkwyq43jIpFViLOQ",
-      "state": "preenchida no Drive (corte de 03/12/2026)"
+      "state": "preenchida no Drive (corte de 05/12/2026)"
+    },
+    {
+      "ref": "qaRecord0312",
+      "title": "GameKeys - Registro de QA - 03/12/2026 (QA Pedro)",
+      "owner": "Pedro",
+      "card": "GK-155",
+      "path": "docs/release-3/sprint-4/testes/REGISTRO-QA-2026-12-03.md",
+      "driveUrl": "https://docs.google.com/document/d/122w822pMjibWtakXYy8N_tSXFrPltzgB1JxhqT2x8xE/edit",
+      "state": "publicado no Drive (03/12/2026)"
+    },
+    {
+      "ref": "qaRecord0512",
+      "title": "GameKeys - Registro de QA - 05/12/2026 (QA Pedro)",
+      "owner": "Pedro",
+      "card": "GK-163",
+      "path": "docs/release-3/sprint-4/testes/REGISTRO-QA-2026-12-05.md",
+      "driveUrl": "https://docs.google.com/document/d/152K64m7dl4E6n0wis1ukiyf0qx-8DqnLG_SC4Zqv5rg/edit",
+      "state": "publicado no Drive (05/12/2026)"
+    },
+    {
+      "ref": "qaRecord0612",
+      "title": "GameKeys - Registro de QA - 06/12/2026 (QA Pedro)",
+      "owner": "Pedro",
+      "card": "GK-155",
+      "path": "docs/release-3/sprint-4/testes/REGISTRO-QA-2026-12-06.md",
+      "driveUrl": "https://docs.google.com/document/d/1aHZbX7K2zRUNvn2Z3dWK7WbOY-rtZQvmJ8Ej42tV5tI/edit",
+      "state": "publicado no Drive (06/12/2026)"
     }
   ]
 }

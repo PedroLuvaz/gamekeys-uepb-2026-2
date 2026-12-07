@@ -10,7 +10,7 @@ Medir o fluxo de cadastro, compra e localização da chave na versão integrada 
 
 Pré-condições para começar as sessões:
 
-- GK-17 (biblioteca: API e tela) integrada e publicada em homologação, com prazo em 07/12. O backend e a tela (GK-171) estão no PR #82, com o fluxo de compra até a chave na biblioteca conferido em API e banco reais em 03/12; falta o merge e a publicação em homologação.
+- GK-17 (biblioteca: API e tela) integrada e publicada em homologação, com prazo em 07/12. O backend e a tela (GK-171) estão na `main` desde 05/12. A validação independente do Wagner (GK-172) foi concluída. Falta publicar em homologação: em 05/12 a publicação foi bloqueada porque a migração 0008 não está aplicada no banco de homologação.
 - Catálogo com chaves fictícias disponíveis para pelo menos 5 compras no ambiente das sessões.
 - Mesmo commit e mesmo ambiente nas cinco sessões.
 

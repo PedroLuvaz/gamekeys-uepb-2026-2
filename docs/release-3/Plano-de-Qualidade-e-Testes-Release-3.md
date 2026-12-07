@@ -1,6 +1,6 @@
 # Plano de Qualidade e Testes — Release 3
 
-## GameKeys \| Release 3 \| Sprint 4 (recorte desta versão) e Sprint 5 \| QA: Pedro Lucas Vaz de Andrade \| Versão 0.3 — 05/12/2026
+## GameKeys \| Release 3 \| Sprint 4 (recorte desta versão) e Sprint 5 \| QA: Pedro Lucas Vaz de Andrade \| Versão 0.4 — 05/12/2026 (noite)
 
 Situação: **em execução. A Sprint 4 começou em 01/12/2026 e o último corte é de 05/12/2026.** Os resultados parciais estão na seção 7 e no pré-relatório. Resultados, aceites do PO e marcações da DoD só entram com evidência (data, commit, ambiente, link). Resultados da R2 aparecem apenas como linha de base e não contam como entrega da R3. A versão oficial deste plano é o documento do Drive [GameKeys - Plano de Qualidade e Testes da Release 3](https://docs.google.com/document/d/1mDdxtrJHCuWBl0R0OGmVV3VwQGZiLs9ScUxhb2EYeUE/edit); esta cópia segue as mesmas nove seções do modelo. Card: [GK-155](https://pedrolucas0721.atlassian.net/browse/GK-155) (subtarefas GK-187 e GK-188).
 
@@ -108,14 +108,15 @@ DoD de referência: [DoD Sprint e Release](https://docs.google.com/spreadsheets/
 
 - **GK-19 (PR #83, `7f55989`):** QA-R3-017 a 021 executados pelo QA, 5 de 5 aprovados. O QA-R3-021 foi executado nas duas partes: API no PR e tela na `main` `34124eb`, com 7 de 7 cenários aprovados. Inclui tokens adulterados, assinados com outra chave, com `alg: none` e expirados, e o perfil relido do banco a cada requisição.
 - **GK-23 (PR #84, `ab0cdd7`):** QA-R3-006 a 009 executados pelo QA, 4 de 4 aprovados, mais um caso extra de paginação também aprovado. Inclui os ids de outro cliente na URL e o 404 igual ao de pedido inexistente.
-- **GK-17 e GK-49 (PR #82, `736aefb`):** backend da biblioteca (15 testes, aprovado pelo Wagner no `4662f26`), tela com cópia da chave (GK-171: 9 cenários Cypress e 2 de integração real) e inventário de titularidade de todas as rotas com token (GK-173, com teste de mutação). A validação independente da tela e do isolamento é do Wagner (GK-172 e GK-174) e ainda não foi registrada.
-- O CI está verde nos PRs #81, #82, #86 e #87. No #82, com o #87 integrado, passaram 385 testes de backend, 164 de interface e 21 de integração real. Nenhum bug está aberto no Jira.
-- Evidências: [Registro de QA de 03/12](sprint-4/testes/REGISTRO-QA-2026-12-03.md) e [pré-relatório da Sprint 4](sprint-4/testes/Pre-Relatorio-QA-Sprint-4.md).
+- **GK-17 e GK-49 (PR #82, na `main` desde 05/12):** backend e tela da biblioteca (GK-170 e GK-171) e inventário de titularidade das 11 rotas com token (GK-173). A validação independente do Wagner foi concluída em 05/12 ([GK-172 e GK-174](sprint-4/testes/GK-172-GK-174-validacao-2026-12-05.md)): QA-R3-001 a 005, 022 e 024 aprovados.
+- **GK-70 (GK-163, `main` `225d61d`):** o QA executou o protocolo completo na versão integrada: 20 controles, 4/4 recusas 404 (100%) e 0 vazamentos. A medida do driver foi atendida; a revisão das evidências fica com o Wagner. Também aprovados: QA-R3-023 (tela), 031 (regressão: 384 testes locais, CI 385/164/21) e 032 (duplicidade 0).
+- CI da `main` com 5 de 5 execuções verdes desde 01/12. Nenhum bug aberto no Jira. Q-08: 19 de 34 casos executados e aprovados.
+- Evidências: [Registro de QA de 03/12](sprint-4/testes/REGISTRO-QA-2026-12-03.md), [Registro de QA de 05/12](sprint-4/testes/REGISTRO-QA-2026-12-05.md) e [pré-relatório da Sprint 4](sprint-4/testes/Pre-Relatorio-QA-Sprint-4.md).
 
 **Pendências:**
 
-- **Integração na `main`:** até o corte, só a GK-19 entrou na `main` (PR #83, `34124eb`). A GK-23 e a GK-162 seguem pelo PR #87, que substitui os #84 e #85, mesclados por engano nas branches de base. A biblioteca (GK-17/GK-49) está no PR #82. Os resultados acima valem para os commits dos PRs, e a regressão depois do merge continua pendente (QA-R3-031).
-- **Ordem de integração:** #87, depois #82, depois #81, depois #86. Em 05/12, a sequência foi testada a partir da `main`: os quatro entram sem conflito, e o resultado final passou com 384 testes de backend (1 ignorado), Ruff limpo e build do front. O #82 já contém o #87.
+- **Homologação bloqueada:** os PRs #82 (com o #87), #81 e #86 entraram na `main` em 05/12, mas a publicação foi recusada por "migrações divergentes". A `0008_historico_pedidos.sql` precisa ser aplicada no banco de homologação pelo DevOps, que tem a credencial. Até lá ficam bloqueados o smoke (QA-R3-033), as sessões da GK-75 e o item de homologação da DoD. Detalhes no [Relatório do Pipeline R3](Relatorio-do-Pipeline-R3.md).
+- **Aceites do PO:** nenhuma história da Sprint 4 tem aceite registrado até o corte. O aceite é do Rodrigo, no card de cada história.
 - **Plano oficial no Drive:** o acesso de edição foi liberado e o [documento oficial](https://docs.google.com/document/d/1mDdxtrJHCuWBl0R0OGmVV3VwQGZiLs9ScUxhb2EYeUE/edit) foi preenchido em 03/12 com esta versão. A [planilha oficial de acompanhamento](https://docs.google.com/spreadsheets/d/14KzBixl4VSOzBkbSITEfVc2ihrQ2HK34rmzvcPPHFSg/edit) também foi preenchida no mesmo dia.
 - **Decisões de DoR:** a Ata da Planning de 02/12 registrou escopo e capacidade, mas não os pontos de DoR da seção 8. QA-R3-013 (GK-18) e QA-R3-027 (GK-20) continuam bloqueados.
 - **GK-18 e GK-20:** a GK-18 está no Backlog e a GK-20 em andamento, ambas sem PR. A GK-75 depende da biblioteca em homologação até 07/12.
