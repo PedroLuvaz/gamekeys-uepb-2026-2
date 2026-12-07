@@ -2,31 +2,33 @@
 
 ## GameKeys \| Release 3 \| Sprint 4 (01 a 10/12/2026) \| QA: Pedro Lucas Vaz de Andrade \| Estrutura preparada em 28/11/2026
 
-Situação: **em preenchimento. Corte original em 03/12/2026 (manhã), complementado em 03/12 à tarde e no fim do dia, em 05/12 (tarde e noite) e em 06/12.** O que ainda não foi medido segue como "a medir". Só preencher com evidência conferida (data, commit, ambiente, link). Na Review de 10/12 este arquivo passa a ser o Relatório de QA da Sprint 4. Plano de referência: [Plano de Qualidade e Testes R3](../../Plano-de-Qualidade-e-Testes-Release-3.md). Card: GK-155 / GK-188.
+Situação: **em preenchimento. Corte original em 03/12/2026 (manhã), complementado em 03/12 à tarde e no fim do dia, em 05/12 (tarde e noite), em 06/12 e no ponto de controle de 07/12.** O que ainda não foi medido segue como "a medir". Só preencher com evidência conferida (data, commit, ambiente, link). Na Review de 10/12 este arquivo passa a ser o Relatório de QA da Sprint 4. Plano de referência: [Plano de Qualidade e Testes R3](../../Plano-de-Qualidade-e-Testes-Release-3.md). Card: GK-155 / GK-188.
 
 ## 1\. Identificação da versão testada
 
 | Campo | Valor |
 |---|---|
-| Commit da main no corte | Corte original (03/12, manhã): `26e3354`, sem mudança desde 26/11. Complemento: em 03/12 às 13h22 (Fortaleza) o PR #79 (GK-150 e GK-177, só documentos) entrou na `main` como `94ab68e`, com CI verde ([run 47149778910](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/actions/runs/47149778910)). Às 15h13 o PR #83 (GK-19) entrou na `main` como `34124eb`, com CI verde ([run 47171376686](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/actions/runs/47171376686)). Em 05/12 às 18h54 entraram os PRs #82 (com o #87) e #81, e às 19h33 o #86. Com isso, a `main` ficou em `225d61d`, com CI verde ([run 47577590088](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/actions/runs/47577590088)) |
-| Versões testadas no corte de 03/12 | PR #83 `7f55989` (GK-19) e PR #84 `ab0cdd7` (GK-23), em PostgreSQL local isolado. Detalhes no [Registro de QA de 03/12](REGISTRO-QA-2026-12-03.md). Em 05/12: `main` `225d61d` (versão integrada), em PostgreSQL local isolado. Detalhes no [Registro de QA de 05/12](REGISTRO-QA-2026-12-05.md) |
-| Versão (`/saude/versao`) | homologação ainda em `34124eb`; a publicação do `225d61d` foi bloqueada (migração 0008 pendente) |
-| Run do CI no commit | PR #83 [46997749231](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/actions/runs/46997749231); PR #84 [47000353505](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/actions/runs/47000353505); PR #82 `736aefb` [47571112446](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/actions/runs/47571112446) (com o #87 integrado); `main` `225d61d` [47577590088](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/actions/runs/47577590088) |
-| Homologação (web e API) | publicada só a GK-19 (`34124eb`, 03/12). As publicações de 05/12 foram bloqueadas por migrações divergentes ([run 47577870905](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/actions/runs/47577870905)) |
-| Data e hora do corte | 03/12/2026; complemento em 05/12/2026, 19h40 (Fortaleza) |
+| Commit da main no corte | Corte original (03/12, manhã): `26e3354`, sem mudança desde 26/11. Complemento: em 03/12 às 13h22 (Fortaleza) o PR #79 (GK-150 e GK-177, só documentos) entrou na `main` como `94ab68e`, com CI verde ([run 47149778910](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/actions/runs/47149778910)). Às 15h13 o PR #83 (GK-19) entrou na `main` como `34124eb`, com CI verde ([run 47171376686](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/actions/runs/47171376686)). Em 05/12 às 18h54 entraram os PRs #82 (com o #87) e #81, e às 19h33 o #86. Com isso, a `main` ficou em `225d61d`, com CI verde ([run 47577590088](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/actions/runs/47577590088)). Em 07/12 às 15h42 o PR #88 (protocolo da GK-70 em escopo completo no CI e documentos de QA) entrou na `main` como `46a8b83`, com CI verde ([run 47893754719](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/actions/runs/47893754719)); o código da API e da tela é o mesmo do `225d61d` |
+| Versões testadas no corte de 03/12 | PR #83 `7f55989` (GK-19) e PR #84 `ab0cdd7` (GK-23), em PostgreSQL local isolado. Detalhes no [Registro de QA de 03/12](REGISTRO-QA-2026-12-03.md). Em 05/12: `main` `225d61d` (versão integrada), em PostgreSQL local isolado. Detalhes no [Registro de QA de 05/12](REGISTRO-QA-2026-12-05.md). Em 07/12: CI da `main` `46a8b83` conferido no log ([Registro de QA de 07/12](REGISTRO-QA-2026-12-07.md)) |
+| Versão (`/saude/versao`) | homologação ainda em `34124eb`; as publicações do `225d61d` e do `46a8b83` foram bloqueadas (migração 0008 pendente) |
+| Run do CI no commit | PR #83 [46997749231](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/actions/runs/46997749231); PR #84 [47000353505](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/actions/runs/47000353505); PR #82 `736aefb` [47571112446](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/actions/runs/47571112446) (com o #87 integrado); `main` `225d61d` [47577590088](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/actions/runs/47577590088); `main` `46a8b83` [47893754719](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/actions/runs/47893754719) |
+| Homologação (web e API) | publicada só a GK-19 (`34124eb`, 03/12). As publicações de 05/12 e de 07/12 foram bloqueadas por migrações divergentes ([run 47577870905](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/actions/runs/47577870905), [run 47817846270](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/actions/runs/47817846270), [run 47894324074](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/actions/runs/47894324074)): 1 de 7 publicações desde 01/12 |
+| Data e hora do corte | 03/12/2026; complementos em 05/12/2026, 19h40, e em 07/12/2026, 16h50 (Fortaleza) |
 
 ## 2\. Resultado por história
+
+A conferência item a item da DoD de cada história está em [DoD da Sprint 4](DoD-Sprint-4-QA.md) (corte de 07/12).
 
 | Chave | Casos | Aprovados / executados | Validou | PR e revisão | CI | Homologação | Aceite PO | Situação |
 |---|---|---|---|---|---|---|---|---|
 | GK-17 Biblioteca | QA-R3-001 a 005 | **5 / 5** | Wagner (GK-172), 05/12 | PR #82 aprovado e integrado à `main` em 05/12 | Verde | Bloqueada (migração 0008) | — | Na `main` e validada; faltam homologação e aceite do PO |
 | GK-23 Histórico | QA-R3-006 a 009 + extra | **5 / 5** | Pedro (GK-158), 03/12 | Integrado à `main` em 05/12 pelo #82, que incluía o #87 | Verde | Bloqueada (migração 0008) | — | Na `main`; faltam homologação e aceite do PO |
-| GK-18 Cancelar não pago | QA-R3-010 a 016 | — / 7 | Pedro (GK-166) | sem PR | — | — | — | Não iniciado no Jira; QA-R3-013 aguarda decisão do PO |
+| GK-18 Cancelar não pago | QA-R3-010 a 016 | — / 7 | Pedro (GK-166) | sem PR | — | — | — | Backlog no Jira, sem PR. Critérios fechados pelo PO em 07/12 (repetição = 409); QA-R3-013 liberado e [roteiro](GK-18-GK-20-roteiros.md) pronto |
 | GK-19 Acesso por perfil | QA-R3-017 a 021 | **5 / 5** (QA-R3-021 em API e tela) | Pedro (GK-161), 03/12 | PR #83 aprovado e integrado à `main` em 03/12 (`34124eb`) | Verde | Publicada (`34124eb`) | — | Na `main` e em homologação; falta o aceite do PO |
 | GK-49 Isolamento | QA-R3-022 a 024 | **3 / 3** | Wagner (GK-174), 05/12 | PR #82 aprovado e integrado à `main` em 05/12 | Verde | Bloqueada (migração 0008) | — | Inventário de titularidade nas 11 rotas com token; o cancelamento entra quando a rota existir. Faltam homologação e aceite |
-| GK-70 Driver acesso cruzado | QA-R3-022 a 024 (versão integrada) | **3 / 3** | Execução Pedro (GK-163), 05/12; revisão Wagner | Protocolo na `main` desde 05/12 | Verde | — | — | Medida atendida na `main` `225d61d`: 4/4 recusas 404 (100%) e 0 vazamentos. Falta a revisão das evidências |
-| GK-20 Busca e filtros | QA-R3-025 a 029 | — / 5 | Pedro (GK-169) | sem PR | — | — | — | Em andamento no Jira; QA-R3-027 aguarda a definição dos filtros |
-| GK-75 Driver compra sem ajuda | QA-R3-030 | — / 5 sessões | Pedro executa, Rodrigo consolida (GK-176) | N/A | N/A | Bloqueada (migração 0008) | — | a medir; a biblioteca está na `main`, mas não em homologação |
+| GK-70 Driver acesso cruzado | QA-R3-022 a 024 (versão integrada) | **3 / 3** | Execução Pedro (GK-163), 05/12; revisão Wagner | Protocolo na `main` desde 05/12 | Verde | — | — | Medida atendida na `main` `225d61d`: 4/4 recusas 404 (100%) e 0 vazamentos. Repetida no CI da `main` `46a8b83` em 07/12 (0 falhas). Falta a revisão das evidências |
+| GK-20 Busca e filtros | QA-R3-025 a 029 | — / 5 | Pedro (GK-169) | sem PR | — | — | — | Em andamento no Jira, sem PR. Filtros definidos pelo PO em 07/12; QA-R3-027 liberado e [roteiro](GK-18-GK-20-roteiros.md) pronto |
+| GK-75 Driver compra sem ajuda | QA-R3-030 | — / 5 sessões | Pedro executa, Rodrigo consolida (GK-176) | N/A | N/A | Bloqueada (migração 0008) | — | a medir. O prazo de 07/12 venceu com a homologação bloqueada; proposta ao PO (A, B ou C) no [Registro 07/12](REGISTRO-QA-2026-12-07.md) |
 
 ## 3\. Drivers arquiteturais
 
@@ -65,14 +67,14 @@ Regras do protocolo: participantes diferentes dos cinco da R2; ambiente e commit
 | Q-04 | 100% dos fluxos | a medir | — |
 | Q-05 | ≥ 4/5 em ≤ 5 min | a medir | — |
 | Q-06 | 100% | parcial em 06/12: 10 de 10 mensagens das telas novas que existem em português, incluindo a API fora do ar; cancelamento e busca ainda sem tela | [Registro 06/12](REGISTRO-QA-2026-12-06.md) |
-| Q-07 | 0 no fechamento | 0 bugs abertos em 05/12 | Filtro de bugs do Jira |
-| Q-08 | 100% | parcial em 05/12: 19 de 34 casos executados e aprovados (56%), mais 1 extra; 4 bloqueados (013, 027, 030 e 033) | [Registro 05/12](REGISTRO-QA-2026-12-05.md) |
-| Q-09 | 100% | em risco: a Ata da Planning não registrou as decisões de DoR (filtros da GK-20 e cancelamento repetido da GK-18) | Ata da Planning, 02/12 |
+| Q-07 | 0 no fechamento | 0 bugs abertos em 07/12 (nenhum Bug criado na Sprint 4) | Filtro de bugs do Jira |
+| Q-08 | 100% | parcial em 07/12: 19 de 34 casos executados e aprovados (56%), mais 1 extra; 2 bloqueados pela homologação (030 e 033); 013 e 027 liberados pelo PO em 07/12 | [Registro 07/12](REGISTRO-QA-2026-12-07.md) |
+| Q-09 | 100% | parcial em 07/12: o PO registrou as decisões da GK-18 e da GK-20 nos comentários do Jira; o Gherkin das descrições ainda tem só os 2 cenários originais e "Dependências identificadas" segue desmarcada | Comentários do PO na GK-18 e na GK-20, 07/12 |
 | Q-10 | ≤ 20% | a medir (SM/PO) | — |
-| Q-11 | 100% dos PRs | parcial em 05/12: 5 de 5 PRs mesclados na `main` com aprovação de outro integrante (#79, #83, #82, #81 e #86); o #87 entrou pelo #82 | GitHub |
-| Q-12 | ≥ 90% | parcial em 05/12: 5 de 5 execuções do `ci.yml` verdes na `main` desde 01/12 (100%). Fora da Q-12: a homologação publicou 1 de 5 vezes (seção 1) | [run 47577590088](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/actions/runs/47577590088) |
+| Q-11 | 100% dos PRs | parcial em 07/12: 6 de 6 PRs mesclados na `main` com aprovação de outro integrante (#79, #83, #82, #81, #86 e #88); o #87 entrou pelo #82 | GitHub |
+| Q-12 | ≥ 90% | parcial em 07/12: 7 de 7 execuções do `ci.yml` verdes na `main` desde 01/12 (100%); uma delas foi disparada pelo reenvio da `main` na correção de autoria. Fora da Q-12: a homologação publicou 1 de 7 vezes (seção 1) | [run 47893754719](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/actions/runs/47893754719) |
 | Q-13 | ≤ 20% desvio | a medir (SM) | — |
-| Q-14 | 0 | parcial em 05/12: 0 erros do Ruff em todas as execuções da `main`, até `225d61d` | [run 47577590088](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/actions/runs/47577590088) |
+| Q-14 | 0 | parcial em 07/12: 0 erros do Ruff em todas as execuções da `main`, até `46a8b83` | [run 47893754719](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/actions/runs/47893754719) |
 | Q-15 | 100% checklist | parcial em 06/12: 4 de 5 itens (README com a R3, índice, contratos das 3 rotas novas, 0 links quebrados, Drive e Git iguais nos documentos da R3); falta subir no Drive o Plano de Qualidade.xlsx e a Análise de Riscos atualizados | [README](../../../../README.md) |
 
 ## 5\. Bugs da sprint
@@ -83,13 +85,13 @@ Regras do protocolo: participantes diferentes dos cinco da R2; ambiente e commit
 
 ## 6\. Riscos (situação no fechamento)
 
-| ID | Risco | Situação no início | Situação no corte (05/12) | Situação no fechamento | Evidência |
+| ID | Risco | Situação no início | Situação no corte (07/12) | Situação no fechamento | Evidência |
 |---|---|---|---|---|---|
-| RQ-01 | Acesso cruzado a pedidos e chaves | Aberto (15, Evitar) | Tratado na `main`: GK-163 com 4/4 recusas 404 e 0 vazamentos; GK-174 validada pelo Wagner; falta homologação | a preencher | [Registro 05/12](REGISTRO-QA-2026-12-05.md) |
+| RQ-01 | Acesso cruzado a pedidos e chaves | Aberto (15, Evitar) | Tratado na `main`: GK-163 com 4/4 recusas 404 e 0 vazamentos, repetido no CI de 07/12; GK-174 validada pelo Wagner; falta homologação | a preencher | [Registro 05/12](REGISTRO-QA-2026-12-05.md) |
 | RQ-02 | Perfil indevido em função de administrador | Parcial (12, Mitigar) | Tratado na Sprint 4: área admin validada pelo QA (QA-R3-017 a 021), na `main` e em homologação desde 03/12; rotas de cadastro na Sprint 5 | a preencher | [Registro 03/12](REGISTRO-QA-2026-12-03.md) |
-| RQ-03 | Cancelamento inconsistente (proposta do QA) | Novo (12, Mitigar) | Sem tratamento: GK-18 no Backlog; aprovação do risco pela equipe ainda não registrada | a preencher | — |
+| RQ-03 | Cancelamento inconsistente (proposta do QA) | Novo (12, Mitigar) | Critérios do PO em 07/12 cobrem a providência (409 na repetição e no pago, 404 para outro cliente, transação única, disputa com uma só transição); sem PR; aprovação do risco pela equipe ainda não registrada | a preencher | — |
 | RQ-04 | Lote de chaves gravado pela metade | Aberto (9, Mitigar) | Fora da Sprint 4 | Fora da Sprint 4 (tratado na Sprint 5) | — |
-| RQ-05 | Cliente não conclui a compra ou não acha a chave | Aberto (9, Mitigar) | Aguardando: a biblioteca está na `main` desde 05/12, mas a homologação está bloqueada pela migração 0008; as sessões dependem da publicação (prazo 07/12) | a preencher | [Protocolo GK-75](GK-75-usabilidade.md) |
+| RQ-05 | Cliente não conclui a compra ou não acha a chave | Aberto (9, Mitigar) | Aguardando: o prazo de 07/12 venceu com a homologação bloqueada; proposta ao PO de sessões em 09/12 (homologação ou ambiente local registrado) ou passagem para a Sprint 5 | a preencher | [Protocolo GK-75](GK-75-usabilidade.md) |
 
 ## 7\. Parecer de QA
 
@@ -107,3 +109,4 @@ A preencher na Review de 10/12: o que foi comprovado, o que ficou pendente e as 
 | 05/12/2026 (noite) | PRs #82 (com o #87), #81 e #86 na `main` (`225d61d`). Wagner validou a GK-172 e a GK-174. QA executou a GK-163 (driver atendido: 4/4 recusas 404, 0 vazamentos), o QA-R3-023, a regressão (031) e a duplicidade (032). Homologação bloqueada pela migração 0008. Q-08 19/34, Q-11 5/5, Q-12 5/5 | Pedro (QA) |
 | 06/12/2026 | QA-R3-034 (Q-06) executado em parte na versão integrada: 10/10 mensagens aprovadas nas telas existentes, incluindo API fora do ar. O caso segue aberto até existirem as telas de cancelamento e busca. Q-01 atualizado com o CI da `main` | Pedro (QA) |
 | 06/12/2026 (noite) | Q-15 conferida (4 de 5 itens; falta o upload dos xlsx gerais no Drive). README da raiz atualizado com a situação da R3 | Pedro (QA) |
+| 07/12/2026 | Ponto de controle: PR #88 na `main` (`46a8b83`), CI verde e homologação bloqueada de novo. DoD conferida por história (13 de 24 pontos de produto na `main` com critérios validados; nenhum aceite do PO). Decisões do PO liberaram o QA-R3-013 e o 027; roteiros da GK-18 e da GK-20 prontos. Prazo da GK-75 vencido, com proposta ao PO. Q-08 19/34, Q-11 6/6, Q-12 7/7 | Pedro (QA) |
