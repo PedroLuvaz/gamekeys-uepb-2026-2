@@ -1,0 +1,323 @@
+{
+  "cards": [
+    "GK-151",
+    "GK-179",
+    "GK-163"
+  ],
+  "corte_utc": "2026-12-08T14:03:50Z",
+  "timezone": "America/Fortaleza",
+  "sprint": {
+    "id": 39,
+    "nome": "Sprint 4",
+    "inicio": "2026-12-01T13:26:43-03:00",
+    "fim_previsto": "2026-12-10T23:30:00-03:00",
+    "cards_planejados": 14,
+    "pontos_planejados": 32,
+    "distribuicao": {
+      "Wagner": 11,
+      "Rodrigo": 11,
+      "Pedro": 10
+    }
+  },
+  "itens": [
+    {
+      "key": "GK-17",
+      "titulo": "[US-17] Biblioteca de chaves",
+      "pontos": 3,
+      "responsavel": "Pedro Lucas Vaz Andrade",
+      "situacao": "Em andamento",
+      "transicoes": [
+        {
+          "em": "2026-12-02T09:13:12.159-0300",
+          "de": "Backlog",
+          "para": "Em andamento"
+        }
+      ]
+    },
+    {
+      "key": "GK-18",
+      "titulo": "[US-18] Cancelar pedido não pago",
+      "pontos": 3,
+      "responsavel": "Rodrigo Almeida Gomes",
+      "situacao": "Backlog",
+      "transicoes": []
+    },
+    {
+      "key": "GK-19",
+      "titulo": "[US-19] Controle de acesso por perfil",
+      "pontos": 3,
+      "responsavel": "WAGNER TIBURCIO DA SILVA JUNIOR",
+      "situacao": "Em revisão",
+      "transicoes": [
+        {
+          "em": "2026-12-02T21:03:42.699-0300",
+          "de": "Backlog",
+          "para": "Em revisão"
+        }
+      ]
+    },
+    {
+      "key": "GK-20",
+      "titulo": "[US-20] Busca e filtros",
+      "pontos": 5,
+      "responsavel": "Rodrigo Almeida Gomes",
+      "situacao": "Em andamento",
+      "transicoes": [
+        {
+          "em": "2026-12-01T13:27:04.790-0300",
+          "de": "Backlog",
+          "para": "Em andamento"
+        }
+      ]
+    },
+    {
+      "key": "GK-23",
+      "titulo": "[US-23] Histórico de pedidos",
+      "pontos": 2,
+      "responsavel": "WAGNER TIBURCIO DA SILVA JUNIOR",
+      "situacao": "Em revisão",
+      "transicoes": [
+        {
+          "em": "2026-12-02T21:12:33.357-0300",
+          "de": "Backlog",
+          "para": "Em revisão"
+        }
+      ]
+    },
+    {
+      "key": "GK-49",
+      "titulo": "[US-49] RNF: Cliente acessa só as próprias chaves e pedidos",
+      "pontos": 2,
+      "responsavel": "Pedro Lucas Vaz Andrade",
+      "situacao": "Em andamento",
+      "transicoes": [
+        {
+          "em": "2026-12-02T09:13:13.280-0300",
+          "de": "Backlog",
+          "para": "Em andamento"
+        }
+      ]
+    },
+    {
+      "key": "GK-70",
+      "titulo": "[DA-SEG-I2-01] Cliente acessa só os próprios pedidos e chaves",
+      "pontos": 3,
+      "responsavel": "WAGNER TIBURCIO DA SILVA JUNIOR",
+      "situacao": "Em andamento",
+      "transicoes": [
+        {
+          "em": "2026-12-01T13:26:56.554-0300",
+          "de": "Backlog",
+          "para": "Em andamento"
+        }
+      ]
+    },
+    {
+      "key": "GK-75",
+      "titulo": "[DA-USA-I1-03] Fluxo de compra sem ajuda",
+      "pontos": 3,
+      "responsavel": "Pedro Lucas Vaz Andrade",
+      "situacao": "Em andamento",
+      "transicoes": [
+        {
+          "em": "2026-12-03T22:48:48.961-0300",
+          "de": "Backlog",
+          "para": "Em andamento"
+        }
+      ]
+    },
+    {
+      "key": "GK-150",
+      "titulo": "[US-150] Reunião da Equipe - Sprint 4",
+      "pontos": 1,
+      "responsavel": "WAGNER TIBURCIO DA SILVA JUNIOR",
+      "situacao": "Em andamento",
+      "transicoes": [
+        {
+          "em": "2026-12-02T21:03:41.217-0300",
+          "de": "Backlog",
+          "para": "Em andamento"
+        }
+      ]
+    },
+    {
+      "key": "GK-151",
+      "titulo": "[US-151] Resultados da Sprint 4",
+      "pontos": 1,
+      "responsavel": "WAGNER TIBURCIO DA SILVA JUNIOR",
+      "situacao": "Em andamento",
+      "transicoes": [
+        {
+          "em": "2026-12-03T10:23:49.800-0300",
+          "de": "Backlog",
+          "para": "Em andamento"
+        }
+      ]
+    },
+    {
+      "key": "GK-152",
+      "titulo": "[US-152] Impedimentos e plano de ação da Retrospectiva - Sprint 4",
+      "pontos": 1,
+      "responsavel": "WAGNER TIBURCIO DA SILVA JUNIOR",
+      "situacao": "Em andamento",
+      "transicoes": [
+        {
+          "em": "2026-12-03T10:23:50.972-0300",
+          "de": "Backlog",
+          "para": "Em andamento"
+        }
+      ]
+    },
+    {
+      "key": "GK-153",
+      "titulo": "[US-153] Planejamento da Release 3",
+      "pontos": 2,
+      "responsavel": "Rodrigo Almeida Gomes",
+      "situacao": "Backlog",
+      "transicoes": []
+    },
+    {
+      "key": "GK-154",
+      "titulo": "[US-154] Acompanhamento do pipeline e homologação - Sprint 4",
+      "pontos": 1,
+      "responsavel": "Rodrigo Almeida Gomes",
+      "situacao": "Backlog",
+      "transicoes": []
+    },
+    {
+      "key": "GK-155",
+      "titulo": "[US-155] Planejamento e acompanhamento de QA - Sprint 4",
+      "pontos": 2,
+      "responsavel": "Pedro Lucas Vaz Andrade",
+      "situacao": "Em andamento",
+      "transicoes": [
+        {
+          "em": "2026-12-01T13:27:08.921-0300",
+          "de": "Backlog",
+          "para": "Em andamento"
+        }
+      ]
+    }
+  ],
+  "por_situacao": {
+    "Concluído": {
+      "cards": 0,
+      "pontos": 0
+    },
+    "Em andamento": {
+      "cards": 9,
+      "pontos": 21
+    },
+    "Backlog": {
+      "cards": 3,
+      "pontos": 6
+    },
+    "Em revisão": {
+      "cards": 2,
+      "pontos": 5
+    }
+  },
+  "burndown": [
+    {
+      "data": "2026-12-01",
+      "ideal": 28,
+      "real": 32,
+      "medicao": "fim do dia, por histórico"
+    },
+    {
+      "data": "2026-12-02",
+      "ideal": 24,
+      "real": 32,
+      "medicao": "fim do dia, por histórico"
+    },
+    {
+      "data": "2026-12-03",
+      "ideal": 20,
+      "real": 32,
+      "medicao": "fim do dia, por histórico"
+    },
+    {
+      "data": "2026-12-04",
+      "ideal": 16,
+      "real": 32,
+      "medicao": "fim do dia, por histórico"
+    },
+    {
+      "data": "2026-12-07",
+      "ideal": 12,
+      "real": 32,
+      "medicao": "fim do dia, por histórico"
+    },
+    {
+      "data": "2026-12-08",
+      "ideal": 8,
+      "real": 32,
+      "medicao": "corte parcial"
+    },
+    {
+      "data": "2026-12-09",
+      "ideal": 4,
+      "real": null,
+      "medicao": "futura"
+    },
+    {
+      "data": "2026-12-10",
+      "ideal": 0,
+      "real": null,
+      "medicao": "futura"
+    }
+  ],
+  "qualidade": {
+    "Q08": {
+      "aprovados": 33,
+      "total": 34,
+      "percentual_arredondado": 97,
+      "pendente": "QA-R3-030, sessões de usabilidade GK-175"
+    },
+    "Q11": {
+      "aprovados": 9,
+      "total": 9
+    },
+    "Q12": {
+      "verdes": 10,
+      "total": 10
+    },
+    "fonte": "https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/pull/93",
+    "homologacao": {
+      "commit": "ad76e77e8779ad52b01e7f7d3b94385adbce3f3b",
+      "run": 47951442743,
+      "aprovados": 25,
+      "total": 25,
+      "evidencia": "https://pedrolucas0721.atlassian.net/browse/GK-186"
+    },
+    "gk163": {
+      "commit": "225d61d737f7e1201896829f3248bb83448e71d8",
+      "controles_aprovados": 20,
+      "recusas_404": 4,
+      "tentativas_cruzadas": 4,
+      "vazamentos": 0,
+      "cenarios_tela_aprovados": 4,
+      "situacao": "Concluído",
+      "evidencia": "https://pedrolucas0721.atlassian.net/browse/GK-163?focusedCommentId=10608"
+    }
+  },
+  "impedimentos": [
+    {
+      "id": "I-S4-01",
+      "situacao": "Aberto",
+      "motivo": "Publicação do adendo aguarda edição no Registro de Riscos central.",
+      "fonte": "https://docs.google.com/document/d/1oSEonzAulY87ssaz6TzGdNFTCswyxCbSTtn1_LtVj8g/edit"
+    }
+  ],
+  "fontes": {
+    "quadro": "https://pedrolucas0721.atlassian.net/jira/software/projects/GK/boards/34",
+    "resultados": "https://pedrolucas0721.atlassian.net/browse/GK-151",
+    "ci_main": "https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/actions/runs/47950771927",
+    "homologacao": "https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/actions/runs/47951442743"
+  },
+  "fechamento": {
+    "cerimonias_previstas": "2026-12-10",
+    "aceites_formais": "Pendentes",
+    "consolidacao": "Em andamento"
+  }
+}
