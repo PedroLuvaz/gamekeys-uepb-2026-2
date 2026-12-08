@@ -2,7 +2,7 @@
 
 ## GameKeys \| Release 3 \| Sprint 4 (recorte desta versão) e Sprint 5 \| QA: Pedro Lucas Vaz de Andrade \| Versão 0.6 — 08/12/2026
 
-Situação: **em execução. A Sprint 4 começou em 01/12/2026 e o último corte é o ponto de controle de 07/12/2026.** Os resultados parciais estão na seção 7 e no pré-relatório. Resultados, aceites do PO e marcações da DoD só entram com evidência (data, commit, ambiente, link). Resultados da R2 aparecem apenas como linha de base e não contam como entrega da R3. A versão oficial deste plano é o documento do Drive [GameKeys - Plano de Qualidade e Testes da Release 3](https://docs.google.com/document/d/1mDdxtrJHCuWBl0R0OGmVV3VwQGZiLs9ScUxhb2EYeUE/edit); esta cópia segue as mesmas nove seções do modelo. Card: [GK-155](https://pedrolucas0721.atlassian.net/browse/GK-155) (subtarefas GK-187 e GK-188).
+Situação: **em execução. A Sprint 4 começou em 01/12/2026 e o último corte é de 08/12/2026.** Os resultados parciais estão na seção 7 e no pré-relatório. Resultados, aceites do PO e marcações da DoD só entram com evidência (data, commit, ambiente, link). Resultados da R2 aparecem apenas como linha de base e não contam como entrega da R3. A versão oficial deste plano é o documento do Drive [GameKeys - Plano de Qualidade e Testes da Release 3](https://docs.google.com/document/d/1mDdxtrJHCuWBl0R0OGmVV3VwQGZiLs9ScUxhb2EYeUE/edit); esta cópia segue as mesmas nove seções do modelo. Card: [GK-155](https://pedrolucas0721.atlassian.net/browse/GK-155) (subtarefas GK-187 e GK-188).
 
 # 1\. Objetivo, papéis e escopo
 
