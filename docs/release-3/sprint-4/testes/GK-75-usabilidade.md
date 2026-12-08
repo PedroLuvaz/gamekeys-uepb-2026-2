@@ -10,7 +10,7 @@ Medir o fluxo de cadastro, compra e localização da chave na versão integrada 
 
 Pré-condições para começar as sessões:
 
-- GK-17 (biblioteca: API e tela) integrada e publicada em homologação. **Cumprida em 08/12:** o `ad76e77` foi publicado depois de o DevOps aplicar as migrações. O smoke QA-R3-033 foi aprovado com 25/25 ([Registro 08/12](REGISTRO-QA-2026-12-08.md)). O prazo original era 07/12.
+- GK-17 (biblioteca: API e tela) integrada e publicada em homologação. **Cumprida em 08/12:** o `ad76e77` foi publicado depois de o DevOps aplicar as migrações. O smoke QA-R3-033 foi aprovado com 25/25 ([Registro de homologação 08/12](REGISTRO-QA-2026-12-08-homologacao.md)). O prazo original era 07/12.
 - Catálogo com chaves fictícias disponíveis para pelo menos 5 compras no ambiente das sessões.
 - Mesmo commit e mesmo ambiente nas cinco sessões.
 

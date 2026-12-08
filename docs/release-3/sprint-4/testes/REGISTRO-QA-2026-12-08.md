@@ -16,7 +16,7 @@ Os testes automatizados dos PRs (24 testes) passam, mas foram escritos pelo dese
 | Banco | PostgreSQL 16 local, `gamekeys_teste`, com as migrações da `main` (inclui a `0009_cancelamento_pedido.sql`) |
 | Front e API | Vite em 127.0.0.1:5173 e FastAPI em 127.0.0.1:8000, do mesmo commit |
 | Dados de teste | Clientes descartáveis criados pelo roteiro. Para a GK-20, três jogos "QA GK-169" foram criados e removidos no fim: um em PS5 com `%`, `_` e aspas no nome, outro em PS5 e um inativo. Toda a carga de demonstração é PC |
-| Homologação | Bloqueada durante a validação local; publicada depois, no mesmo dia (seção "Homologação e smoke QA-R3-033") |
+| Homologação | Não usada: continua bloqueada por migrações divergentes (agora faltam a `0008` e a `0009`) |
 
 ## GK-18 — cancelamento de pedido não pago
 
@@ -71,29 +71,11 @@ Com os 10 de 10 de 06/12 ([Registro 06/12](REGISTRO-QA-2026-12-06.md)), o QA-R3-
 
 Durante a execução, uma falha inicial no QA-R3-015 foi do próprio roteiro, que esperava o status "pago" depois do pagamento. O sistema entrega a chave no pagamento, então o status correto é "entregue". O roteiro foi corrigido e reexecutado.
 
-## Homologação e smoke QA-R3-033
+## Homologação
 
-Na manhã de 08/12, o DevOps (Rodrigo) aplicou as migrações pendentes no banco de homologação e reexecutou o workflow. A publicação do `ad76e77` foi aprovada ([run 47951442743](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/actions/runs/47951442743), tentativa 2, 01h56 UTC). O PO também conferiu a versão publicada.
+A publicação do `ad76e77` foi recusada de novo por "Migrações divergentes" ([run 47951442743](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/actions/runs/47951442743)). Faltam a `0008_historico_pedidos.sql` e a `0009_cancelamento_pedido.sql` no banco de homologação. Em 08/12 o DevOps (Rodrigo) pediu acesso ao projeto do Neon para aplicar as duas. Continuam bloqueados o smoke QA-R3-033, as sessões da GK-75 (QA-R3-030) e o item de homologação da DoD.
 
-Depois disso, o QA executou o smoke na homologação. Usou o mínimo de efeito no ambiente compartilhado: duas contas de QA descartáveis, um pedido cancelado (o estoque volta) e uma compra de R$ 19,90.
-
-| Verificação | Resultado | Status |
-|---|---|---|
-| Versão publicada | `/saude/versao` devolve `ad76e77e8779ad52b01e7f7d3b94385adbce3f3b`, o mesmo commit da `main` validado acima; `/saude/banco` ok | APROVADO |
-| Catálogo, busca e filtros (GK-20) | 23 jogos; `LAMINA` acha só "Lâmina do Sertão"; Ação de 149,90 a 199,90 traz os 2 jogos das bordas; termo inexistente volta vazio | APROVADO |
-| Conta nova (GK-17, GK-23, GK-19) | Cadastro e login; biblioteca e histórico vazios; administração 403; biblioteca sem token 401 | APROVADO |
-| Cancelamento (GK-18) | Pedido pendente vira cancelado, sem chaves; o jogo segue disponível; cancelar de novo: 409 | APROVADO |
-| Compra e biblioteca | Pagamento entrega a chave; a chave aparece na biblioteca; o histórico mostra o pedido entregue e o cancelado; pedido pago não pode ser cancelado | APROVADO |
-| Isolamento (GK-49, GK-70) | Outro cliente abre o pedido: 404 igual ao inexistente; a biblioteca dele continua vazia | APROVADO |
-| Tela publicada | Catálogo carrega; busca `LAMINA` na tela; cadastro e login; biblioteca vazia com convite; histórico vazio em português; "Acesso restrito" na administração | APROVADO |
-
-**QA-R3-033: 25 de 25 verificações aprovadas** (19 na API e 6 na tela).
-- Evidência: [resultado da API](QA-R3-033-smoke-homologacao-2026-12-08.json).
-- Roteiros: [API](qa/qa_r3_033_smoke.py) e [tela](qa/qa_r3_033_tela.cjs).
-
-A API pública mostra só "Disponível", não a quantidade de chaves. A devolução exata do estoque no cancelamento foi medida no banco local, no QA-R3-010.
-
-Com a publicação, o item de homologação da DoD fica atendido na GK-17, GK-23, GK-49, GK-18 e GK-20. As sessões da GK-75 (QA-R3-030) ficam liberadas, com uma [planilha de registro no Drive](https://docs.google.com/spreadsheets/d/1ZHFqitLCXtjkV2IGQPM3QdWpAq-RBD5tiEBKEGYqMTw/edit).
+**Atualização (08/12, tarde):** o DevOps aplicou as migrações e o `ad76e77` foi publicado. O smoke QA-R3-033 foi aprovado com 25/25 e está no [Registro de homologação de 08/12](REGISTRO-QA-2026-12-08-homologacao.md).
 
 ## Indicadores atualizados
 
@@ -101,7 +83,7 @@ Com a publicação, o item de homologação da DoD fica atendido na GK-17, GK-23
 - **Q-03:** 0 duplicações, inclusive depois dos cancelamentos e da disputa pagar × cancelar.
 - **Q-04:** cancelamento com falha injetada desfaz tudo (QA-R3-014).
 - **Q-06:** 12 de 12 mensagens das telas novas (QA-R3-034 completo).
-- **Q-08:** **33 de 34 casos executados e aprovados (97%)**, mais 1 extra. Falta só o QA-R3-030 (sessões da GK-75), liberado depois da publicação.
+- **Q-08:** **32 de 34 casos executados e aprovados (94%)**, mais 1 extra. Os 2 bloqueados (030 e 033) dependem da homologação.
 - **Q-11:** 9 de 9 PRs mesclados na `main` desde 01/12 com aprovação de outro integrante (#79, #83, #82, #81, #86, #88, #90, #91 e #92). O #87 entrou pelo #82.
 - **Q-12:** 10 de 10 execuções do `ci.yml` na `main` verdes desde 01/12.
 
