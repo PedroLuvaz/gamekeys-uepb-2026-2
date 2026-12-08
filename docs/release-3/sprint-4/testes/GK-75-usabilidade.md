@@ -59,6 +59,24 @@ A medir. Nenhuma sessão da R3 foi realizada até 08/12/2026. Registrar cada ses
 
 Cálculo do indicador: número de sessões concluídas sem ajuda em até 300 s, dividido por 5. A meta é atingida com 4/5 ou mais.
 
+## Ensaio automatizado A01–A05 (08/12/2026) — não conta para a meta
+
+Antes das sessões, o QA rodou um robô na homologação publicada (`ad76e77`). O robô fez cinco vezes a tarefa completa pela interface: abrir a página inicial, criar conta, entrar, escolher o jogo, carrinho, finalização, pagamento simulado e chave na biblioteca. O cronômetro seguiu a mesma regra das sessões.
+
+| Rodada | Concluiu | Tempo (s) |
+|---|---|---|
+| A01 | Sim | 7,0 |
+| A02 | Sim | 4,6 |
+| A03 | Sim | 4,0 |
+| A04 | Sim | 3,8 |
+| A05 | Sim | 4,1 |
+
+**Resultado: 5 de 5 rodadas concluíram o fluxo, com média de 4,7 s.**
+- Evidência: [JSON](GK-75-ensaio-automatizado-2026-12-08.json).
+- Roteiro: [qa/qa_gk75_ensaio.cjs](qa/qa_gk75_ensaio.cjs).
+
+O ensaio só prova que a tarefa publicada funciona de ponta a ponta e que nenhuma etapa bloqueia o fluxo. **Ele não mede usabilidade e não entra na meta do driver**, que exige pessoas reais que nunca usaram o sistema, como na R2 (ensaio A01–A05 separado das sessões P01–P05). A meta continua dependendo das cinco sessões acima.
+
 ## Privacidade
 
 Os nomes reais ficam fora do repositório e do Drive público; usar só os códigos P1 a P5. Não registrar e-mails, senhas, tokens nem códigos completos de chave.

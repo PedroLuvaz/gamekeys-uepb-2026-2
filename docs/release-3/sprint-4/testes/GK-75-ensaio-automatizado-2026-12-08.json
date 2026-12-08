@@ -1,0 +1,84 @@
+{
+  "tipo": "ensaio automatizado (robô) — não é sessão de usabilidade e não conta para a meta da GK-75",
+  "ambiente": "https://gamekeys-web.vercel.app",
+  "executado_em_utc": "2026-12-08T14:25:10.141Z",
+  "rodadas": [
+    {
+      "rodada": "A01",
+      "concluiu": true,
+      "tempo_s": 7,
+      "dentro_de_300_s": true,
+      "etapas": {
+        "cadastro": 4.5,
+        "login": 5,
+        "escolha do jogo": 5.4,
+        "carrinho": 5.7,
+        "finalização": 6.4,
+        "pagamento": 6.8,
+        "chave na biblioteca": 7
+      }
+    },
+    {
+      "rodada": "A02",
+      "concluiu": true,
+      "tempo_s": 4.6,
+      "dentro_de_300_s": true,
+      "etapas": {
+        "cadastro": 1.4,
+        "login": 1.8,
+        "escolha do jogo": 2.2,
+        "carrinho": 3.2,
+        "finalização": 3.8,
+        "pagamento": 4.4,
+        "chave na biblioteca": 4.6
+      }
+    },
+    {
+      "rodada": "A03",
+      "concluiu": true,
+      "tempo_s": 4,
+      "dentro_de_300_s": true,
+      "etapas": {
+        "cadastro": 1.3,
+        "login": 1.7,
+        "escolha do jogo": 2.1,
+        "carrinho": 2.7,
+        "finalização": 3.2,
+        "pagamento": 3.7,
+        "chave na biblioteca": 4
+      }
+    },
+    {
+      "rodada": "A04",
+      "concluiu": true,
+      "tempo_s": 3.8,
+      "dentro_de_300_s": true,
+      "etapas": {
+        "cadastro": 1.4,
+        "login": 1.8,
+        "escolha do jogo": 2.3,
+        "carrinho": 2.7,
+        "finalização": 3.2,
+        "pagamento": 3.6,
+        "chave na biblioteca": 3.8
+      }
+    },
+    {
+      "rodada": "A05",
+      "concluiu": true,
+      "tempo_s": 4.1,
+      "dentro_de_300_s": true,
+      "etapas": {
+        "cadastro": 1.5,
+        "login": 1.9,
+        "escolha do jogo": 2.3,
+        "carrinho": 2.8,
+        "finalização": 3.4,
+        "pagamento": 3.9,
+        "chave na biblioteca": 4.1
+      }
+    }
+  ],
+  "concluidas": "5 de 5",
+  "media_s": 4.7
+}
