@@ -36,6 +36,15 @@ class PublicacaoBloqueada(RuntimeError):
         self.diagnostico = diagnostico
 
 
+def registrar_etapa(relatorio: dict, etapa: str, projeto: str | None = None) -> None:
+    """Registra apenas a fase e um projeto conhecido, nunca argumentos externos."""
+    relatorio["etapa"] = etapa
+    if projeto in PROJETOS:
+        relatorio["projeto"] = projeto
+    else:
+        relatorio.pop("projeto", None)
+
+
 class SemRedirecionamento(HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         return None
@@ -170,6 +179,15 @@ class Vercel:
 
     def comando(self, projeto, *args, timeout=600):
         ambiente = self.ambiente(projeto)
+        diagnostico = {
+            "projeto": projeto.get("name")
+            if projeto.get("name") in PROJETOS
+            else "nao_identificado",
+            "operacao": args[0]
+            if args and args[0] in {"deploy", "promote"}
+            else "nao_identificada",
+            "codigo_cli": None,
+        }
         try:
             resultado = subprocess.run(
                 [self.cli, *args, "--scope", ESCOPO],
@@ -180,11 +198,19 @@ class Vercel:
                 timeout=timeout,
                 check=False,
             )
-        except (OSError, subprocess.TimeoutExpired):
-            raise PublicacaoBloqueada("A operação do Vercel não foi confirmada no prazo.") from None
+        except (OSError, subprocess.TimeoutExpired) as erro:
+            diagnostico["motivo"] = (
+                "timeout" if isinstance(erro, subprocess.TimeoutExpired) else "execucao"
+            )
+            raise PublicacaoBloqueada(
+                "A operação do Vercel não foi confirmada no prazo.", diagnostico
+            ) from None
         if resultado.returncode:
             # Não reproduzir o log bruto do build, que pode conter variáveis protegidas.
-            raise PublicacaoBloqueada("Falha na operação do Vercel; confira o painel protegido.")
+            diagnostico.update(codigo_cli=resultado.returncode, motivo="cli")
+            raise PublicacaoBloqueada(
+                "Falha na operação do Vercel; confira o painel protegido.", diagnostico
+            )
         return resultado.stdout.strip()
 
     def preparar(self, projeto, sha):
@@ -296,26 +322,52 @@ def verificar_http(url: str, sha: str):
         if "-api." in url
         else ("/versao.json", "/api/saude/versao", "/api/saude/banco")
     )
-    try:
-        for caminho in caminhos:
+    projeto = "gamekeys-api" if "-api." in url else "gamekeys-web"
+    for caminho in caminhos:
+        diagnostico = {"projeto": projeto, "caminho": caminho, "http": None}
+        try:
             pedido = Request(url + caminho, headers={"Cache-Control": "no-cache"})
             with build_opener(SemRedirecionamento).open(pedido, timeout=30) as resposta:
+                diagnostico["http"] = resposta.getcode()
                 dados = json.load(resposta)
             if caminho.endswith("versao") or caminho.endswith("versao.json"):
                 if dados != {"commit": sha}:
-                    raise ValueError
-            elif dados.get("status") != "ok" or dados.get("banco") != "gamekeys":
-                raise ValueError
-    except (HTTPError, URLError, TimeoutError, ValueError):
-        raise PublicacaoBloqueada(
-            "A versão pública ou a conexão com o banco não foi confirmada."
-        ) from None
+                    diagnostico["motivo"] = "versao_divergente"
+                    raise PublicacaoBloqueada(
+                        "A versão pública ou a conexão com o banco não foi confirmada.",
+                        diagnostico,
+                    )
+            elif not isinstance(dados, dict) or (
+                dados.get("status") != "ok" or dados.get("banco") != "gamekeys"
+            ):
+                diagnostico["motivo"] = "banco_indisponivel"
+                raise PublicacaoBloqueada(
+                    "A versão pública ou a conexão com o banco não foi confirmada.",
+                    diagnostico,
+                )
+        except HTTPError as erro:
+            diagnostico.update(http=erro.code, motivo="http")
+            raise PublicacaoBloqueada(
+                "A versão pública ou a conexão com o banco não foi confirmada.", diagnostico
+            ) from None
+        except (URLError, TimeoutError):
+            diagnostico["motivo"] = "conexao"
+            raise PublicacaoBloqueada(
+                "A versão pública ou a conexão com o banco não foi confirmada.", diagnostico
+            ) from None
+        except (ValueError, TypeError):
+            diagnostico["motivo"] = "resposta_invalida"
+            raise PublicacaoBloqueada(
+                "A versão pública ou a conexão com o banco não foi confirmada.", diagnostico
+            ) from None
 
 
 def publicar(sha, github, vercel, verificar_banco, verificar_publico, relatorio):
+    registrar_etapa(relatorio, "conferir_migracoes")
     relatorio["migracoes"] = verificar_banco()
     anteriores, preparados = {}, {}
     for nome in PROJETOS:
+        registrar_etapa(relatorio, "conferir_projeto", nome)
         projeto = vercel.projeto(nome)
         anterior = projeto.get("targets", {}).get("production", {}).get("id")
         if not anterior:
@@ -323,8 +375,10 @@ def publicar(sha, github, vercel, verificar_banco, verificar_publico, relatorio)
         anteriores[nome] = (projeto, anterior)
     for nome in PROJETOS:
         projeto = anteriores[nome][0]
+        registrar_etapa(relatorio, "preparar_build", nome)
         url = vercel.preparar(projeto, sha)
         caminho = "/saude/versao" if nome == "gamekeys-api" else "/versao.json"
+        registrar_etapa(relatorio, "verificar_build", nome)
         if vercel.consultar(projeto, url, caminho) != {"commit": sha}:
             raise PublicacaoBloqueada("O build preparado não corresponde ao commit aprovado.")
         if nome == "gamekeys-api":
@@ -333,16 +387,22 @@ def publicar(sha, github, vercel, verificar_banco, verificar_publico, relatorio)
                 raise PublicacaoBloqueada("O build preparado não alcança o banco de homologação.")
         preparados[nome] = url
     # Nada é promovido se a main ou o registro de migrações mudou durante os builds.
+    registrar_etapa(relatorio, "reconferir_main_e_migracoes")
     confirmar_main(github, sha)
     verificar_banco()
     tentados = []
     try:
         for nome in PROJETOS:
+            registrar_etapa(relatorio, "promover", nome)
             tentados.append(nome)
             vercel.promover(anteriores[nome][0], preparados[nome])
         for nome in PROJETOS:
+            registrar_etapa(relatorio, "verificar_publicacao", nome)
             verificar_publico("https://" + nome + ".vercel.app", sha)
-    except Exception:
+    except Exception as erro:
+        # Somente diagnósticos construídos por este módulo são copiados; nunca
+        # incluir a mensagem de exceções inesperadas ou a saída bruta do CLI.
+        diagnostico = erro.diagnostico if isinstance(erro, PublicacaoBloqueada) else None
         relatorio["restauracao"] = {}
         for nome in reversed(tentados):
             try:
@@ -352,13 +412,16 @@ def publicar(sha, github, vercel, verificar_banco, verificar_publico, relatorio)
                 relatorio["restauracao"][nome] = "nao_confirmada"
         if "nao_confirmada" in relatorio["restauracao"].values():
             raise PublicacaoBloqueada(
-                "Falha de publicação com restauração não confirmada."
+                "Falha de publicação com restauração não confirmada.", diagnostico
             ) from None
-        raise PublicacaoBloqueada("Publicação recusada; versões anteriores restauradas.") from None
+        raise PublicacaoBloqueada(
+            "Publicação recusada; versões anteriores restauradas.", diagnostico
+        ) from None
     relatorio["publicacoes"] = {
         nome: {"url": "https://" + nome + ".vercel.app", "build": preparados[nome]}
         for nome in PROJETOS
     }
+    registrar_etapa(relatorio, "concluida")
 
 
 def main():
@@ -397,7 +460,8 @@ def main():
     except PublicacaoBloqueada as erro:
         relatorio["motivo"] = str(erro)
         if erro.diagnostico:
-            relatorio["verificacao_http"] = erro.diagnostico
+            campo = "verificacao_http" if "caminho" in erro.diagnostico else "operacao_vercel"
+            relatorio[campo] = erro.diagnostico
     except Exception:
         # Nenhuma exceção imprevista deve imprimir ambiente, argumentos do CLI ou credenciais.
         relatorio["motivo"] = (

@@ -2,7 +2,9 @@
 
 import json
 from copy import deepcopy
+from io import BytesIO
 from types import SimpleNamespace
+from urllib.error import HTTPError
 
 import psycopg
 import pytest
@@ -125,14 +127,22 @@ def test_sucesso_prepara_os_dois_antes_de_promover_e_registra_versao():
         ("https://gamekeys-web.vercel.app", SHA),
     ]
     assert set(relatorio["publicacoes"]) == set(h.PROJETOS)
+    assert relatorio["etapa"] == "concluida"
+    assert "projeto" not in relatorio
 
 
 @pytest.mark.parametrize("falha", ["build", "versao"])
 def test_build_ou_versao_errada_preserva_enderecos_anteriores(falha):
     vercel = VercelFalso(falha)
+    relatorio = {}
     with pytest.raises(h.PublicacaoBloqueada):
-        h.publicar(SHA, github(ci_aprovado()), vercel, lambda: [], lambda *_: None, {})
+        h.publicar(SHA, github(ci_aprovado()), vercel, lambda: [], lambda *_: None, relatorio)
     assert not any(e[0] in {"promover", "restaurar"} for e in vercel.eventos)
+    assert (relatorio["etapa"], relatorio["projeto"]) == (
+        ("preparar_build", "gamekeys-web")
+        if falha == "build"
+        else ("verificar_build", "gamekeys-api")
+    )
 
 
 def test_migracao_pendente_bloqueia_antes_de_chamar_vercel():
@@ -146,8 +156,15 @@ def test_migracao_pendente_bloqueia_antes_de_chamar_vercel():
     assert vercel.eventos == []
 
 
-@pytest.mark.parametrize("falha", ["promocao", "inesperada", "smoke"])
-def test_falha_durante_promocao_ou_smoke_restaura_versoes_anteriores(falha):
+@pytest.mark.parametrize(
+    "falha,etapa,projeto",
+    [
+        ("promocao", "promover", "gamekeys-web"),
+        ("inesperada", "promover", "gamekeys-api"),
+        ("smoke", "verificar_publicacao", "gamekeys-api"),
+    ],
+)
+def test_falha_durante_promocao_ou_smoke_restaura_versoes_anteriores(falha, etapa, projeto):
     vercel = VercelFalso(falha)
     relatorio = {}
 
@@ -155,12 +172,37 @@ def test_falha_durante_promocao_ou_smoke_restaura_versoes_anteriores(falha):
         if falha == "smoke":
             raise h.PublicacaoBloqueada("verificação recusada")
 
-    with pytest.raises(h.PublicacaoBloqueada, match="restauradas"):
+    with pytest.raises(h.PublicacaoBloqueada, match="restauradas") as erro:
         h.publicar(SHA, github(ci_aprovado()), vercel, lambda: [], smoke, relatorio)
     tentados = [p for acao, p in vercel.eventos if acao == "promover"]
     restaurados = [p for acao, p in vercel.eventos if acao == "restaurar"]
     assert restaurados == list(reversed(tentados))
     assert set(relatorio["restauracao"].values()) == {"confirmada"}
+    assert (relatorio["etapa"], relatorio["projeto"]) == (etapa, projeto)
+    assert "detalhe protegido" not in str(erro.value) + json.dumps(relatorio)
+
+
+def test_rollback_preserva_diagnostico_controlado_da_promocao():
+    vercel = VercelFalso()
+    relatorio = {}
+    diagnostico = {
+        "projeto": "gamekeys-api",
+        "operacao": "promote",
+        "codigo_cli": 1,
+        "motivo": "cli",
+    }
+
+    def falhar(projeto, url):
+        vercel.eventos.append(("promover", projeto["name"]))
+        raise h.PublicacaoBloqueada("Falha na operação do Vercel.", diagnostico)
+
+    vercel.promover = falhar
+    with pytest.raises(h.PublicacaoBloqueada, match="restauradas") as erro:
+        h.publicar(SHA, github(ci_aprovado()), vercel, lambda: [], lambda *_: None, relatorio)
+    assert erro.value.diagnostico == diagnostico
+    assert relatorio["etapa"] == "promover"
+    assert relatorio["projeto"] == "gamekeys-api"
+    assert relatorio["restauracao"] == {"gamekeys-api": "confirmada"}
 
 
 def test_falha_de_rollback_e_registrada_sem_anunciar_restauracao_confirmada():
@@ -168,6 +210,7 @@ def test_falha_de_rollback_e_registrada_sem_anunciar_restauracao_confirmada():
     with pytest.raises(h.PublicacaoBloqueada, match="não confirmada"):
         h.publicar(SHA, github(ci_aprovado()), vercel, lambda: [], lambda *_: None, relatorio)
     assert set(relatorio["restauracao"].values()) == {"nao_confirmada"}
+    assert (relatorio["etapa"], relatorio["projeto"]) == ("promover", "gamekeys-web")
 
 
 @pytest.mark.parametrize("fase", ["main", "migracoes"])
@@ -268,6 +311,12 @@ def test_erro_driver_e_saida_cli_nao_expoem_credenciais(monkeypatch):
     with pytest.raises(h.PublicacaoBloqueada) as erro:
         h.Vercel(marcador).comando({"accountId": "org", "id": "projeto"}, "deploy")
     assert marcador not in str(erro.value)
+    assert erro.value.diagnostico == {
+        "projeto": "nao_identificado",
+        "operacao": "deploy",
+        "codigo_cli": 1,
+        "motivo": "cli",
+    }
 
 
 # O `vercel curl` 65.2.0 só consome --deployment, --protection-bypass, --scope, --team,
@@ -357,6 +406,33 @@ def test_deploy_e_promocao_tambem_autenticam_sem_token_em_argumento(monkeypatch)
     )
 
 
+def test_promocao_usa_build_preparado_e_espera_conclusao_sem_token_no_comando(monkeypatch):
+    monkeypatch.setattr(h.shutil, "which", lambda _: "vercel")
+    chamadas = []
+
+    def executar(args, **opcoes):
+        chamadas.append((args, opcoes))
+        return SimpleNamespace(returncode=0, stdout="feito", stderr="")
+
+    monkeypatch.setattr(h.subprocess, "run", executar)
+    projeto = {"accountId": "org", "id": "projeto", "name": "gamekeys-api"}
+    h.Vercel("token-ficticio").promover(projeto, "https://build.vercel.app")
+    args, opcoes = chamadas[0]
+    assert args == [
+        "vercel",
+        "promote",
+        "https://build.vercel.app",
+        "--yes",
+        "--timeout",
+        "3m",
+        "--scope",
+        h.ESCOPO,
+    ]
+    assert opcoes["timeout"] == 210
+    assert "token-ficticio" not in args
+    assert opcoes["env"]["VERCEL_TOKEN"] == "token-ficticio"
+
+
 @pytest.mark.parametrize(
     "url,caminho",
     [
@@ -402,6 +478,46 @@ def test_relatorio_persiste_diagnostico_sem_saida_bruta(monkeypatch, tmp_path, c
     texto = (tmp_path / "backend/relatorios/homologacao.json").read_text(encoding="utf-8")
     assert json.loads(texto)["verificacao_http"] == diagnostico
     assert "SEGREDO_FICTICIO_NAO_PUBLICAR" not in texto + capsys.readouterr().out
+
+
+def test_verificacao_publica_registra_rota_e_motivo_sem_corpo(monkeypatch):
+    marcador = "SEGREDO_FICTICIO_GK136"
+
+    class Resposta(BytesIO):
+        def getcode(self):
+            return 200
+
+    monkeypatch.setattr(
+        h,
+        "build_opener",
+        lambda *_: SimpleNamespace(
+            open=lambda *_, **__: Resposta(json.dumps({"commit": marcador}).encode("utf-8"))
+        ),
+    )
+    with pytest.raises(h.PublicacaoBloqueada) as erro:
+        h.verificar_http("https://gamekeys-api.vercel.app", SHA)
+    assert erro.value.diagnostico == {
+        "projeto": "gamekeys-api",
+        "caminho": "/saude/versao",
+        "http": 200,
+        "motivo": "versao_divergente",
+    }
+    assert marcador not in str(erro.value) + json.dumps(erro.value.diagnostico)
+
+
+def test_verificacao_publica_registra_status_http_sem_resposta(monkeypatch):
+    def responder(*_, **__):
+        raise HTTPError("https://gamekeys-web.vercel.app/versao.json", 503, "privado", {}, None)
+
+    monkeypatch.setattr(h, "build_opener", lambda *_: SimpleNamespace(open=responder))
+    with pytest.raises(h.PublicacaoBloqueada) as erro:
+        h.verificar_http("https://gamekeys-web.vercel.app", SHA)
+    assert erro.value.diagnostico == {
+        "projeto": "gamekeys-web",
+        "caminho": "/versao.json",
+        "http": 503,
+        "motivo": "http",
+    }
 
 
 def test_cli_nao_recebe_segredos_do_banco_ou_github(monkeypatch):

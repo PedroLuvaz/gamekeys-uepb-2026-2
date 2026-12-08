@@ -224,3 +224,24 @@ diagnósticos e regressão de Wagner ainda depende de revisão independente e
 integração. A validação funcional do QA, o aceite explícito do PO e o fechamento
 do relatório em 26/11 permanecem separados desta verificação operacional; não
 houve teste de rollback real nem alterações de dados de negócio nesta conferência.
+
+## Diagnóstico da falha em 08/12/2026
+
+Na [Homologação 48138877968](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/actions/runs/48138877968),
+disparada após o CI aprovado da main `04aebf0`, o relatório confirmou as migrações
+`0001` a `0009` e registrou a restauração dos deployments anteriores da API e do
+site. O job falhou durante a etapa conjunta de preparação, promoção e conferência.
+O relatório não identificou qual projeto ou operação falhou. Uma
+[homologação anterior](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/actions/runs/48081767652)
+usou o mesmo fluxo com sucesso. Assim, os registros disponíveis não comprovam
+falha de sintaxe do `vercel promote`, nem permitem atribuir o incidente a um
+projeto ou à validação HTTP específica.
+
+O tratamento de erro após o início da promoção substituía qualquer exceção por
+uma mensagem genérica depois do rollback. A correção registra a etapa e o projeto
+conhecido, preserva diagnósticos controlados do CLI (operação e código de saída)
+e da verificação HTTP pública (rota, status e motivo), inclusive quando há
+restauração. Saída bruta do CLI, corpo HTTP, argumentos sensíveis e mensagens de
+exceções inesperadas continuam fora do relatório. A falha ainda bloqueia a
+publicação e exige confirmação do rollback; nenhuma publicação foi executada
+durante esta investigação.
