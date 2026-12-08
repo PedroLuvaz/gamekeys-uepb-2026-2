@@ -2,7 +2,7 @@
 
 Modelo inicial da Release 3 / Sprint 4, preparado em 27/11/2026 pelo Wagner. Protocolo preenchido pelo QA em 03/12/2026. Responsável: Pedro (QA, GK-175). Consolidação e revisão: Rodrigo (PO, GK-176). Fonte: [GK-75](https://pedrolucas0721.atlassian.net/browse/GK-75), driver DA-USA-I1-03. Rastreia também a [GK-52](https://pedrolucas0721.atlassian.net/browse/GK-52), sem pontuação duplicada.
 
-Situação em 03/12/2026: **protocolo pronto, sessões não realizadas.** Nenhum resultado da R3 é declarado aqui. O resultado da R2 (5/5, média de 186,6 s, [registro de 24/11](../../../release-2/sprint-3/testes/REGISTRO-Q05-PRESENCIAL-2026-11-24.md)) é só linha de base e não substitui esta medição.
+Situação em 08/12/2026: **protocolo pronto e homologação publicada; sessões a realizar.** A [planilha de registro das sessões](https://docs.google.com/spreadsheets/d/1ZHFqitLCXtjkV2IGQPM3QdWpAq-RBD5tiEBKEGYqMTw/edit) está no Drive e calcula o resultado sozinha. Nenhum resultado da R3 é declarado aqui. O resultado da R2 (5/5, média de 186,6 s, [registro de 24/11](../../../release-2/sprint-3/testes/REGISTRO-Q05-PRESENCIAL-2026-11-24.md)) é só linha de base e não substitui esta medição.
 
 ## Objetivo e escopo
 
@@ -10,7 +10,7 @@ Medir o fluxo de cadastro, compra e localização da chave na versão integrada 
 
 Pré-condições para começar as sessões:
 
-- GK-17 (biblioteca: API e tela) integrada e publicada em homologação, com prazo em 07/12. O backend e a tela (GK-171) estão na `main` desde 05/12. A validação independente do Wagner (GK-172) foi concluída. Falta publicar em homologação: em 05/12 a publicação foi bloqueada porque a migração 0008 não está aplicada no banco de homologação.
+- GK-17 (biblioteca: API e tela) integrada e publicada em homologação. **Cumprida na noite de 07/12 (22h56, Fortaleza):** o `ad76e77` foi publicado depois de o DevOps aplicar as migrações. O smoke QA-R3-033 foi aprovado com 25/25 ([Registro de homologação 08/12](REGISTRO-QA-2026-12-08-homologacao.md)). O prazo original era 07/12.
 - Catálogo com chaves fictícias disponíveis para pelo menos 5 compras no ambiente das sessões.
 - Mesmo commit e mesmo ambiente nas cinco sessões.
 
@@ -40,13 +40,13 @@ Se a biblioteca não estiver em homologação até 07/12, as sessões passam par
 | Campo | Registro |
 | --- | --- |
 | Data e aplicador | A preencher no dia das sessões (aplicador: Pedro; consolidação: Rodrigo) |
-| Commit, versão e ambiente | A preencher: commit da `main`, resposta de `/saude/versao` e URL de homologação |
+| Commit, versão e ambiente | `ad76e77` (`/saude/versao` em 08/12), https://gamekeys-web.vercel.app. Conferir de novo no dia das sessões |
 | Preparação dos dados de teste | Chaves fictícias `GK-DEMO-SEM-VALOR-...` da carga de demonstração; cada participante cria a própria conta |
 | Passos para repetir | 1) Abrir a página inicial em janela anônima. 2) Ler a tarefa. 3) Iniciar o cronômetro. 4) Anotar as etapas e os travamentos. 5) Parar quando a chave aparecer na biblioteca ou aos 300 s |
 
 ## Resultado e evidências
 
-A medir. Nenhuma sessão da R3 foi realizada até 03/12/2026.
+A medir. Nenhuma sessão da R3 foi realizada até 08/12/2026. Registrar cada sessão na planilha do Drive e transcrever aqui no fechamento.
 
 | Sessão | Participante (código) | Nunca usou o sistema? | Tempo (s) | Concluiu sem ajuda? | Onde travou | Ajuste aberto |
 | --- | --- | --- | --- | --- | --- | --- |
