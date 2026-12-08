@@ -1,0 +1,103 @@
+{
+  "api": "https://gamekeys-api.vercel.app",
+  "commit": "ad76e77e8779ad52b01e7f7d3b94385adbce3f3b",
+  "aprovadas": 19,
+  "total": 19,
+  "verificacoes": [
+    {
+      "verificacao": "Versão publicada (/saude/versao)",
+      "ok": true,
+      "detalhe": "ad76e77e8779ad52b01e7f7d3b94385adbce3f3b"
+    },
+    {
+      "verificacao": "Banco de homologação responde (/saude/banco)",
+      "ok": true,
+      "detalhe": "gamekeys"
+    },
+    {
+      "verificacao": "Catálogo lista jogos com paginação",
+      "ok": true,
+      "detalhe": "total 23"
+    },
+    {
+      "verificacao": "Busca sem acento e maiúsculas (GK-20)",
+      "ok": true,
+      "detalhe": "['Lâmina do Sertão']"
+    },
+    {
+      "verificacao": "Filtros combinados com bordas inclusivas (GK-20)",
+      "ok": true,
+      "detalhe": "['Cidade de Neon', 'Lâmina do Sertão']"
+    },
+    {
+      "verificacao": "Busca sem resultado: lista vazia sem erro",
+      "ok": true,
+      "detalhe": ""
+    },
+    {
+      "verificacao": "Cadastro e login de cliente",
+      "ok": true,
+      "detalhe": ""
+    },
+    {
+      "verificacao": "Biblioteca vazia para conta nova (GK-17)",
+      "ok": true,
+      "detalhe": ""
+    },
+    {
+      "verificacao": "Histórico vazio para conta nova (GK-23)",
+      "ok": true,
+      "detalhe": ""
+    },
+    {
+      "verificacao": "Cliente não acessa a administração (GK-19)",
+      "ok": true,
+      "detalhe": ""
+    },
+    {
+      "verificacao": "Sem token: 401 na biblioteca",
+      "ok": true,
+      "detalhe": ""
+    },
+    {
+      "verificacao": "Reserva e cancelamento (GK-18): pedido pendente vira cancelado, sem chaves, e o jogo segue disponível",
+      "ok": true,
+      "detalhe": "jogo 23"
+    },
+    {
+      "verificacao": "Cancelar de novo: 409",
+      "ok": true,
+      "detalhe": "Este pedido já foi cancelado."
+    },
+    {
+      "verificacao": "Compra paga entrega a chave",
+      "ok": true,
+      "detalhe": ""
+    },
+    {
+      "verificacao": "Chave comprada aparece na biblioteca (GK-17)",
+      "ok": true,
+      "detalhe": ""
+    },
+    {
+      "verificacao": "Histórico mostra o pedido entregue e o cancelado (GK-23)",
+      "ok": true,
+      "detalhe": "['entregue', 'cancelado']"
+    },
+    {
+      "verificacao": "Outro cliente abre o pedido: 404 igual ao inexistente (GK-49/GK-70)",
+      "ok": true,
+      "detalhe": ""
+    },
+    {
+      "verificacao": "Outro cliente não vê a chave na biblioteca dele",
+      "ok": true,
+      "detalhe": ""
+    },
+    {
+      "verificacao": "Pedido pago não pode ser cancelado",
+      "ok": true,
+      "detalhe": ""
+    }
+  ]
+}
