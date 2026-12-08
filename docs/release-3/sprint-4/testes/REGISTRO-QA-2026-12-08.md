@@ -10,7 +10,7 @@ Os testes automatizados dos PRs (24 testes) passam, mas foram escritos pelo dese
 
 | Campo | Registro |
 |---|---|
-| Data | 08/12/2026 |
+| Data | 08/12/2026 em UTC; 07/12, das 21h às 21h40, no horário de Fortaleza |
 | Executor | Pedro (QA) |
 | Versão | `main` em [`ad76e77`](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/commit/ad76e77e8779ad52b01e7f7d3b94385adbce3f3b) (merge do #92), com os PRs #91 (GK-20) e #92 (GK-18) |
 | Banco | PostgreSQL 16 local, `gamekeys_teste`, com as migrações da `main` (inclui a `0009_cancelamento_pedido.sql`) |
@@ -75,7 +75,7 @@ Durante a execução, uma falha inicial no QA-R3-015 foi do próprio roteiro, qu
 
 A publicação do `ad76e77` foi recusada de novo por "Migrações divergentes" ([run 47951442743](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/actions/runs/47951442743)). Faltam a `0008_historico_pedidos.sql` e a `0009_cancelamento_pedido.sql` no banco de homologação. Em 08/12 o DevOps (Rodrigo) pediu acesso ao projeto do Neon para aplicar as duas. Continuam bloqueados o smoke QA-R3-033, as sessões da GK-75 (QA-R3-030) e o item de homologação da DoD.
 
-**Atualização (08/12, tarde):** o DevOps aplicou as migrações e o `ad76e77` foi publicado. O smoke QA-R3-033 foi aprovado com 25/25 e está no [Registro de homologação de 08/12](REGISTRO-QA-2026-12-08-homologacao.md).
+**Atualização:** depois desta execução, às 22h56 de 07/12 (Fortaleza), o DevOps aplicou as migrações e o `ad76e77` foi publicado. Na manhã de 08/12, o smoke QA-R3-033 foi aprovado com 25/25 e está no [Registro de homologação de 08/12](REGISTRO-QA-2026-12-08-homologacao.md).
 
 ## Indicadores atualizados
 

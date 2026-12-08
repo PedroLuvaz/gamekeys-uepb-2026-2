@@ -2,7 +2,7 @@
 
 ## GameKeys \| Release 3 \| Sprint 4 \| QA: Pedro Lucas Vaz de Andrade \| Caso QA-R3-033 (smoke da homologação) \| Cards GK-155 (GK-188) e GK-186
 
-Este registro traz o smoke da homologação depois da publicação de 08/12. A validação da GK-18 e da GK-20 na mesma versão está no [Registro de QA de 08/12](REGISTRO-QA-2026-12-08.md).
+Este registro traz o smoke da homologação depois da publicação da noite de 07/12. A validação da GK-18 e da GK-20 na mesma versão está no [Registro de QA de 08/12](REGISTRO-QA-2026-12-08.md).
 
 ## Ambiente
 
@@ -17,9 +17,9 @@ Este registro traz o smoke da homologação depois da publicação de 08/12. A v
 ## Resultado
 
 
-Na manhã de 08/12, o DevOps (Rodrigo) aplicou as migrações pendentes no banco de homologação e reexecutou o workflow. A publicação do `ad76e77` foi aprovada ([run 47951442743](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/actions/runs/47951442743), tentativa 2, 01h56 UTC). O PO também conferiu a versão publicada.
+Na noite de 07/12, o DevOps (Rodrigo) aplicou as migrações pendentes no banco de homologação e reexecutou o workflow. A publicação do `ad76e77` foi aprovada às 22h56 (Fortaleza), 01h56 de 08/12 em UTC ([run 47951442743](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/actions/runs/47951442743), tentativa 2). O PO também conferiu a versão publicada.
 
-Depois disso, o QA executou o smoke na homologação. Usou o mínimo de efeito no ambiente compartilhado: duas contas de QA descartáveis, um pedido cancelado (o estoque volta) e uma compra de R$ 19,90.
+Na manhã de 08/12, o QA executou o smoke na homologação. Usou o mínimo de efeito no ambiente compartilhado: duas contas de QA descartáveis, um pedido cancelado (o estoque volta) e uma compra de R$ 19,90.
 
 | Verificação | Resultado | Status |
 |---|---|---|
