@@ -53,7 +53,7 @@ Fonte: [planilha de registro das sessões](https://docs.google.com/spreadsheets/
 | --- | --- | --- | --- | --- | --- | --- |
 | S1 | P1 | Sim | 184 | Sim | Nenhum | Não |
 | S2 | P2 | Sim | 142 | Sim | Nenhum | Não |
-| S3 | P3 | Sim | 348 | Não: pediu orientação e passou de 300 s | Finalização e pagamento (botão "Confirmar pagamento" no celular) | Bug a abrir |
+| S3 | P3 | Sim | 348 | Não: pediu orientação e passou de 300 s | Finalização e pagamento (botão "Confirmar pagamento" no celular) | [GK-189](https://pedrolucas0721.atlassian.net/browse/GK-189), aberta para investigação |
 | S4 | P4 | Sim | 236 | Sim | Nenhum | Não |
 | S5 | P5 | Sim | 211 | Sim | Nenhum | Não |
 | **Resultado** | | | **média 224,2** | **4 / 5** | | |
@@ -67,7 +67,7 @@ Observações do aplicador, resumidas: S2 achou a chave na biblioteca de imediat
 **Ajustes e pontos de atenção na planilha:**
 
 - **S3 e regra 4.** A planilha marca a S3 como concluída em 348 s. Pela regra 4, a sessão termina aos 300 s como "não concluída". Para a meta não muda nada, porque a S3 já estava fora pelo pedido de ajuda.
-- **Ajuste da S3.** A planilha citava a GK-182, que no Jira é outra subtarefa ("Validar e acompanhar as ações da Retrospectiva anterior"). A referência foi trocada por "Bug a abrir". O Bug do botão de pagamento no celular ainda não foi aberto (regra 6 e cenário 2 da GK-52).
+- **Ajuste da S3.** A planilha citava a GK-182, que no Jira é outra subtarefa ("Validar e acompanhar as ações da Retrospectiva anterior"). Na conferência inicial, a referência foi trocada por "Bug a abrir". Em 08/12, abriu-se a [GK-189](https://pedrolucas0721.atlassian.net/browse/GK-189) para investigar o botão de pagamento no celular (regra 6 e cenário 2 da GK-52).
 - **Colunas de elegibilidade de P2 e P5.** Em 08/12 a planilha marcava P2 como "já usou o GameKeys" e "participou da R2", e P5 como "já usou o GameKeys". O aplicador informou que foi erro de digitação, e a planilha foi corrigida: as cinco pessoas nunca usaram o sistema e nenhuma participou da R2.
 - **Cálculo.** As colunas "Dentro da meta" e o resumo "4 de 5" estão digitados, não calculados por fórmula. O total foi conferido à mão a partir das colunas de tempo e ajuda.
 - **S5.** A observação diz que a pessoa "exibiu o código da chave logo após a compra". A planilha marca a etapa "Chave na biblioteca" como OK, e o tempo parou nela, como pede a regra 2.

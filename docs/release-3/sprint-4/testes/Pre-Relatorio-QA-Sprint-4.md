@@ -4,6 +4,8 @@
 
 Situação: **em preenchimento. Corte original em 03/12/2026 (manhã), complementado em 03/12 à tarde e no fim do dia, em 05/12 (tarde e noite), em 06/12, no ponto de controle de 07/12 e em 08/12.** O que ainda não foi medido segue como "a medir". Só preencher com evidência conferida (data, commit, ambiente, link). Na Review de 10/12 este arquivo passa a ser o Relatório de QA da Sprint 4. Plano de referência: [Plano de Qualidade e Testes R3](../../Plano-de-Qualidade-e-Testes-Release-3.md). Card: GK-155 / GK-188.
 
+**Adendo de 08/12, após os cortes documentados abaixo:** a [DoD atualizada](DoD-Sprint-4-QA.md) registra GK-17, GK-18, GK-19, GK-20, GK-23, GK-49, GK-70 e GK-75 como concluídas e aceitas formalmente pelo PO: 24/32 SP planejados para toda a Sprint 4. O QA-R3 terminou em 34/34 e o smoke de homologação em 25/25. O [PR #95](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/pull/95) foi mesclado; a dificuldade de pagamento mobile da S3 está aberta na [GK-189](https://pedrolucas0721.atlassian.net/browse/GK-189). As tabelas abaixo conservam os estados de seus cortes originais para auditoria. Review, Retrospectiva e fechamento administrativo permanecem pendentes.
+
 ## 1\. Identificação da versão testada
 
 | Campo | Valor |
