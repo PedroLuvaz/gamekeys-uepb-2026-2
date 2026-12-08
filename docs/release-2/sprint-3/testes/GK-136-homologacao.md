@@ -245,3 +245,39 @@ restauração. Saída bruta do CLI, corpo HTTP, argumentos sensíveis e mensagen
 exceções inesperadas continuam fora do relatório. A falha ainda bloqueia a
 publicação e exige confirmação do rollback; nenhuma publicação foi executada
 durante esta investigação.
+
+## Investigação da homologação 48149158317 em 08/12/2026
+
+Na [execução 48149158317](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/actions/runs/48149158317),
+o CI e as migrações passaram. O relatório aponta `verificar_publicacao` do
+`gamekeys-web`: `/versao.json` respondeu HTTP 200 com `versao_divergente`.
+O mesmo relatório marcou a restauração de `gamekeys-api` e `gamekeys-web` como
+`nao_confirmada`. A preparação verifica o SHA dentro do build antes da promoção;
+portanto, a divergência foi observada entre o build preparado e a leitura do
+domínio público. O relatório não contém o SHA retornado pela página, e não
+comprova se o motivo foi atraso de propagação, cache ou um alias apontando para
+outro deployment.
+
+Em uma consulta GET pública posterior, a API `/saude/versao` e o site
+`/versao.json` responderam com o SHA esperado
+`e340e7324bd89958ac4000e6b6f3a5c7764724c8`, HTTP 200,
+`Cache-Control: public, must-revalidate, max-age=0`, `Age: 0` e
+`X-Vercel-Cache: MISS`. Isso afasta uma divergência **persistente** naquele
+momento, mas não identifica o estado do alias ou do cache durante a falha.
+
+O processo tinha duas lacunas comprovadas no código: fazia uma única leitura
+HTTP pública logo após `vercel promote`, sem aguardar a propagação, e verificava
+o rollback pelo `targets.production.id` do projeto, sem confirmar o alias do
+domínio que os usuários acessam. A correção consulta o deployment do alias
+`*.vercel.app`, exige que ele corresponda ao build preparado e aguarda também
+o SHA público, com 12 tentativas e intervalo de 5 segundos. Após a solicitação
+de rollback, a confirmação exige uma nova leitura do alias apontando ao
+deployment anterior; a resposta positiva da chamada POST, isoladamente, não
+conta como restauração confirmada. Falhas continuam bloqueando a publicação,
+e os relatórios mantêm apenas etapa, projeto e motivos controlados, sem tokens
+ou corpos HTTP.
+
+**Pendente de conferência no painel da Vercel:** histórico do alias de cada
+projeto no horário da execução, deployment efetivamente associado aos domínios,
+eventuais promoções concorrentes, estado do rollback solicitado e métricas de
+cache/propagação. Esta investigação não executou deploy, promoção nem rollback.
