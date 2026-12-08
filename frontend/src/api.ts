@@ -725,6 +725,15 @@ export function pagarPedido(
   );
 }
 
+export function cancelarPedido(token: string, pedidoId: number) {
+  return requisicaoDoPedido(
+    token,
+    `${pedidoId}/cancelamento`,
+    "Não foi possível cancelar o pedido.",
+    { method: "POST" },
+  );
+}
+
 export function guardarSessao(sessao: SessaoCriada): SessaoLocal {
   const local = {
     token: sessao.access_token,

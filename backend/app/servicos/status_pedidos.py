@@ -3,7 +3,10 @@
 from psycopg import Connection
 from psycopg.pq import TransactionStatus
 
-TRANSICOES_PERMITIDAS = {("aguardando_pagamento", "entregue")}
+TRANSICOES_PERMITIDAS = {
+    ("aguardando_pagamento", "entregue"),
+    ("aguardando_pagamento", "cancelado"),
+}
 
 
 class TransicaoStatusInvalida(ValueError):

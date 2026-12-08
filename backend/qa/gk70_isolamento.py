@@ -76,16 +76,16 @@ def verificar_casos(
             coerente=atual.codigo in proprio.text and proprio.json().get("status") == "entregue",
             proibido=outro.codigo,
         )
-        for metodo in ("GET", "POST"):
-            caminho = f"/pedidos/{outro.pedido_id}" + ("/pagamento" if metodo == "POST" else "")
+        for metodo, sufixo in (("GET", ""), ("POST", "/pagamento"), ("POST", "/cancelamento")):
+            caminho = f"/pedidos/{outro.pedido_id}" + sufixo
             r = api.request(
                 metodo,
                 caminho,
                 headers=atual.headers,
-                **({"json": {"metodo": "pix"}} if metodo == "POST" else {}),
+                **({"json": {"metodo": "pix"}} if sufixo == "/pagamento" else {}),
             )
             registrar(
-                f"{nome}: {metodo} pedido alheio",
+                f"{nome}: {metodo} pedido alheio{sufixo}",
                 r,
                 404,
                 coerente=r.json() == inexistente.json(),

@@ -38,6 +38,7 @@ INVENTARIO = {
     ("GET", "/pedidos"): "Histórico só do token; IDs de cliente na URL são ignorados (GK-23).",
     ("GET", "/pedidos/{pedido_id}"): "Pedido de outro cliente responde 404 igual ao inexistente.",
     ("POST", "/pedidos/{pedido_id}/pagamento"): "Pedido de outro cliente responde 404 sem pagar.",
+    ("POST", "/pedidos/{pedido_id}/cancelamento"): "Pedido alheio responde 404 sem cancelar.",
     ("GET", "/biblioteca"): "Chaves só dos pedidos do token; IDs na URL são ignorados.",
 }
 
@@ -140,6 +141,13 @@ def test_cliente_a_nao_ve_nem_altera_dados_do_cliente_b(acervo, monkeypatch):  #
             json={"metodo": "pix"},
         )
         assert r.status_code == 404 and sem_dados_de_b(r)
+        r = chamar(
+            "POST",
+            "/pedidos/{pedido_id}/cancelamento",
+            headers_a,
+            parametros={"pedido_id": pedido},
+        )
+        assert r.status_code == 404 and r.json() == inexistente.json() and sem_dados_de_b(r)
 
     # Histórico: só o pedido de A, mesmo com a identidade de B na URL.
     r = chamar("GET", "/pedidos", headers_a, params=identidade_b)

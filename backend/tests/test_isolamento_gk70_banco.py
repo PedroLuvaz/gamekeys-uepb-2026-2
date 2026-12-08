@@ -7,13 +7,14 @@ from test_carrinho_banco import ambiente  # noqa: F401
 from test_pagamentos_banco import loja, pagar  # noqa: F401
 from test_reservas_banco import reserva  # noqa: F401
 
-from app.servicos import historico_pedidos
+from app.servicos import cancelamentos, historico_pedidos
 from qa.gk70_isolamento import ClienteDoProtocolo, verificar_casos
 
 
 @pytest.fixture
 def participantes(loja, monkeypatch):  # noqa: F811 (fixtures compartilhadas)
     monkeypatch.setattr(historico_pedidos, "obter_pool", lambda: loja.pool)
+    monkeypatch.setattr(cancelamentos, "obter_pool", lambda: loja.pool)
     jogo = loja.jogo_fisico(2)
     clientes = []
     for _ in range(2):
@@ -34,10 +35,10 @@ def participantes(loja, monkeypatch):  # noqa: F811 (fixtures compartilhadas)
 def test_acesso_cruzado_nao_revela_pedidos_ou_chaves(participantes):
     api, clientes = participantes
     r = verificar_casos(api, clientes, biblioteca=False)
-    assert r["tentativas_cruzadas"] == r["recusas_404"] == 4
+    assert r["tentativas_cruzadas"] == r["recusas_404"] == 6
     assert r["percentual_recusas"] == 100
     assert r["falhas"] == r["vazamentos"] == 0
-    assert len(r["casos"]) == 13
+    assert len(r["casos"]) == 15
     assert r["atendeu_integral"] is False
     assert r["biblioteca_verificada"] is False
     # O relatório é publicável: nenhum token, código ou e-mail do cliente.
