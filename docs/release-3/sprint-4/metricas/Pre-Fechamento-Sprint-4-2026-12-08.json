@@ -1,0 +1,340 @@
+{
+  "sprint": 4,
+  "jira_sprint": 39,
+  "corte_local": "2026-12-08T19:54:34.3160854-03:00",
+  "timezone": "America/Fortaleza",
+  "estado": "pré-fechamento",
+  "pontos_planejados": 32,
+  "pontos_concluidos": 27,
+  "pontos_restantes": 5,
+  "percentual_concluido": 84.4,
+  "por_situacao": {
+    "Concluído": {
+      "cards": 10,
+      "pontos": 27
+    },
+    "Em andamento": {
+      "cards": 3,
+      "pontos": 3
+    },
+    "Em revisão": {
+      "cards": 1,
+      "pontos": 2
+    },
+    "Backlog": {
+      "cards": 0,
+      "pontos": 0
+    }
+  },
+  "escopo_concluido": {
+    "produto_e_drivers": 24,
+    "qa_gk155": 2,
+    "devops_gk154": 1
+  },
+  "pendencias_gestao": {
+    "Wagner": [
+      "GK-150",
+      "GK-151",
+      "GK-152"
+    ],
+    "Rodrigo": [
+      "GK-153"
+    ]
+  },
+  "cards": [
+    {
+      "key": "GK-17",
+      "titulo": "[US-17] Biblioteca de chaves",
+      "pontos": 3,
+      "situacao": "Concluído",
+      "responsavel": "Pedro Lucas Vaz Andrade"
+    },
+    {
+      "key": "GK-18",
+      "titulo": "[US-18] Cancelar pedido não pago",
+      "pontos": 3,
+      "situacao": "Concluído",
+      "responsavel": "Rodrigo Almeida Gomes"
+    },
+    {
+      "key": "GK-19",
+      "titulo": "[US-19] Controle de acesso por perfil",
+      "pontos": 3,
+      "situacao": "Concluído",
+      "responsavel": "WAGNER TIBURCIO DA SILVA JUNIOR"
+    },
+    {
+      "key": "GK-20",
+      "titulo": "[US-20] Busca e filtros",
+      "pontos": 5,
+      "situacao": "Concluído",
+      "responsavel": "Rodrigo Almeida Gomes"
+    },
+    {
+      "key": "GK-23",
+      "titulo": "[US-23] Histórico de pedidos",
+      "pontos": 2,
+      "situacao": "Concluído",
+      "responsavel": "WAGNER TIBURCIO DA SILVA JUNIOR"
+    },
+    {
+      "key": "GK-49",
+      "titulo": "[US-49] RNF: Cliente acessa só as próprias chaves e pedidos",
+      "pontos": 2,
+      "situacao": "Concluído",
+      "responsavel": "Pedro Lucas Vaz Andrade"
+    },
+    {
+      "key": "GK-70",
+      "titulo": "[DA-SEG-I2-01] Cliente acessa só os próprios pedidos e chaves",
+      "pontos": 3,
+      "situacao": "Concluído",
+      "responsavel": "WAGNER TIBURCIO DA SILVA JUNIOR"
+    },
+    {
+      "key": "GK-75",
+      "titulo": "[DA-USA-I1-03] Fluxo de compra sem ajuda",
+      "pontos": 3,
+      "situacao": "Concluído",
+      "responsavel": "Pedro Lucas Vaz Andrade"
+    },
+    {
+      "key": "GK-150",
+      "titulo": "[US-150] Reunião da Equipe - Sprint 4",
+      "pontos": 1,
+      "situacao": "Em andamento",
+      "responsavel": "WAGNER TIBURCIO DA SILVA JUNIOR"
+    },
+    {
+      "key": "GK-151",
+      "titulo": "[US-151] Resultados da Sprint 4",
+      "pontos": 1,
+      "situacao": "Em andamento",
+      "responsavel": "WAGNER TIBURCIO DA SILVA JUNIOR"
+    },
+    {
+      "key": "GK-152",
+      "titulo": "[US-152] Impedimentos e plano de ação da Retrospectiva - Sprint 4",
+      "pontos": 1,
+      "situacao": "Em andamento",
+      "responsavel": "WAGNER TIBURCIO DA SILVA JUNIOR"
+    },
+    {
+      "key": "GK-153",
+      "titulo": "[US-153] Planejamento da Release 3",
+      "pontos": 2,
+      "situacao": "Em revisão",
+      "responsavel": "Rodrigo Almeida Gomes"
+    },
+    {
+      "key": "GK-154",
+      "titulo": "[US-154] Acompanhamento do pipeline e homologação - Sprint 4",
+      "pontos": 1,
+      "situacao": "Concluído",
+      "responsavel": "Rodrigo Almeida Gomes"
+    },
+    {
+      "key": "GK-155",
+      "titulo": "[US-155] Planejamento e acompanhamento de QA - Sprint 4",
+      "pontos": 2,
+      "situacao": "Concluído",
+      "responsavel": "Pedro Lucas Vaz Andrade"
+    }
+  ],
+  "transicoes_em_08_12": [
+    {
+      "key": "GK-17",
+      "transicoes": [
+        {
+          "em": "2026-12-08T11:53:42.535-0300",
+          "de": "Em andamento",
+          "para": "Em revisão"
+        },
+        {
+          "em": "2026-12-08T11:56:24.223-0300",
+          "de": "Em revisão",
+          "para": "Concluído"
+        }
+      ]
+    },
+    {
+      "key": "GK-18",
+      "transicoes": [
+        {
+          "em": "2026-12-08T11:53:46.942-0300",
+          "de": "Backlog",
+          "para": "Em revisão"
+        },
+        {
+          "em": "2026-12-08T11:57:04.158-0300",
+          "de": "Em revisão",
+          "para": "Concluído"
+        }
+      ]
+    },
+    {
+      "key": "GK-19",
+      "transicoes": [
+        {
+          "em": "2026-12-08T11:57:06.459-0300",
+          "de": "Em revisão",
+          "para": "Concluído"
+        }
+      ]
+    },
+    {
+      "key": "GK-20",
+      "transicoes": [
+        {
+          "em": "2026-12-08T11:53:49.173-0300",
+          "de": "Em andamento",
+          "para": "Em revisão"
+        },
+        {
+          "em": "2026-12-08T11:57:08.146-0300",
+          "de": "Em revisão",
+          "para": "Concluído"
+        }
+      ]
+    },
+    {
+      "key": "GK-23",
+      "transicoes": [
+        {
+          "em": "2026-12-08T11:57:10.597-0300",
+          "de": "Em revisão",
+          "para": "Concluído"
+        }
+      ]
+    },
+    {
+      "key": "GK-49",
+      "transicoes": [
+        {
+          "em": "2026-12-08T11:53:51.305-0300",
+          "de": "Em andamento",
+          "para": "Em revisão"
+        },
+        {
+          "em": "2026-12-08T11:56:10.776-0300",
+          "de": "Em revisão",
+          "para": "Concluído"
+        }
+      ]
+    },
+    {
+      "key": "GK-70",
+      "transicoes": [
+        {
+          "em": "2026-12-08T11:53:53.126-0300",
+          "de": "Em andamento",
+          "para": "Em revisão"
+        },
+        {
+          "em": "2026-12-08T11:57:12.775-0300",
+          "de": "Em revisão",
+          "para": "Concluído"
+        }
+      ]
+    },
+    {
+      "key": "GK-75",
+      "transicoes": [
+        {
+          "em": "2026-12-08T11:46:55.047-0300",
+          "de": "Em andamento",
+          "para": "Em revisão"
+        },
+        {
+          "em": "2026-12-08T11:54:42.806-0300",
+          "de": "Em revisão",
+          "para": "Concluído"
+        }
+      ]
+    },
+    {
+      "key": "GK-153",
+      "transicoes": [
+        {
+          "em": "2026-12-08T17:31:30.941-0300",
+          "de": "Backlog",
+          "para": "Em andamento"
+        },
+        {
+          "em": "2026-12-08T18:13:46.484-0300",
+          "de": "Em andamento",
+          "para": "Em revisão"
+        }
+      ]
+    },
+    {
+      "key": "GK-154",
+      "transicoes": [
+        {
+          "em": "2026-12-08T11:53:55.168-0300",
+          "de": "Backlog",
+          "para": "Em revisão"
+        },
+        {
+          "em": "2026-12-08T18:13:39.696-0300",
+          "de": "Em revisão",
+          "para": "Concluído"
+        }
+      ]
+    },
+    {
+      "key": "GK-155",
+      "transicoes": [
+        {
+          "em": "2026-12-08T11:56:07.986-0300",
+          "de": "Em andamento",
+          "para": "Concluído"
+        }
+      ]
+    }
+  ],
+  "burndown": {
+    "saldo_ate_07_12": 32,
+    "saldo_no_corte_de_08_12": 5
+  },
+  "qualidade": {
+    "qa": {
+      "aprovados": 34,
+      "total": 34,
+      "fonte": "https://pedrolucas0721.atlassian.net/browse/GK-155"
+    },
+    "smoke": {
+      "aprovados": 25,
+      "total": 25,
+      "versao": "ad76e77",
+      "fonte": "https://pedrolucas0721.atlassian.net/browse/GK-186"
+    },
+    "usabilidade": {
+      "na_meta": 4,
+      "total": 5,
+      "limite_segundos": 300,
+      "media_segundos": 224.2,
+      "fonte": "https://pedrolucas0721.atlassian.net/browse/GK-176",
+      "bug": "https://pedrolucas0721.atlassian.net/browse/GK-189"
+    },
+    "ci": {
+      "versao": "222456d6",
+      "conclusao": "success",
+      "fonte": "https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/actions/runs/48152902263"
+    },
+    "homologacao": {
+      "versao": "222456d6",
+      "conclusao": "success",
+      "fonte": "https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/actions/runs/48153550318"
+    }
+  },
+  "cerimonias": {
+    "review": "2026-12-10 (prevista)",
+    "retrospectiva": "2026-12-10 (prevista)"
+  },
+  "fontes": {
+    "jira": "https://pedrolucas0721.atlassian.net/jira/software/projects/GK/boards/34",
+    "consolidacao_po": "https://pedrolucas0721.atlassian.net/browse/GK-151",
+    "corte_anterior": "https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/pull/94"
+  }
+}
