@@ -20,7 +20,7 @@ A versão de trabalho é a do [Google Drive — Release 3](https://drive.google.
 | [Roteiro da Review - Sprint 4](https://docs.google.com/document/d/1DT7ss9_fVprXL3v23BJZlK7h-BSvVQxbKojfJZ7ZrXY/edit?usp=drivesdk) | Wagner | [GK-150](https://pedrolucas0721.atlassian.net/browse/GK-150) | [Roteiro-Review-Sprint-4.docx](sprint-4/Roteiro-Review-Sprint-4.docx) |
 | [Acompanhamento QA R3 (Métricas, Testes e Riscos)](https://docs.google.com/spreadsheets/d/14KzBixl4VSOzBkbSITEfVc2ihrQ2HK34rmzvcPPHFSg/edit?usp=drivesdk) | Pedro | [GK-155](https://pedrolucas0721.atlassian.net/browse/GK-155) | [Acompanhamento-QA-R3.xlsx](Acompanhamento-QA-R3.xlsx) |
 
-Os modelos de protocolo dos drivers estão em [GK-70 — isolamento](sprint-4/testes/GK-70-isolamento.md) e [GK-75 — usabilidade](sprint-4/testes/GK-75-usabilidade.md). Seguem a organização dos registros de teste da Sprint 3. O protocolo da GK-75 foi preenchido em 03/12; as sessões e os resultados dos dois drivers ainda serão medidos.
+Os modelos de protocolo dos drivers estão em [GK-70 — isolamento](sprint-4/testes/GK-70-isolamento.md) e [GK-75 — usabilidade](sprint-4/testes/GK-75-usabilidade.md). Seguem a organização dos registros de teste da Sprint 3. O protocolo da GK-75 foi preenchido em 03/12. As sessões foram feitas em 08/12, com 4 de 5 dentro da meta. O driver da GK-70 foi medido na versão integrada em 05/12 e em 08/12.
 
 ## Uso pela equipe e pelos assistentes
 

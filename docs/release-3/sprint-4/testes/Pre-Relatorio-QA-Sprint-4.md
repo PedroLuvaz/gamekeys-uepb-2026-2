@@ -28,7 +28,7 @@ A conferência item a item da DoD de cada história está em [DoD da Sprint 4](D
 | GK-49 Isolamento | QA-R3-022 a 024 | **3 / 3** | Wagner (GK-174), 05/12 | PR #82 aprovado e integrado à `main` em 05/12 | Verde | Publicada (`ad76e77`, 07/12) | — | Inventário de titularidade nas 12 rotas com token; validada e publicada em homologação; falta o aceite do PO |
 | GK-70 Driver acesso cruzado | QA-R3-022 a 024 (versão integrada) | **3 / 3** | Execução Pedro (GK-163), 05/12; revisão Wagner | Protocolo na `main` desde 05/12 | Verde | — | — | Medida atendida na `main` `225d61d`: 4/4 recusas 404 (100%) e 0 vazamentos. Repetida no CI da `main` `46a8b83` em 07/12 (0 falhas). Falta a revisão das evidências |
 | GK-20 Busca e filtros | QA-R3-025 a 029 | **5 / 5** | Pedro (GK-169), 08/12 | PR #91 aprovado e integrado à `main` em 07/12 | Verde | Publicada (`ad76e77`, 07/12) | — | Na `main`, validada pelo QA ([Registro 08/12](REGISTRO-QA-2026-12-08.md)) e publicada em homologação; falta o aceite do PO |
-| GK-75 Driver compra sem ajuda | QA-R3-030 | — / 5 sessões | Pedro executa, Rodrigo consolida (GK-176) | N/A | N/A | Publicada (`ad76e77`, 07/12) | — | a medir. Homologação liberada na noite de 07/12; sessões a realizar, com a [planilha de registro](https://docs.google.com/spreadsheets/d/1ZHFqitLCXtjkV2IGQPM3QdWpAq-RBD5tiEBKEGYqMTw/edit) |
+| GK-75 Driver compra sem ajuda | QA-R3-030 | **4 / 5 sessões** | Pedro executou (08/12); Rodrigo consolidou (GK-176) | N/A | N/A | Publicada (`ad76e77`, 07/12) | Bug a abrir (S3) | Meta atingida conforme a [planilha de registro](https://docs.google.com/spreadsheets/d/1ZHFqitLCXtjkV2IGQPM3QdWpAq-RBD5tiEBKEGYqMTw/edit): 4 de 5 sem ajuda em até 300 s, média 224,2 s ([Protocolo GK-75](GK-75-usabilidade.md)). GK-176 consolidada e aceite do PO registrado em 08/12 |
 
 ## 3\. Drivers arquiteturais
 
@@ -48,12 +48,14 @@ A conferência item a item da DoD de cada história está em [DoD da Sprint 4](D
 
 | Sessão | Participante (código) | Nunca usou o sistema? | Tempo (s) | Concluiu sem ajuda? | Onde travou | Ajuste aberto |
 |---|---|---|---|---|---|---|
-| S1 | P1 | — | — | — | — | — |
-| S2 | P2 | — | — | — | — | — |
-| S3 | P3 | — | — | — | — | — |
-| S4 | P4 | — | — | — | — | — |
-| S5 | P5 | — | — | — | — | — |
-| **Resultado** | | | **média —** | **— / 5** | | |
+| S1 | P1 | Sim | 184 | Sim | Nenhum | Não |
+| S2 | P2 | Sim | 142 | Sim | Nenhum | Não |
+| S3 | P3 | Sim | 348 | Não: pediu orientação e passou de 300 s | Finalização e pagamento (botão "Confirmar pagamento" no celular) | Bug a abrir |
+| S4 | P4 | Sim | 236 | Sim | Nenhum | Não |
+| S5 | P5 | Sim | 211 | Sim | Nenhum | Não |
+| **Resultado** | | | **média 224,2** | **4 / 5** | | |
+
+Sessões de 08/12/2026 na homologação (`ad76e77`), transcritas da [planilha de registro](https://docs.google.com/spreadsheets/d/1ZHFqitLCXtjkV2IGQPM3QdWpAq-RBD5tiEBKEGYqMTw/edit) e detalhadas no [Protocolo GK-75](GK-75-usabilidade.md). **Meta atingida: 4 de 5 (80%), conforme os registros do aplicador.**
 
 Regras do protocolo: participantes diferentes dos cinco da R2; ambiente e commit iguais nas cinco sessões; cronômetro começa ao abrir a página inicial e para quando a chave aparece na biblioteca; qualquer pergunta respondida conta como ajuda; nome real fica fora do repositório (só o código P1 a P5). Base histórica da R2 (não substitui): 5/5, média 186,6 s.
 
@@ -65,10 +67,10 @@ Regras do protocolo: participantes diferentes dos cinco da R2; ambiente e commit
 | Q-02 | 100% das rotas | parcial em 08/12: as 5 rotas novas (`/administracao`, `GET /pedidos`, `/biblioteca`, cancelamento e busca) conferidas; as 12 rotas com token estão no inventário de titularidade; a busca é pública por decisão do PO | [Registro 08/12](REGISTRO-QA-2026-12-08.md) |
 | Q-03 | 0 duplicações | parcial em 08/12: 0 duplicações depois dos cancelamentos e de 20 rodadas pagar × cancelar; 100×20 verde no CI da `main` `ad76e77` | [Registro 08/12](REGISTRO-QA-2026-12-08.md) |
 | Q-04 | 100% dos fluxos | parcial em 08/12: cancelamento com falha injetada desfaz tudo (QA-R3-014); checkout com rollback testado desde a R2 | [Registro 08/12](REGISTRO-QA-2026-12-08.md) |
-| Q-05 | ≥ 4/5 em ≤ 5 min | a medir | — |
+| Q-05 | ≥ 4/5 em ≤ 5 min | 4 de 5 sem ajuda em até 300 s (80%), média 224,2 s (08/12, homologação `ad76e77`) | [Protocolo GK-75](GK-75-usabilidade.md) e [planilha](https://docs.google.com/spreadsheets/d/1ZHFqitLCXtjkV2IGQPM3QdWpAq-RBD5tiEBKEGYqMTw/edit) |
 | Q-06 | 100% | 12 de 12 mensagens das telas novas em português, incluindo a API fora do ar, o cancelamento recusado e a busca sem resultado (QA-R3-034 completo) | [Registro 06/12](REGISTRO-QA-2026-12-06.md) e [Registro 08/12](REGISTRO-QA-2026-12-08.md) |
 | Q-07 | 0 no fechamento | 0 bugs abertos em 07/12 (nenhum Bug criado na Sprint 4) | Filtro de bugs do Jira |
-| Q-08 | 100% | parcial em 08/12: 33 de 34 casos executados e aprovados (97%), mais 1 extra; falta o QA-R3-030 (sessões da GK-75), liberado pela publicação | [Registro de homologação 08/12](REGISTRO-QA-2026-12-08-homologacao.md) |
+| Q-08 | 100% | 34 de 34 casos executados e aprovados em 08/12 (100%), mais 1 extra; o QA-R3-030 (sessões da GK-75) foi aprovado com 4 de 5 | [Registro de homologação 08/12](REGISTRO-QA-2026-12-08-homologacao.md) e [Protocolo GK-75](GK-75-usabilidade.md) |
 | Q-09 | 100% | parcial em 07/12: o PO registrou as decisões da GK-18 e da GK-20 nos comentários do Jira; o Gherkin das descrições ainda tem só os 2 cenários originais e "Dependências identificadas" segue desmarcada | Comentários do PO na GK-18 e na GK-20, 07/12 |
 | Q-10 | ≤ 20% | a medir (SM/PO) | — |
 | Q-11 | 100% dos PRs | parcial em 08/12: 9 de 9 PRs mesclados na `main` com aprovação de outro integrante (#79, #83, #82, #81, #86, #88, #90, #91 e #92); o #87 entrou pelo #82 | GitHub |
@@ -91,7 +93,7 @@ Regras do protocolo: participantes diferentes dos cinco da R2; ambiente e commit
 | RQ-02 | Perfil indevido em função de administrador | Parcial (12, Mitigar) | Tratado na Sprint 4: área admin validada pelo QA (QA-R3-017 a 021), na `main` e em homologação desde 03/12; rotas de cadastro na Sprint 5 | a preencher | [Registro 03/12](REGISTRO-QA-2026-12-03.md) |
 | RQ-03 | Cancelamento inconsistente (proposta do QA) | Novo (12, Mitigar) | Tratado na `main` em 08/12: 409 na repetição e no pago, 404 para outro cliente, rollback completo com falha injetada e 20 rodadas pagar × cancelar com uma só transição e publicado em homologação (smoke de 08/12) | a preencher | [Registro de homologação 08/12](REGISTRO-QA-2026-12-08-homologacao.md) |
 | RQ-04 | Lote de chaves gravado pela metade | Aberto (9, Mitigar) | Fora da Sprint 4 | Fora da Sprint 4 (tratado na Sprint 5) | — |
-| RQ-05 | Cliente não conclui a compra ou não acha a chave | Aberto (9, Mitigar) | Liberado na noite de 07/12: biblioteca publicada em homologação; as sessões da GK-75 estão a realizar (o prazo de 07/12 venceu com a homologação bloqueada) | a preencher | [Protocolo GK-75](GK-75-usabilidade.md) |
+| RQ-05 | Cliente não conclui a compra ou não acha a chave | Aberto (9, Mitigar) | Tratado em 08/12: 4 de 5 participantes compraram e acharam a chave na biblioteca sem ajuda em até 300 s. O travamento da S3 (pagamento no celular) vira Bug, ainda a abrir | a preencher | [Protocolo GK-75](GK-75-usabilidade.md) |
 
 ## 7\. Parecer de QA
 
@@ -112,3 +114,4 @@ A preencher na Review de 10/12: o que foi comprovado, o que ficou pendente e as 
 | 07/12/2026 | Ponto de controle: PR #88 na `main` (`46a8b83`), CI verde e homologação bloqueada de novo. DoD conferida por história (13 de 24 pontos de produto na `main` com critérios validados; nenhum aceite do PO). Decisões do PO liberaram o QA-R3-013 e o 027; roteiros da GK-18 e da GK-20 prontos. Prazo da GK-75 vencido, com proposta ao PO. Q-08 19/34, Q-11 6/6, Q-12 7/7 | Pedro (QA) |
 | 08/12/2026 | PRs #91 (GK-20) e #92 (GK-18) na `main` (`ad76e77`). QA validou a GK-18 (QA-R3-010 a 016) e a GK-20 (QA-R3-025 a 029) com roteiros próprios: 27/27 na API e 12/12 na tela; QA-R3-034 completo (12/12). Regressão verde (404 testes; GK-70 6/6 com o cancelamento). Q-08 em 32/34; homologação bloqueada pelas migrações 0008 e 0009 | Pedro (QA) |
 | 08/12/2026 (manhã) | Homologação publicada pelo DevOps no `ad76e77` na noite de 07/12. QA executou o smoke QA-R3-033: 25/25 (API e tela). Homologação da DoD atendida em GK-17, GK-23, GK-49, GK-18 e GK-20. Q-08 em 33/34; falta o QA-R3-030 (sessões da GK-75), com planilha de registro pronta no Drive | Pedro (QA) |
+| 08/12/2026 (tarde) | Sessões da GK-75 (QA-R3-030) na homologação `ad76e77`: 4 de 5 sem ajuda em até 300 s, média 224,2 s; meta do driver atingida conforme a [planilha](https://docs.google.com/spreadsheets/d/1ZHFqitLCXtjkV2IGQPM3QdWpAq-RBD5tiEBKEGYqMTw/edit). S3 travou no pagamento no celular (Bug a abrir). Q-05 4/5, Q-08 34/34. Rodrigo consolidou na GK-176 e registrou o aceite do PO na GK-75 | Pedro (QA) |

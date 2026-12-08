@@ -17,11 +17,11 @@ Legenda: **OK** comprovado; **FALTA** não atendido no corte; **N/A** não se ap
 | GK-23 Histórico | 2 | Em revisão | OK (com ressalva) | OK | OK | OK | OK | OK | FALTA | Só falta o aceite |
 | GK-49 Isolamento | 2 | Em andamento | OK | OK | OK | OK | OK | OK | FALTA | Só falta o aceite |
 | GK-70 Driver acesso cruzado | 3 | Em andamento | OK | OK (falta a revisão do Wagner) | OK | OK | N/A | OK | FALTA | Não: revisão das evidências e aceite |
-| GK-75 Driver compra sem ajuda | 3 | Em andamento | N/A | FALTA | N/A | N/A | OK | OK (protocolo) | FALTA | Não: sessões não feitas |
+| GK-75 Driver compra sem ajuda | 3 | Em andamento | N/A | OK (4/5 em 08/12) | N/A | N/A | OK | OK (protocolo e resultado) | OK (08/12) | Sim, depois do merge do registro no repositório. A decisão é do PO |
 | GK-18 Cancelar não pago | 3 | Backlog (08/12) | OK | OK | OK | OK | OK | OK | FALTA | Só falta o aceite |
 | GK-20 Busca e filtros | 5 | Em andamento (08/12) | OK | OK | OK | OK | OK | OK | FALTA | Só falta o aceite |
 
-**Leitura para a Review:** dos 24 pontos de produto, **21 estão na `main` com critérios validados e publicados em homologação** (GK-17, GK-19, GK-23, GK-49, GK-70, GK-18 e GK-20). A homologação foi publicada na noite de 07/12 (22h56, Fortaleza) no `ad76e77`, e o smoke QA-R3-033 deu 25/25 ([Registro de homologação 08/12](REGISTRO-QA-2026-12-08-homologacao.md)). Só a GK-75 (3 pontos) não foi medida: as sessões estão a realizar. **Nenhum aceite do PO está registrado nos cards** até o corte; o PO informou à equipe que conferiu a versão publicada. Todas as histórias validadas dependem agora só do aceite, e a GK-70 também da revisão das evidências.
+**Leitura para a Review:** dos 24 pontos de produto, **21 estão na `main` com critérios validados e publicados em homologação** (GK-17, GK-19, GK-23, GK-49, GK-70, GK-18 e GK-20). A homologação foi publicada na noite de 07/12 (22h56, Fortaleza) no `ad76e77`, e o smoke QA-R3-033 deu 25/25 ([Registro de homologação 08/12](REGISTRO-QA-2026-12-08-homologacao.md)). A GK-75 (3 pontos) foi medida em 08/12: 4 de 5 sessões dentro da meta ([Protocolo GK-75](GK-75-usabilidade.md)); o Rodrigo consolidou na GK-176 e registrou o aceite do PO. **Nenhum aceite do PO está registrado nos cards** até o corte; o PO informou à equipe que conferiu a versão publicada. Todas as histórias validadas dependem agora só do aceite, e a GK-70 também da revisão das evidências.
 
 ## Detalhe por história
 
@@ -86,7 +86,7 @@ Legenda: **OK** comprovado; **FALTA** não atendido no corte; **N/A** não se ap
 
 ### GK-75 — Driver DA-USA-I1-03 (compra sem ajuda)
 
-As sessões não foram feitas até 08/12. A homologação foi publicada na noite de 07/12 e as sessões estão liberadas. O plano dizia que, se a biblioteca não estivesse em homologação até 07/12, as sessões passariam para 09/12 ou para a Sprint 5. A homologação continua bloqueada em 07/12. Proposta do QA ao PO no [Registro de 07/12](REGISTRO-QA-2026-12-07.md).
+Atualizado em 08/12. As cinco sessões foram feitas em 08/12 na homologação `ad76e77`: **4 de 5 concluíram sem ajuda em até 300 s, média 224,2 s**, conforme a [planilha de registro](https://docs.google.com/spreadsheets/d/1ZHFqitLCXtjkV2IGQPM3QdWpAq-RBD5tiEBKEGYqMTw/edit). A meta do driver (≥ 4 de 5) foi atingida. A S3 travou no pagamento no celular, e o Bug correspondente ainda será aberto. Detalhes no [Protocolo GK-75](GK-75-usabilidade.md). O Rodrigo consolidou na GK-176 e registrou o aceite do PO em 08/12 ([comentário do PO na GK-75](https://pedrolucas0721.atlassian.net/browse/GK-75)), com a ressalva da S3.
 
 ### GK-18 — Cancelar pedido não pago (atualizado em 08/12)
 
