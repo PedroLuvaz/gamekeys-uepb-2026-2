@@ -19,7 +19,7 @@ Este registro traz o smoke da homologação depois da publicação da noite de 0
 
 Na noite de 07/12, o DevOps (Rodrigo) aplicou as migrações pendentes no banco de homologação e reexecutou o workflow. A publicação do `ad76e77` foi aprovada às 22h56 (Fortaleza), 01h56 de 08/12 em UTC ([run 47951442743](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/actions/runs/47951442743), tentativa 2). O PO também conferiu a versão publicada.
 
-Na manhã de 08/12, o QA executou o smoke na homologação. Usou o mínimo de efeito no ambiente compartilhado: duas contas de QA descartáveis, um pedido cancelado (o estoque volta) e uma compra de R$ 19,90.
+Na manhã de 08/12, o QA executou o smoke na homologação. Usou o mínimo de efeito no ambiente compartilhado: três contas de QA descartáveis (duas no roteiro da API e uma no da tela), um pedido cancelado (o estoque volta) e uma compra de R$ 19,90.
 
 | Verificação | Resultado | Status |
 |---|---|---|
