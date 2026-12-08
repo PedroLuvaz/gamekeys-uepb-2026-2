@@ -1,0 +1,168 @@
+{
+  "aprovadas": 27,
+  "total": 27,
+  "verificacoes": [
+    {
+      "caso": "QA-R3-010",
+      "verificacao": "Cancelar pendente: 200, status cancelado e sem chaves na resposta",
+      "ok": true,
+      "detalhe": "HTTP 200"
+    },
+    {
+      "caso": "QA-R3-010",
+      "verificacao": "Chaves voltam a 'disponivel' e o estoque volta ao valor anterior",
+      "ok": true,
+      "detalhe": "estoque 80 -> 78 -> 80"
+    },
+    {
+      "caso": "QA-R3-010",
+      "verificacao": "Itens e preços do pedido preservados; vínculo das chaves removido; cancelado_em gravado",
+      "ok": true,
+      "detalhe": ""
+    },
+    {
+      "caso": "QA-R3-010",
+      "verificacao": "O pedido aparece como cancelado no histórico do cliente (GK-23) e as chaves não aparecem na biblioteca (GK-17)",
+      "ok": true,
+      "detalhe": "histórico: cancelado"
+    },
+    {
+      "caso": "QA-R3-016",
+      "verificacao": "Histórico com a transição aguardando_pagamento -> cancelado",
+      "ok": true,
+      "detalhe": "[(None, 'aguardando_pagamento'), ('aguardando_pagamento', 'cancelado')]"
+    },
+    {
+      "caso": "QA-R3-013",
+      "verificacao": "Cancelar de novo: 409 'já foi cancelado', estoque inalterado e uma única linha de cancelamento no histórico",
+      "ok": true,
+      "detalhe": "HTTP 409: Este pedido já foi cancelado."
+    },
+    {
+      "caso": "QA-R3-011",
+      "verificacao": "Pedido pago: 409 com mensagem em português; pedido e chaves inalterados",
+      "ok": true,
+      "detalhe": "HTTP 409: Este pedido já foi pago e não pode ser cancelado."
+    },
+    {
+      "caso": "QA-R3-012",
+      "verificacao": "B cancelando pedido de A: 404 igual ao de pedido inexistente; pedido de A inalterado",
+      "ok": true,
+      "detalhe": "HTTP 404"
+    },
+    {
+      "caso": "QA-R3-012",
+      "verificacao": "Sem token: 401; identificador inválido: 422",
+      "ok": true,
+      "detalhe": "401/422"
+    },
+    {
+      "caso": "QA-R3-012",
+      "verificacao": "Administrador tentando cancelar: 403 com mensagem em português; pedido inalterado",
+      "ok": true,
+      "detalhe": "HTTP 403: O cancelamento é exclusivo de clientes."
+    },
+    {
+      "caso": "QA-R3-014",
+      "verificacao": "Falha depois de alterar status e itens: resposta de erro sem detalhe técnico",
+      "ok": true,
+      "detalhe": "HTTP 503: {\"detail\":\"Cancelamento temporariamente indisponível.\"}"
+    },
+    {
+      "caso": "QA-R3-014",
+      "verificacao": "Rollback completo: pedido pendente, itens com chave, chaves reservadas, histórico e estoque iguais",
+      "ok": true,
+      "detalhe": ""
+    },
+    {
+      "caso": "QA-R3-014",
+      "verificacao": "Depois do rollback, o mesmo pedido cancela normalmente",
+      "ok": true,
+      "detalhe": "HTTP 200"
+    },
+    {
+      "caso": "QA-R3-015",
+      "verificacao": "20 rodadas pagar × cancelar: um 200 e um 409 por rodada, estado coerente, 0 chave em dois pedidos",
+      "ok": true,
+      "detalhe": "pago venceu 11, cancelado venceu 9, inconsistentes 0, duplicadas 0"
+    },
+    {
+      "caso": "QA-R3-025",
+      "verificacao": "'lamina', 'LÂMINA', 'Lamina do sertao' e 'cidade de neon' encontram o jogo; inativo não aparece",
+      "ok": true,
+      "detalhe": ""
+    },
+    {
+      "caso": "QA-R3-026",
+      "verificacao": "Termo inexistente: 200, itens vazios, total 0 e paginação preservada",
+      "ok": true,
+      "detalhe": "{\"pagina\": 1, \"por_pagina\": 20, \"total\": 0, \"total_paginas\": 0}"
+    },
+    {
+      "caso": "QA-R3-026",
+      "verificacao": "Gênero Terror com preço a partir de 100 (nenhum jogo): 200 e lista vazia",
+      "ok": true,
+      "detalhe": ""
+    },
+    {
+      "caso": "QA-R3-027",
+      "verificacao": "Bordas exatas: preço mínimo 149,90 (Lâmina) e máximo 199,90 (Cidade de Neon) entram no resultado",
+      "ok": true,
+      "detalhe": "['Cidade de Neon', 'Lâmina do Sertão']"
+    },
+    {
+      "caso": "QA-R3-027",
+      "verificacao": "Só gênero: resultado igual à consulta SQL equivalente",
+      "ok": true,
+      "detalhe": "['Casa 14', 'Hospital Abandonado']"
+    },
+    {
+      "caso": "QA-R3-027",
+      "verificacao": "Gênero 'ação' (sem diferenciar maiúsculas) + preço 140 a 199,90: limites inclusivos",
+      "ok": true,
+      "detalhe": "['Cidade de Neon', 'Lâmina do Sertão']"
+    },
+    {
+      "caso": "QA-R3-027",
+      "verificacao": "Plataforma 'ps5' e combinação com busca e preço máximo inclusivo",
+      "ok": true,
+      "detalhe": ""
+    },
+    {
+      "caso": "QA-R3-027",
+      "verificacao": "Mínimo maior que máximo, preço negativo ou não numérico: 422",
+      "ok": true,
+      "detalhe": "422/422/422"
+    },
+    {
+      "caso": "QA-R3-027",
+      "verificacao": "/jogos/filtros lista gêneros e plataformas dos jogos ativos",
+      "ok": true,
+      "detalhe": "{\"generos\": [\"Aventura\", \"Ação\", \"Corrida\", \"Esportes\", \"Estratégia\", \"Indie\", \"RPG\", \"Terror\"], \"plataformas\": [\"PC\", \"PS5\"]}"
+    },
+    {
+      "caso": "QA-R3-028",
+      "verificacao": "Apóstrofo na busca: 200 sem erro",
+      "ok": true,
+      "detalhe": "HTTP 200"
+    },
+    {
+      "caso": "QA-R3-028",
+      "verificacao": "'%', '_' e aspas são texto: só o jogo que contém o caractere aparece (sem curinga)",
+      "ok": true,
+      "detalhe": "%: 1; _: 1; \": 1; 100%: 1; Café_: 1; \"Aspas\": 1"
+    },
+    {
+      "caso": "QA-R3-028",
+      "verificacao": "150 caracteres aceitos, 151 recusados com 422; tentativa de SQL vira texto sem resultado",
+      "ok": true,
+      "detalhe": "200/422/200"
+    },
+    {
+      "caso": "QA-R3-029",
+      "verificacao": "Mais de 20 resultados: páginas sem repetição nem perda, total e filtro mantidos, ordem por nome",
+      "ok": true,
+      "detalhe": "total 25, páginas 2, p1 20, p2 5, p3 0, ordem ok"
+    }
+  ]
+}

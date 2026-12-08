@@ -1,6 +1,6 @@
 # Verificação da DoD pelo QA — Sprint 4
 
-## GameKeys \| Release 3 \| Sprint 4 \| QA: Pedro Lucas Vaz de Andrade \| Card GK-155 (GK-188) \| Corte de 07/12/2026, 16h50 (Fortaleza)
+## GameKeys \| Release 3 \| Sprint 4 \| QA: Pedro Lucas Vaz de Andrade \| Card GK-155 (GK-188) \| Corte de 07/12/2026, 16h50 (Fortaleza); GK-18 e GK-20 atualizadas em 08/12/2026
 
 O QA conferiu cada item da DoD de cada história da Sprint 4. Cada item leva a evidência que o comprova. A regra é a do [Plano de QA R3](../../Plano-de-Qualidade-e-Testes-Release-3.md), seção 5: nada é marcado por promessa ou por resultado de outra versão. O aceite é do PO (Rodrigo) e a decisão de mover para Concluído também; este documento só diz o que está comprovado.
 
@@ -18,10 +18,10 @@ Legenda: **OK** comprovado; **FALTA** não atendido no corte; **N/A** não se ap
 | GK-49 Isolamento | 2 | Em andamento | OK | OK | OK | OK | FALTA | OK | FALTA | Não: homologação e aceite |
 | GK-70 Driver acesso cruzado | 3 | Em andamento | OK | OK (falta a revisão do Wagner) | OK | OK | N/A | OK | FALTA | Não: revisão das evidências e aceite |
 | GK-75 Driver compra sem ajuda | 3 | Em andamento | N/A | FALTA | N/A | N/A | FALTA | OK (protocolo) | FALTA | Não: sessões não feitas |
-| GK-18 Cancelar não pago | 3 | Backlog | FALTA | FALTA | FALTA | FALTA | FALTA | FALTA | FALTA | Não: sem PR |
-| GK-20 Busca e filtros | 5 | Em andamento | FALTA | FALTA | FALTA | FALTA | FALTA | FALTA | FALTA | Não: sem PR |
+| GK-18 Cancelar não pago | 3 | Backlog (08/12) | OK | OK | OK | OK | FALTA | OK | FALTA | Não: homologação e aceite |
+| GK-20 Busca e filtros | 5 | Em andamento (08/12) | OK | OK | OK | OK | FALTA | OK | FALTA | Não: homologação e aceite |
 
-**Leitura para a Review:** dos 24 pontos de produto, **13 estão na `main` com critérios validados** (GK-17, GK-19, GK-23, GK-49 e GK-70). **Nenhum tem aceite do PO** no Jira em 07/12. Só a GK-19 tem todos os outros itens; GK-17, GK-23 e GK-49 dependem da homologação, que está com o DevOps.
+**Leitura para a Review:** dos 24 pontos de produto, **21 estão na `main` com critérios validados** (GK-17, GK-19, GK-23, GK-49 e GK-70 em 07/12; GK-18 e GK-20 em 08/12). Só a GK-75 (3 pontos) não foi medida. **Nenhum tem aceite do PO** no Jira em 08/12. Só a GK-19 tem todos os outros itens; GK-17, GK-23, GK-49, GK-18 e GK-20 dependem da homologação, que está com o DevOps (migrações 0008 e 0009).
 
 ## Detalhe por história
 
@@ -67,7 +67,7 @@ Legenda: **OK** comprovado; **FALTA** não atendido no corte; **N/A** não se ap
 |---|---|---|
 | PR revisado e integrado | OK | PR #82, aprovado pelo Wagner |
 | Critérios validados pelo QA | OK | Validação independente do Wagner ([GK-174](https://pedrolucas0721.atlassian.net/browse/GK-174)): QA-R3-022 e 024; protocolo da GK-70 na versão integrada |
-| Testes escritos e passando | OK | `backend/tests/test_titularidade_gk49.py` (inventário das 11 rotas com token; rota protegida nova fora da lista derruba o teste) |
+| Testes escritos e passando | OK | `backend/tests/test_titularidade_gk49.py` (inventário das rotas com token: 11 em 07/12 e 12 com o cancelamento em 08/12; rota protegida nova fora da lista derruba o teste) |
 | CI sem falhas | OK | Run 47893754719 |
 | Homologação | FALTA | Mesmo bloqueio da GK-17 |
 | Documentação | OK | Contrato da biblioteca e [protocolo GK-70](../../../tecnico/qa/GK-70-protocolo-isolamento.md) |
@@ -88,9 +88,29 @@ Legenda: **OK** comprovado; **FALTA** não atendido no corte; **N/A** não se ap
 
 As sessões não foram feitas. O plano dizia que, se a biblioteca não estivesse em homologação até 07/12, as sessões passariam para 09/12 ou para a Sprint 5. A homologação continua bloqueada em 07/12. Proposta do QA ao PO no [Registro de 07/12](REGISTRO-QA-2026-12-07.md).
 
-### GK-18 e GK-20
+### GK-18 — Cancelar pedido não pago (atualizado em 08/12)
 
-Sem PR em 07/12. Os critérios foram fechados pelo PO em 07/12 e os roteiros estão prontos ([GK-18 e GK-20](GK-18-GK-20-roteiros.md)). A descrição das duas histórias no Jira ainda tem só os dois cenários originais: as decisões estão nos comentários do PO, não no Gherkin.
+| Item | Situação | Evidência |
+|---|---|---|
+| PR revisado e integrado | OK | [PR #92](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/pull/92) (autor Rodrigo), aprovado pelo Pedro e mesclado em 07/12 (`ad76e77`) |
+| Critérios validados pelo QA | OK | GK-166: QA-R3-010 a 016, 7/7, com roteiros do QA (API, SQL e tela). Inclui rollback com falha injetada e 20 rodadas pagar × cancelar ([Registro 08/12](REGISTRO-QA-2026-12-08.md)) |
+| Testes escritos e passando | OK | `backend/tests/test_cancelamentos_banco.py` e `cancelamento-pedido.feature`; verdes no [run 47950771927](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/actions/runs/47950771927) |
+| CI sem falhas | OK | Run 47950771927 |
+| Homologação | FALTA | A migração `0009_cancelamento_pedido.sql` também está pendente no banco de homologação |
+| Documentação | OK | [Contrato da API](../../../tecnico/api/GK-18-cancelamento-pedido.md) |
+| Aceite do PO | FALTA | Nenhum registro no card |
+
+### GK-20 — Busca e filtros (atualizado em 08/12)
+
+| Item | Situação | Evidência |
+|---|---|---|
+| PR revisado e integrado | OK | [PR #91](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/pull/91) (autor Rodrigo), aprovado pelo Pedro e mesclado em 07/12 |
+| Critérios validados pelo QA | OK | GK-169: QA-R3-025 a 029, 5/5, com roteiros do QA (API e tela). Inclui bordas de preço inclusivas, plataforma diferente de PC, curingas como texto e paginação ([Registro 08/12](REGISTRO-QA-2026-12-08.md)) |
+| Testes escritos e passando | OK | `backend/tests/test_busca_filtros_gk20.py` e `busca-filtros.feature`; verdes no run 47950771927 |
+| CI sem falhas | OK | Run 47950771927 |
+| Homologação | FALTA | Mesmo bloqueio das migrações |
+| Documentação | OK | [Contrato da API](../../../tecnico/api/GK-20-busca-e-filtros.md), com a decisão do PO de 07/12 |
+| Aceite do PO | FALTA | Nenhum registro no card. A descrição (Gherkin) dos cards ainda não traz os cenários decididos em 07/12 (Q-09) |
 
 ### Cards de gestão (GK-150 a GK-155)
 
@@ -100,8 +120,8 @@ A DoD desses cards é documental e quem acompanha é o SM. O QA confere só a GK
 
 | Responsável | Ação | Libera |
 |---|---|---|
-| Rodrigo (DevOps) | Aplicar a `0008_historico_pedidos.sql` no banco de homologação e republicar a `main` | Homologação de GK-17, GK-23 e GK-49; QA-R3-033; sessões da GK-75 |
+| Rodrigo (DevOps) | Aplicar a `0008_historico_pedidos.sql` e a `0009_cancelamento_pedido.sql` no banco de homologação e republicar a `main` | Homologação de GK-17, GK-23, GK-49, GK-18 e GK-20; QA-R3-033; sessões da GK-75 |
 | Rodrigo (PO) | Registrar o aceite (ou a recusa) em cada card, com base nesta tabela | Item "Aceite do PO" de todas as histórias |
 | Rodrigo (PO) | Levar para a descrição da GK-18 e da GK-20 os cenários decididos em 07/12 | Q-09 |
 | Wagner | Revisar as evidências da GK-163 | Driver GK-70 |
-| Pedro (QA) | Executar os roteiros da GK-18 e GK-20 quando os PRs chegarem; sessões da GK-75 | QA-R3-010 a 016, 025 a 030 |
+| Pedro (QA) | Sessões da GK-75 e smoke QA-R3-033 depois da publicação. GK-18 e GK-20 já validadas em 08/12 | QA-R3-030 e 033 |
