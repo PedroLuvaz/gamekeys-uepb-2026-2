@@ -70,9 +70,16 @@ class VercelFalso:
     def __init__(self, falha=None):
         self.eventos = []
         self.falha = falha
+        self.aliases = {nome: "anterior-" + nome for nome in h.PROJETOS}
 
     def projeto(self, nome):
         return {"name": nome, "id": nome, "targets": {"production": {"id": "anterior-" + nome}}}
+
+    def alias_publico(self, projeto):
+        return self.aliases[projeto["name"]]
+
+    def identificar_deployment(self, projeto, url):
+        return "novo-" + projeto["name"]
 
     def preparar(self, projeto, sha):
         self.eventos.append(("preparar", projeto["name"]))
@@ -91,12 +98,14 @@ class VercelFalso:
             raise h.PublicacaoBloqueada("promoção recusada")
         if self.falha == "inesperada":
             raise RuntimeError("detalhe protegido")
+        self.aliases[projeto["name"]] = "novo-" + projeto["name"]
 
     def restaurar(self, projeto, anterior):
         self.eventos.append(("restaurar", projeto["name"]))
         assert anterior == "anterior-" + projeto["name"]
         if self.falha == "restauracao":
             raise h.PublicacaoBloqueada("restauração recusada")
+        self.aliases[projeto["name"]] = anterior
 
 
 def test_sucesso_prepara_os_dois_antes_de_promover_e_registra_versao():
@@ -129,6 +138,126 @@ def test_sucesso_prepara_os_dois_antes_de_promover_e_registra_versao():
     assert set(relatorio["publicacoes"]) == set(h.PROJETOS)
     assert relatorio["etapa"] == "concluida"
     assert "projeto" not in relatorio
+
+
+def test_publicacao_aguarda_alias_e_versao_sem_antecipar_sucesso(monkeypatch):
+    vercel = VercelFalso()
+    projeto = vercel.projeto("gamekeys-web")
+    esperas, verificacoes = [], []
+    monkeypatch.setattr(h, "TENTATIVAS_PROPAGACAO", 4)
+    monkeypatch.setattr(h.time, "sleep", esperas.append)
+
+    def alias_atrasado(_):
+        return "anterior-gamekeys-web" if len(esperas) < 2 else "novo-gamekeys-web"
+
+    vercel.alias_publico = alias_atrasado
+    h.aguardar_publicacao(
+        projeto,
+        "novo-gamekeys-web",
+        SHA,
+        vercel,
+        lambda url, sha: verificacoes.append((url, sha)),
+    )
+    assert esperas == [h.INTERVALO_PROPAGACAO] * 2
+    assert verificacoes == [("https://gamekeys-web.vercel.app", SHA)]
+
+
+def test_publicacao_repete_versao_divergente_ate_convergir(monkeypatch):
+    vercel = VercelFalso()
+    projeto = vercel.projeto("gamekeys-web")
+    vercel.aliases["gamekeys-web"] = "novo-gamekeys-web"
+    tentativas, esperas = [], []
+    monkeypatch.setattr(h, "TENTATIVAS_PROPAGACAO", 4)
+    monkeypatch.setattr(h.time, "sleep", esperas.append)
+
+    def verificar(*_):
+        tentativas.append(True)
+        if len(tentativas) < 3:
+            raise h.PublicacaoBloqueada(
+                "Versão divergente.",
+                {
+                    "projeto": "gamekeys-web",
+                    "caminho": "/versao.json",
+                    "http": 200,
+                    "motivo": "versao_divergente",
+                },
+            )
+
+    h.aguardar_publicacao(projeto, "novo-gamekeys-web", SHA, vercel, verificar)
+    assert len(tentativas) == 3
+    assert esperas == [h.INTERVALO_PROPAGACAO] * 2
+
+
+def test_publicacao_bloqueia_versao_divergente_apos_limite(monkeypatch):
+    vercel = VercelFalso()
+    projeto = vercel.projeto("gamekeys-web")
+    vercel.aliases["gamekeys-web"] = "novo-gamekeys-web"
+    esperas = []
+    monkeypatch.setattr(h, "TENTATIVAS_PROPAGACAO", 3)
+    monkeypatch.setattr(h.time, "sleep", esperas.append)
+
+    def verificar(*_):
+        raise h.PublicacaoBloqueada(
+            "Versão divergente.",
+            {
+                "projeto": "gamekeys-web",
+                "caminho": "/versao.json",
+                "http": 200,
+                "motivo": "versao_divergente",
+            },
+        )
+
+    with pytest.raises(h.PublicacaoBloqueada) as erro:
+        h.aguardar_publicacao(projeto, "novo-gamekeys-web", SHA, vercel, verificar)
+    assert erro.value.diagnostico["tentativas"] == 3
+    assert erro.value.diagnostico["motivo"] == "versao_divergente"
+    assert len(esperas) == 2
+
+
+def test_restauracao_aceita_mas_alias_nao_retorna_nao_confirma(monkeypatch):
+    monkeypatch.setattr(h.shutil, "which", lambda _: "vercel")
+    monkeypatch.setattr(h.time, "sleep", lambda *_: None)
+    vercel = h.Vercel("token-ficticio")
+    projeto = {"name": "gamekeys-web", "id": "projeto"}
+    chamadas = []
+
+    def api(caminho, metodo="GET"):
+        chamadas.append((metodo, caminho))
+        return {}
+
+    monkeypatch.setattr(vercel, "api", api)
+    monkeypatch.setattr(vercel, "alias_publico", lambda _: "novo-gamekeys-web")
+    with pytest.raises(h.PublicacaoBloqueada, match="não confirmada"):
+        vercel.restaurar(projeto, "anterior-gamekeys-web")
+    assert chamadas == [("POST", "/v1/projects/projeto/rollback/anterior-gamekeys-web")]
+
+
+def test_deployment_preparado_exige_estado_ready_sem_depender_de_project_id(monkeypatch):
+    monkeypatch.setattr(h.shutil, "which", lambda _: "vercel")
+    vercel = h.Vercel("token-ficticio")
+    projeto = {"name": "gamekeys-web", "id": "projeto"}
+    resposta = {"id": "dpl_pronto", "readyState": "READY"}
+    monkeypatch.setattr(vercel, "api", lambda *_: resposta)
+    assert vercel.identificar_deployment(projeto, "https://build.vercel.app") == "dpl_pronto"
+    resposta["readyState"] = "BUILDING"
+    with pytest.raises(h.PublicacaoBloqueada, match="Build preparado"):
+        vercel.identificar_deployment(projeto, "https://build.vercel.app")
+
+
+def test_alias_publico_recusa_outro_projeto(monkeypatch):
+    monkeypatch.setattr(h.shutil, "which", lambda _: "vercel")
+    vercel = h.Vercel("token-ficticio")
+    monkeypatch.setattr(
+        vercel,
+        "api",
+        lambda *_: {
+            "alias": "gamekeys-web.vercel.app",
+            "deploymentId": "dpl_pronto",
+            "projectId": "outro-projeto",
+        },
+    )
+    with pytest.raises(h.PublicacaoBloqueada, match="Alias público"):
+        vercel.alias_publico({"name": "gamekeys-web", "id": "projeto"})
 
 
 @pytest.mark.parametrize("falha", ["build", "versao"])

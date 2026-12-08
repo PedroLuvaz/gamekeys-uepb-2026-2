@@ -26,6 +26,8 @@ REPOSITORIO = "PedroLuvaz/gamekeys-uepb-2026-2"
 ESCOPO = "pedro-andrades-projects-abe06b11"
 RAIZ = Path(__file__).resolve().parents[2]
 PROJETOS = ("gamekeys-api", "gamekeys-web")
+TENTATIVAS_PROPAGACAO = 12
+INTERVALO_PROPAGACAO = 5
 
 
 class PublicacaoBloqueada(RuntimeError):
@@ -152,6 +154,38 @@ class Vercel:
 
     def projeto(self, nome):
         return self.api("/v9/projects/" + nome)
+
+    def alias_publico(self, projeto):
+        """Confere o deployment apontado pelo domínio, não só o alvo do projeto."""
+        nome = projeto.get("name")
+        if nome not in PROJETOS:
+            raise PublicacaoBloqueada("Projeto de homologação não permitido.")
+        dados = self.api(
+            "/v4/aliases/" + nome + ".vercel.app?" + urlencode({"projectId": projeto["id"]})
+        )
+        deployment_id = dados.get("deploymentId")
+        if (
+            dados.get("alias") != nome + ".vercel.app"
+            or dados.get("projectId") != projeto["id"]
+            or not isinstance(deployment_id, str)
+            or not re.fullmatch(r"[a-zA-Z0-9_-]+", deployment_id)
+        ):
+            raise PublicacaoBloqueada("Alias público não corresponde ao projeto esperado.")
+        return deployment_id
+
+    def identificar_deployment(self, projeto, url):
+        if not re.fullmatch(r"https://[a-zA-Z0-9-]+\.vercel\.app", url):
+            raise PublicacaoBloqueada("Endereço do build preparado não permitido.")
+        dados = self.api("/v13/deployments/" + url.removeprefix("https://"))
+        deployment_id = dados.get("id")
+        if (
+            (dados.get("projectId") is not None and dados["projectId"] != projeto["id"])
+            or dados.get("readyState") != "READY"
+            or not isinstance(deployment_id, str)
+            or not re.fullmatch(r"[a-zA-Z0-9_-]+", deployment_id)
+        ):
+            raise PublicacaoBloqueada("Build preparado não corresponde ao projeto esperado.")
+        return deployment_id
 
     def ambiente(self, projeto):
         # O CLI não precisa receber credenciais do banco nem do GitHub.
@@ -304,8 +338,7 @@ class Vercel:
     def restaurar(self, projeto, deployment_id):
         self.api(f"/v1/projects/{projeto['id']}/rollback/{deployment_id}", "POST")
         for _ in range(30):
-            atual = self.projeto(projeto["name"])
-            if atual.get("targets", {}).get("production", {}).get("id") == deployment_id:
+            if self.alias_publico(projeto) == deployment_id:
                 return
             time.sleep(2)
         raise PublicacaoBloqueada(
@@ -362,6 +395,34 @@ def verificar_http(url: str, sha: str):
             ) from None
 
 
+def aguardar_publicacao(projeto, deployment_id, sha, vercel, verificar_publico):
+    """Espera o alias e a resposta pública convergirem, com prazo definido."""
+    ultimo_diagnostico = None
+    for tentativa in range(1, TENTATIVAS_PROPAGACAO + 1):
+        if vercel.alias_publico(projeto) == deployment_id:
+            try:
+                verificar_publico("https://" + projeto["name"] + ".vercel.app", sha)
+                return
+            except PublicacaoBloqueada as erro:
+                if (
+                    erro.diagnostico is None
+                    or erro.diagnostico.get("motivo") != "versao_divergente"
+                ):
+                    raise
+                ultimo_diagnostico = erro.diagnostico
+        else:
+            ultimo_diagnostico = {
+                "projeto": projeto["name"],
+                "motivo": "alias_divergente",
+            }
+        if tentativa < TENTATIVAS_PROPAGACAO:
+            time.sleep(INTERVALO_PROPAGACAO)
+    raise PublicacaoBloqueada(
+        "O domínio público não apontou para a versão aprovada no prazo.",
+        {**ultimo_diagnostico, "tentativas": TENTATIVAS_PROPAGACAO},
+    )
+
+
 def publicar(sha, github, vercel, verificar_banco, verificar_publico, relatorio):
     registrar_etapa(relatorio, "conferir_migracoes")
     relatorio["migracoes"] = verificar_banco()
@@ -369,7 +430,7 @@ def publicar(sha, github, vercel, verificar_banco, verificar_publico, relatorio)
     for nome in PROJETOS:
         registrar_etapa(relatorio, "conferir_projeto", nome)
         projeto = vercel.projeto(nome)
-        anterior = projeto.get("targets", {}).get("production", {}).get("id")
+        anterior = vercel.alias_publico(projeto)
         if not anterior:
             raise PublicacaoBloqueada("Projeto sem versão anterior disponível para restauração.")
         anteriores[nome] = (projeto, anterior)
@@ -385,7 +446,7 @@ def publicar(sha, github, vercel, verificar_banco, verificar_publico, relatorio)
             saude = vercel.consultar(projeto, url, "/saude/banco")
             if saude.get("status") != "ok" or saude.get("banco") != "gamekeys":
                 raise PublicacaoBloqueada("O build preparado não alcança o banco de homologação.")
-        preparados[nome] = url
+        preparados[nome] = (url, vercel.identificar_deployment(projeto, url))
     # Nada é promovido se a main ou o registro de migrações mudou durante os builds.
     registrar_etapa(relatorio, "reconferir_main_e_migracoes")
     confirmar_main(github, sha)
@@ -395,10 +456,12 @@ def publicar(sha, github, vercel, verificar_banco, verificar_publico, relatorio)
         for nome in PROJETOS:
             registrar_etapa(relatorio, "promover", nome)
             tentados.append(nome)
-            vercel.promover(anteriores[nome][0], preparados[nome])
+            vercel.promover(anteriores[nome][0], preparados[nome][0])
         for nome in PROJETOS:
             registrar_etapa(relatorio, "verificar_publicacao", nome)
-            verificar_publico("https://" + nome + ".vercel.app", sha)
+            aguardar_publicacao(
+                anteriores[nome][0], preparados[nome][1], sha, vercel, verificar_publico
+            )
     except Exception as erro:
         # Somente diagnósticos construídos por este módulo são copiados; nunca
         # incluir a mensagem de exceções inesperadas ou a saída bruta do CLI.
@@ -418,7 +481,7 @@ def publicar(sha, github, vercel, verificar_banco, verificar_publico, relatorio)
             "Publicação recusada; versões anteriores restauradas.", diagnostico
         ) from None
     relatorio["publicacoes"] = {
-        nome: {"url": "https://" + nome + ".vercel.app", "build": preparados[nome]}
+        nome: {"url": "https://" + nome + ".vercel.app", "build": preparados[nome][0]}
         for nome in PROJETOS
     }
     registrar_etapa(relatorio, "concluida")
