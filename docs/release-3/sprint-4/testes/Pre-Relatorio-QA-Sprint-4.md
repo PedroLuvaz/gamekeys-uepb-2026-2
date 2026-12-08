@@ -2,7 +2,7 @@
 
 ## GameKeys \| Release 3 \| Sprint 4 (01 a 10/12/2026) \| QA: Pedro Lucas Vaz de Andrade \| Estrutura preparada em 28/11/2026
 
-Situação: **em preenchimento. Corte original em 03/12/2026 (manhã), complementado em 03/12 à tarde e no fim do dia, em 05/12 (tarde e noite), em 06/12 no ponto de controle de 07/12 e em 08/12.** O que ainda não foi medido segue como "a medir". Só preencher com evidência conferida (data, commit, ambiente, link). Na Review de 10/12 este arquivo passa a ser o Relatório de QA da Sprint 4. Plano de referência: [Plano de Qualidade e Testes R3](../../Plano-de-Qualidade-e-Testes-Release-3.md). Card: GK-155 / GK-188.
+Situação: **em preenchimento. Corte original em 03/12/2026 (manhã), complementado em 03/12 à tarde e no fim do dia, em 05/12 (tarde e noite), em 06/12, no ponto de controle de 07/12 e em 08/12.** O que ainda não foi medido segue como "a medir". Só preencher com evidência conferida (data, commit, ambiente, link). Na Review de 10/12 este arquivo passa a ser o Relatório de QA da Sprint 4. Plano de referência: [Plano de Qualidade e Testes R3](../../Plano-de-Qualidade-e-Testes-Release-3.md). Card: GK-155 / GK-188.
 
 ## 1\. Identificação da versão testada
 
@@ -17,7 +17,7 @@ Situação: **em preenchimento. Corte original em 03/12/2026 (manhã), complemen
 
 ## 2\. Resultado por história
 
-A conferência item a item da DoD de cada história está em [DoD da Sprint 4](DoD-Sprint-4-QA.md) (corte de 07/12).
+A conferência item a item da DoD de cada história está em [DoD da Sprint 4](DoD-Sprint-4-QA.md) (corte de 07/12; GK-18 e GK-20 em 08/12).
 
 | Chave | Casos | Aprovados / executados | Validou | PR e revisão | CI | Homologação | Aceite PO | Situação |
 |---|---|---|---|---|---|---|---|---|
