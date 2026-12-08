@@ -179,7 +179,15 @@ function Card({ jogo, pagina }: { jogo: Jogo; pagina: number }) {
   );
 }
 
-function Paginacao({ pagina, total }: { pagina: number; total: number }) {
+function Paginacao({
+  pagina,
+  total,
+  filtros = "",
+}: {
+  pagina: number;
+  total: number;
+  filtros?: string;
+}) {
   if (total <= 1) return null;
   const paginas = Array.from(
     new Set([1, pagina - 1, pagina, pagina + 1, total]),
@@ -194,7 +202,7 @@ function Paginacao({ pagina, total }: { pagina: number; total: number }) {
     >
       {pagina > 1 ? (
         <Link
-          href={`/?pagina=${pagina - 1}`}
+          href={`/?pagina=${pagina - 1}${filtros}`}
           className="pagina-direcao"
           data-cy="pagina-anterior"
         >
@@ -212,7 +220,7 @@ function Paginacao({ pagina, total }: { pagina: number; total: number }) {
               <span className="reticencias">…</span>
             )}
             <Link
-              href={`/?pagina=${n}`}
+              href={`/?pagina=${n}${filtros}`}
               className={`numero-pagina${n === pagina ? " atual" : ""}`}
               aria-label={`Página ${n}`}
               aria-current={n === pagina ? "page" : undefined}
@@ -224,7 +232,7 @@ function Paginacao({ pagina, total }: { pagina: number; total: number }) {
       </div>
       {pagina < total ? (
         <Link
-          href={`/?pagina=${pagina + 1}`}
+          href={`/?pagina=${pagina + 1}${filtros}`}
           className="pagina-direcao"
           data-cy="proxima-pagina"
         >
@@ -239,10 +247,50 @@ function Paginacao({ pagina, total }: { pagina: number; total: number }) {
   );
 }
 
-function Catalogo({ pagina }: { pagina: number }) {
-  const { estado, tentarNovamente } = useConsulta<PaginaDeJogos>(
-    `/jogos?pagina=${pagina}`,
+type CampoFiltro =
+  "busca" | "genero" | "plataforma" | "preco_min" | "preco_max";
+const camposFiltro: CampoFiltro[] = [
+  "busca",
+  "genero",
+  "plataforma",
+  "preco_min",
+  "preco_max",
+];
+
+function Catalogo({ pagina, filtros }: { pagina: number; filtros: string }) {
+  const valores = new URLSearchParams(filtros);
+  const [rascunho, setRascunho] = useState<Record<CampoFiltro, string>>(
+    () =>
+      Object.fromEntries(
+        camposFiltro.map((campo) => [campo, valores.get(campo) ?? ""]),
+      ) as Record<CampoFiltro, string>,
   );
+  useEffect(() => {
+    setRascunho(
+      Object.fromEntries(
+        camposFiltro.map((campo) => [campo, valores.get(campo) ?? ""]),
+      ) as Record<CampoFiltro, string>,
+    );
+  }, [filtros]);
+  const { estado: opcoes } = useConsulta<{
+    generos: string[];
+    plataformas: string[];
+  }>("/jogos/filtros");
+  const { estado, tentarNovamente } = useConsulta<PaginaDeJogos>(
+    `/jogos?pagina=${pagina}${filtros}`,
+  );
+  function aplicarFiltros(evento: FormEvent<HTMLFormElement>) {
+    evento.preventDefault();
+    const parametros = new URLSearchParams();
+    for (const campo of camposFiltro) {
+      const valor = rascunho[campo].trim();
+      if (valor) parametros.set(campo, valor);
+    }
+    irPara(parametros.size ? `/?${parametros}` : "/");
+  }
+  function alterar(campo: CampoFiltro, valor: string) {
+    setRascunho((anterior) => ({ ...anterior, [campo]: valor }));
+  }
   useEffect(() => {
     document.title = `Catálogo${pagina > 1 ? ` · Página ${pagina}` : ""} | GameKeys`;
   }, [pagina]);
@@ -299,6 +347,82 @@ function Catalogo({ pagina }: { pagina: number }) {
             )}
           </p>
         </div>
+        <form
+          className="filtros-catalogo"
+          onSubmit={aplicarFiltros}
+          data-cy="filtros-catalogo"
+        >
+          <label>
+            Buscar por título
+            <input
+              type="search"
+              value={rascunho.busca}
+              onChange={(e) => alterar("busca", e.target.value)}
+              maxLength={150}
+              placeholder="Nome do jogo"
+            />
+          </label>
+          <label>
+            Gênero
+            <select
+              value={rascunho.genero}
+              onChange={(e) => alterar("genero", e.target.value)}
+            >
+              <option value="">Todos</option>
+              {opcoes.status === "pronto" &&
+                opcoes.dados.generos.map((genero) => (
+                  <option key={genero} value={genero}>
+                    {genero}
+                  </option>
+                ))}
+            </select>
+          </label>
+          <label>
+            Plataforma
+            <select
+              value={rascunho.plataforma}
+              onChange={(e) => alterar("plataforma", e.target.value)}
+            >
+              <option value="">Todas</option>
+              {opcoes.status === "pronto" &&
+                opcoes.dados.plataformas.map((plataforma) => (
+                  <option key={plataforma} value={plataforma}>
+                    {plataforma}
+                  </option>
+                ))}
+            </select>
+          </label>
+          <label>
+            Preço mínimo
+            <input
+              type="number"
+              min="0"
+              max="99999999.99"
+              step="0.01"
+              value={rascunho.preco_min}
+              onChange={(e) => alterar("preco_min", e.target.value)}
+            />
+          </label>
+          <label>
+            Preço máximo
+            <input
+              type="number"
+              min="0"
+              max="99999999.99"
+              step="0.01"
+              value={rascunho.preco_max}
+              onChange={(e) => alterar("preco_max", e.target.value)}
+            />
+          </label>
+          <div className="filtros-acoes">
+            <button className="botao" type="submit">
+              Aplicar filtros
+            </button>
+            <Link href="/" className="botao-secundario">
+              Limpar filtros
+            </Link>
+          </div>
+        </form>
         {estado.status === "carregando" ? (
           <div
             className="grade-jogos"
@@ -319,18 +443,25 @@ function Catalogo({ pagina }: { pagina: number }) {
         ) : estado.dados.itens.length === 0 ? (
           <EstadoDaTela
             titulo={
-              estado.dados.total === 0
-                ? "Novas aventuras estão chegando"
-                : "Esta página não tem jogos"
+              estado.dados.total === 0 && filtros
+                ? "Nenhum jogo encontrado"
+                : estado.dados.total === 0
+                  ? "Novas aventuras estão chegando"
+                  : "Esta página não tem jogos"
             }
           >
             <p>
-              {estado.dados.total === 0
-                ? "Não há jogos disponíveis no catálogo neste momento. Volte em breve."
-                : "Volte à primeira página para continuar explorando o catálogo."}
+              {estado.dados.total === 0 && filtros
+                ? "Tente ajustar a busca ou os filtros para encontrar outros jogos."
+                : estado.dados.total === 0
+                  ? "Não há jogos disponíveis no catálogo neste momento. Volte em breve."
+                  : "Volte à primeira página para continuar explorando o catálogo."}
             </p>
             {estado.dados.total > 0 && (
-              <Link className="botao" href="/">
+              <Link
+                className="botao"
+                href={filtros ? `/?${filtros.slice(1)}` : "/"}
+              >
                 Voltar ao catálogo →
               </Link>
             )}
@@ -354,7 +485,11 @@ function Catalogo({ pagina }: { pagina: number }) {
                 </strong>{" "}
                 de {estado.dados.total} jogos
               </p>
-              <Paginacao pagina={pagina} total={estado.dados.total_paginas} />
+              <Paginacao
+                pagina={pagina}
+                total={estado.dados.total_paginas}
+                filtros={filtros}
+              />
             </div>
           </>
         )}
@@ -1142,7 +1277,16 @@ export default function App() {
               aoExpirar={expirarSessao}
             />
           ) : ehCatalogo ? (
-            <Catalogo pagina={paginaValida(url.searchParams.get("pagina"))} />
+            <Catalogo
+              pagina={paginaValida(url.searchParams.get("pagina"))}
+              filtros={[...url.searchParams.entries()]
+                .filter(([chave]) => chave !== "pagina")
+                .map(
+                  ([chave, valor]) =>
+                    `&${encodeURIComponent(chave)}=${encodeURIComponent(valor)}`,
+                )
+                .join("")}
+            />
           ) : (
             <EstadoDaTela titulo="Página não encontrada">
               <p>Continue explorando os jogos do GameKeys.</p>
