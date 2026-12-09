@@ -59,3 +59,25 @@ Fonte: [Retrospectiva da Sprint 3, seção 3](https://docs.google.com/document/d
 As propostas ficam preparadas para deliberação e acompanhamento. O resultado será
 levado à Retrospectiva da Sprint 4, prevista para 10/12. Não se antecipa a realização
 da cerimônia nem se atribui decisão sem confirmação.
+
+## Acompanhamento de 09/12/2026
+
+Wagner confirmou que a Review e a Retrospectiva ocorreram em 09/12 às 7h
+(Fortaleza), com a presença dos três integrantes. A equipe concordou com os
+resultados e as ações da pauta. O planejamento continua com disponibilidade
+flexível (R01), e os oito aceites de produto estão registrados no Jira (R05).
+
+- **R08.** O CI e as verificações posteriores de interface no Edge cobriram a
+  indisponibilidade local do Cypress. Wagner segue acompanhando o risco.
+- **R10.** A integração de histórico e biblioteca entrou pelos PRs #87 e #82.
+  A conciliação das migrações permitiu publicar a versão `222456d6`.
+  [Homologação 48153550318](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/actions/runs/48153550318)
+- **I-S4-01.** Aberto desde 03/12. Em 09/12, o Drive voltou a recusar a escrita
+  no Registro central com erro 403. Wagner mantém o encaminhamento ao
+  proprietário para obter acesso e publicar o adendo. A referência de
+  acompanhamento é a [GK-181](https://pedrolucas0721.atlassian.net/browse/GK-181).
+- **GK-189.** A dificuldade no pagamento Android segue para acompanhamento no
+  refinamento. [GK-189](https://pedrolucas0721.atlassian.net/browse/GK-189)
+
+As três ações listadas no corte de 03/12 foram confirmadas e constam na
+[Ata da Retrospectiva](https://docs.google.com/document/d/1Ta9MnN6QKAApfRMMHa7BCLmUwliqkNRF6SvET61Ja4E/edit).
