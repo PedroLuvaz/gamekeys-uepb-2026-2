@@ -147,11 +147,11 @@ com API, site e proxy no mesmo commit `7572ce5`. O fechamento do relatório em
 
 ### Release 3
 
-Os [documentos da Release 3 e da Sprint 4](docs/release-3/README.md) seguem as seções e tabelas usadas na Release 2. O [índice](docs/release-3/INDICE-DOCUMENTOS.json) relaciona cada documento ao responsável, ao card do Jira, à cópia no Drive e ao estado do preenchimento. Situação do QA no corte de 06/12/2026:
+Os [documentos da Release 3 e da Sprint 4](docs/release-3/README.md) seguem as seções e tabelas usadas na Release 2. O [índice](docs/release-3/INDICE-DOCUMENTOS.json) relaciona cada documento ao responsável, ao card do Jira, à cópia no Drive e ao estado do preenchimento. Resultado documentado da Sprint 4 em 10/12/2026:
 
-- [Plano de Qualidade e Testes R3](docs/release-3/Plano-de-Qualidade-e-Testes-Release-3.md), versão 0.4, e [pré-relatório de QA da Sprint 4](docs/release-3/sprint-4/testes/Pre-Relatorio-QA-Sprint-4.md), com 19 de 34 casos aprovados e os bloqueios explicados.
-- Registros de execução: [03/12](docs/release-3/sprint-4/testes/REGISTRO-QA-2026-12-03.md), [05/12](docs/release-3/sprint-4/testes/REGISTRO-QA-2026-12-05.md) (driver GK-70 na `main`: 4/4 recusas 404 e 0 vazamentos) e [06/12](docs/release-3/sprint-4/testes/REGISTRO-QA-2026-12-06.md) (mensagens das telas novas).
-- [Relatório do Pipeline R3](docs/release-3/Relatorio-do-Pipeline-R3.md): CI da `main` verde. A homologação aguarda a migração `0008` no banco.
+- 14 de 14 cards e 32 de 32 pontos concluídos. A Review de 09/12 registrou 27/32 pontos; os cinco pontos de gestão foram concluídos na mesma manhã. [Quadro da Sprint 4](https://pedrolucas0721.atlassian.net/jira/software/projects/GK/boards/34/backlog).
+- [Plano de Qualidade e Testes R3](docs/release-3/Plano-de-Qualidade-e-Testes-Release-3.docx) e [consolidação de QA](docs/release-3/sprint-4/testes/Pre-Relatorio-QA-Sprint-4.docx): 34/34 casos aprovados, smoke independente 25/25 em `ad76e77` e 4/5 sessões de usabilidade na meta.
+- [Relatório do Pipeline R3](docs/release-3/Relatorio-do-Pipeline-R3.md): CI e homologação aprovaram a `main` em `245b1333` em 09/12. As falhas anteriores de migração estão identificadas no histórico.
 
 - [Pasta da Release 3 no Drive](https://drive.google.com/drive/folders/1oHkpLxIkcZD1gFPe6j438dS8p6hzlz0B): Plano da Release, Release Notes, relatórios de Métricas e Pipeline, Plano de Qualidade e Testes e planilha de Acompanhamento QA.
 - [Sprint 4 no Drive](https://drive.google.com/drive/folders/1CTLFXpnKXIkTyiJthcUiALhgTT-f4YZD): atas da Planning, Review e Retrospectiva, Acompanhamento e Resultados e Roteiro da Review.
