@@ -1,5 +1,11 @@
 # Plano de Qualidade e Testes — Release 3
 
+## Resultados da Sprint 4
+
+A [matriz de QA](https://docs.google.com/spreadsheets/d/14KzBixl4VSOzBkbSITEfVc2ihrQ2HK34rmzvcPPHFSg/edit) registra 34/34 casos aprovados. O smoke funcional em `ad76e77` passou em 25/25 verificações e quatro de cinco sessões de usabilidade ficaram na meta. A GK-189 segue no backlog. A cobertura e as demais métricas devem ser lidas com o recorte indicado. A cópia [em Word](Plano-de-Qualidade-e-Testes-Release-3.docx) preserva a estrutura e a paginação do Drive.
+
+## Histórico dos cortes
+
 ## GameKeys \| Release 3 \| Sprint 4 (recorte desta versão) e Sprint 5 \| QA: Pedro Lucas Vaz de Andrade \| Versão 0.6 — 08/12/2026
 
 Situação: **em execução. A Sprint 4 começou em 01/12/2026 e o último corte é de 08/12/2026.** Os resultados parciais estão na seção 7 e no pré-relatório. Resultados, aceites do PO e marcações da DoD só entram com evidência (data, commit, ambiente, link). Resultados da R2 aparecem apenas como linha de base e não contam como entrega da R3. A versão oficial deste plano é o documento do Drive [GameKeys - Plano de Qualidade e Testes da Release 3](https://docs.google.com/document/d/1mDdxtrJHCuWBl0R0OGmVV3VwQGZiLs9ScUxhb2EYeUE/edit); esta cópia segue as mesmas nove seções do modelo. Card: [GK-155](https://pedrolucas0721.atlassian.net/browse/GK-155) (subtarefas GK-187 e GK-188).
