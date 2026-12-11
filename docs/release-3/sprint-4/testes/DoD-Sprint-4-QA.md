@@ -116,7 +116,7 @@ Atualizado em 08/12. As cinco sessões foram feitas na homologação `ad76e77`: 
 
 ### Cards de gestão (GK-150 a GK-155)
 
-A DoD desses cards é documental e quem acompanha é o SM. O QA confere só a GK-155 (própria) no fechamento: plano, matriz, pré-relatório e planilha atualizados, com evidência no repositório e no Drive.
+A DoD desses cards é documental e quem acompanha é o SM. O QA confere só a GK-155 (própria) no fechamento: plano, matriz, relatório de QA (antes pré-relatório) e planilha atualizados, com evidência no repositório e no Drive.
 
 ## O que falta para fechar, por responsável
 
@@ -126,8 +126,10 @@ A DoD desses cards é documental e quem acompanha é o SM. O QA confere só a GK
 | Rodrigo (PO) | Feito: aceites formais individuais de GK-17, GK-18, GK-19, GK-20, GK-23, GK-49 e GK-70; GK-75 já aceita, com ressalva | Oito entregas concluídas no Jira; 24 SP aceitos |
 | Wagner | Feito: revisão das evidências da GK-163, registrada na GK-70 em 08/12 | Driver GK-70 comprovado |
 | Pedro (QA) | Feito: QA-R3-030 e demais cenários, 34/34; smoke de homologação 25/25; [PR #95](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/pull/95) mesclado | Evidências de QA publicadas |
-| Equipe / cerimônias | Realizar Sprint Review e Retrospectiva e registrar suas decisões | Fechamento da Sprint 4 ainda pendente |
-| Responsáveis pelo fechamento | Concluir registros administrativos dos cards de gestão e da Release 3, conforme seus próprios critérios | A planilha DoD registra 14 critérios da Sprint 4 e 3 da Release 3 como Sim; isso não equivale ao fechamento integral |
-| Responsável pela triagem | Investigar a dificuldade de pagamento mobile da S3 na [GK-189](https://pedrolucas0721.atlassian.net/browse/GK-189) | Acompanhamento do achado de usabilidade |
+| Equipe / cerimônias | Feito: Review e Retrospectiva em 09/12 ([Ata da Review](../Ata-Review-Sprint-4.docx) e [Ata da Retrospectiva](../Ata-Retrospectiva-Sprint-4.docx)) | Sprint 4 encerrada no Jira em 10/12, às 21h23, com 14/14 cards e 32/32 SP |
+| Responsáveis pelo fechamento | Feito na Sprint 4: GK-150 a GK-155 concluídos no Jira. A Release 3 continua na Sprint 5 | A planilha DoD registra 14 critérios da Sprint 4 e 3 da Release 3 como Sim. O fechamento da Release 3 fica para o fim da Sprint 5 |
+| Responsável pela triagem | Investigar a dificuldade de pagamento mobile da S3 na [GK-189](https://pedrolucas0721.atlassian.net/browse/GK-189) (Bug de prioridade média, no backlog) | Sprint 5 |
+
+**Fechamento (11/12/2026):** a conferência do QA na GK-155 está completa. O plano está na v0.7, a matriz tem 34/34, a planilha foi atualizada e o pré-relatório virou o [Relatório de QA da Sprint 4](Pre-Relatorio-QA-Sprint-4.md), com o parecer na seção 7. A versão final é `main` `245b133`, com o mesmo código de produto do `ad76e77`, e tem CI e homologação verdes.
 
 **Rastreabilidade documental:** a observação do corte anterior sobre incorporar aos textos Gherkin da GK-18 e da GK-20 as decisões de 07/12 (Q-09) permanece registrada. O aceite formal de 08/12 foi dado sobre os critérios e as evidências auditadas; não se apagou o histórico dessa divergência de descrição.
