@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import CadastroDeChaves from "./CadastroDeChaves";
 import { consultarAdministracao, ErroDaApi } from "./api";
 import type { ClienteCadastrado, SessaoLocal } from "./api";
 
@@ -95,11 +96,14 @@ export default function Administracao({
           </button>
         </div>
       ) : (
-        <div className="estado-tela" data-cy="administracao-autorizada">
-          <span className="sobretitulo pequeno">ACESSO AUTORIZADO</span>
-          <h2>Olá, {estado.usuario.nome}</h2>
-          <p>Você está na área administrativa do GameKeys.</p>
-        </div>
+        <>
+          <div className="estado-tela" data-cy="administracao-autorizada">
+            <span className="sobretitulo pequeno">ACESSO AUTORIZADO</span>
+            <h2>Olá, {estado.usuario.nome}</h2>
+            <p>Você está na área administrativa do GameKeys.</p>
+          </div>
+          <CadastroDeChaves sessao={sessao} aoExpirar={aoExpirar} />
+        </>
       )}
     </section>
   );
