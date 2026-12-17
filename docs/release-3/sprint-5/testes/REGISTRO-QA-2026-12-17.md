@@ -51,6 +51,16 @@ Nenhuma delas bloqueia os critérios de aceite da GK-21 e da GK-50.
 - **GK-202 (GK-50):** matriz 401, 403 e sucesso executada nas 5 rotas novas e na rota do lote, com perda de acesso imediata ao rebaixar ou desativar. Falta repetir na `main` integrada e conferir na homologação, no smoke final (QA-R3-052).
 - **GK-200 (GK-21):** cenários 1 e 2 aprovados na API. Pela entrega da subtarefa, falta a execução **em homologação**, depois do merge, e na interface, quando a GK-199 tiver PR.
 
+## 6\. Pré-checagem da rastreabilidade Jira–GitHub (QA-R3-053)
+
+A execução oficial do QA-R3-053 é em 19/12. Esta é uma pré-checagem de 17/12, às 9h20:
+
+- **Campo "Desenvolvimento":** está vazio (`{}`) nos 13 cards da Sprint 5. Isso inclui GK-21, GK-50, GK-22 e GK-51, que têm PR aberto com a chave no nome do branch (`feature/GK-21-GK-50-...` e `feature/GK-51-GK-22-...`).
+- **Busca JQL:** consultas por `development[pullrequests]`, `development[commits]` e `development[branches]` são recusadas pelo Jira.
+- **Leitura do QA:** a integração ainda não está ativa no Jira. A configuração é da [GK-197](https://pedrolucas0721.atlassian.net/browse/GK-197), do Rodrigo, e o QA repete a checagem quando ela for concluída.
+
+Também foi encontrado um comentário de 16/12 na [GK-51](https://pedrolucas0721.atlassian.net/browse/GK-51), feito na conta do Pedro, sobre outra implementação local da história: branch `feature/GK-51-cadastro-chaves-lote-tudo-ou-nada`, commit `4ec3ca3`, sem PR. Esse branch não existe no GitHub. A implementação em revisão continua sendo a do PR #104. A decisão fica com a equipe, e a nota está na [conferência da DoD](DoD-Sprint-5-QA.md).
+
 ## Indicadores parciais (17/12)
 
 - **Q-08:** 8 de 20 casos da Sprint 5 executados pelo QA (QA-R3-035 a 041 e 050). Os casos 035 a 041 serão repetidos na versão integrada.
