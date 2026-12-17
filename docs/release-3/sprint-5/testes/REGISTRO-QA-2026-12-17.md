@@ -61,6 +61,32 @@ A execução oficial do QA-R3-053 é em 19/12. Esta é uma pré-checagem de 17/1
 
 Também foi encontrado um comentário de 16/12 na [GK-51](https://pedrolucas0721.atlassian.net/browse/GK-51), feito na conta do Pedro, sobre outra implementação local da história: branch `feature/GK-51-cadastro-chaves-lote-tudo-ou-nada`, commit `4ec3ca3`, sem PR. Esse branch não existe no GitHub. A implementação em revisão continua sendo a do PR #104. A decisão fica com a equipe, e a nota está na [conferência da DoD](DoD-Sprint-5-QA.md).
 
+## 7\. Roteiro de conferência da GK-208 (driver GK-74)
+
+O [protocolo da GK-74](https://docs.google.com/document/d/1B996g5vDRLbsYpT43BOx8P3Rt90QYOFNH1TP_t4kifM/edit) pede que o Pedro (GK-208) repita e confira, de forma independente, o ambiente, as contagens, o tempo e a linha da medição do Rodrigo (GK-207). Para isso, o QA preparou o roteiro [qa/qa_gk74_conferencia.py](qa/qa_gk74_conferencia.py).
+
+**O que o roteiro faz:**
+
+- roda os casos A a E do protocolo por HTTP, medindo do pedido à resposta;
+- confere no banco as chaves e o estoque antes e depois, inclusive dos outros jogos;
+- usa conta, jogo e códigos sintéticos próprios, e apaga tudo no fim;
+- no caso D, cria um gatilho temporário que falha na linha 300 e o remove em seguida.
+
+**Ensaio do roteiro:** foi feito em 17/12 na integração local dos PRs #104 e #106 (`76021ed`), com PostgreSQL local isolado e as migrações 0001 a 0009. Os 7 de 7 casos passaram:
+
+| Caso | HTTP | Tempo | Inseridas |
+|---|---|---|---|
+| A, controle válido (500) | 201 | 0,046 s | 500 |
+| B, chave existente na linha 250 | 409 | 0,009 s | 0 (linha 250 na mensagem) |
+| C, repetida no lote (linha 400) | 409 | 0,007 s | 0 |
+| D, falha na linha 300 | 503 | 0,009 s | 0 |
+| D2, reenvio sem a falha | 201 | 0,032 s | 500 |
+| E1 e E2, repetição de B e C | 409 | — | 0, outros jogos inalterados |
+
+Evidência: [GK-208-ensaio-do-roteiro-2026-12-17.json](GK-208-ensaio-do-roteiro-2026-12-17.json). A limpeza foi conferida: 0 resíduos.
+
+**Isto não é a medição do driver nem a validação independente da GK-51.** O código medido é do próprio Pedro, e o ensaio só comprova que o roteiro funciona. A medição oficial é do Rodrigo (GK-207), na versão integrada. A GK-208 roda este roteiro no mesmo commit e no mesmo tipo de ambiente da medição e compara os números. O roteiro nunca deve ser rodado na homologação nem em produção.
+
 ## Indicadores parciais (17/12)
 
 - **Q-08:** 8 de 20 casos da Sprint 5 executados pelo QA (QA-R3-035 a 041 e 050). Os casos 035 a 041 serão repetidos na versão integrada.
