@@ -63,19 +63,25 @@ def main():
         "api": api,
         "versao_api": http(api, "GET", "/saude/versao")[1],
         "commit_local": subprocess.run(
-            ["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True
+            ["git", "rev-parse", "--short", "HEAD"],
+            check=False,
+            capture_output=True,
+            text=True,
         ).stdout.strip(),
         "metodo_de_tempo": "time.perf_counter em volta da chamada HTTP (ponta a ponta no cliente)",
         "casos": {},
     }
 
     with psycopg.connect(opcoes.db, autocommit=True) as banco:
+
         def um(consulta, *parametros):
             return banco.execute(consulta, parametros).fetchone()[0]
 
         resultado["migracoes"] = [
             linha[0]
-            for linha in banco.execute("select nome from public.migracoes_aplicadas order by nome")
+            for linha in banco.execute(
+                "select nome from public.migracoes_aplicadas order by nome"
+            )
         ]
 
         # Conta administradora de teste.
@@ -85,12 +91,22 @@ def main():
             api,
             "POST",
             "/clientes",
-            {"nome": "QA GK-74", "email": email, "data_nascimento": "1990-01-01", "senha": senha},
+            {
+                "nome": "QA GK-74",
+                "email": email,
+                "data_nascimento": "1990-01-01",
+                "senha": senha,
+            },
         )
         assert status == 201, ("cadastro", status)
         usuario_id = um("select id from core.usuarios where email = %s", email)
-        banco.execute("update core.usuarios set perfil = 'administrador' where id = %s", (usuario_id,))
-        status, sessao, _ = http(api, "POST", "/auth/login", {"email": email, "senha": senha})
+        banco.execute(
+            "update core.usuarios set perfil = 'administrador' where id = %s",
+            (usuario_id,),
+        )
+        status, sessao, _ = http(
+            api, "POST", "/auth/login", {"email": email, "senha": senha}
+        )
         assert status == 200, ("login", status)
         token = sessao["access_token"]
 
@@ -105,10 +121,14 @@ def main():
         )
 
         def chaves_do_jogo():
-            return um("select count(*) from catalogo.chaves where jogo_id = %s", jogo_id)
+            return um(
+                "select count(*) from catalogo.chaves where jogo_id = %s", jogo_id
+            )
 
         def estoque():
-            return um("select chaves_disponiveis from catalogo.jogos where id = %s", jogo_id)
+            return um(
+                "select chaves_disponiveis from catalogo.jogos where id = %s", jogo_id
+            )
 
         def outros_jogos():
             return um(
@@ -138,7 +158,9 @@ def main():
                 "estoque_antes_depois": [antes[1], depois[1]],
                 "inseridas": depois[0] - antes[0],
                 "outros_jogos_inalterados": antes[2] == depois[2],
-                "problemas": corpo.get("problemas") if isinstance(corpo, dict) else None,
+                "problemas": corpo.get("problemas")
+                if isinstance(corpo, dict)
+                else None,
                 "mensagem": corpo.get("detail") if isinstance(corpo, dict) else None,
             }
             resultado["casos"][caso] = registro
@@ -150,7 +172,8 @@ def main():
             a["aprovado"] = (
                 a["status_http"] == 201
                 and a["inseridas"] == TAMANHO
-                and a["estoque_antes_depois"][1] - a["estoque_antes_depois"][0] == TAMANHO
+                and a["estoque_antes_depois"][1] - a["estoque_antes_depois"][0]
+                == TAMANHO
                 and a["duracao_s"] <= META_SEGUNDOS
             )
 
@@ -210,14 +233,18 @@ def main():
             e2 = enviar("E2_repete_C", resultado_linhas_c(codigos), 409)
             for e in (e1, e2):
                 e["aprovado"] = (
-                    e["status_http"] == 409 and e["inseridas"] == 0 and e["outros_jogos_inalterados"]
+                    e["status_http"] == 409
+                    and e["inseridas"] == 0
+                    and e["outros_jogos_inalterados"]
                 )
         finally:
             banco.execute("delete from catalogo.chaves where jogo_id = %s", (jogo_id,))
             banco.execute("delete from catalogo.jogos where id = %s", (jogo_id,))
             banco.execute("delete from core.usuarios where id = %s", (usuario_id,))
 
-    resultado["todos_aprovados"] = all(c.get("aprovado") for c in resultado["casos"].values())
+    resultado["todos_aprovados"] = all(
+        c.get("aprovado") for c in resultado["casos"].values()
+    )
     with open(opcoes.saida, "w", encoding="utf-8") as arquivo:
         json.dump(resultado, arquivo, ensure_ascii=False, indent=2)
     for nome, caso in resultado["casos"].items():
