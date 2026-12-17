@@ -26,6 +26,7 @@ from app.rotas import (
     carrinho,
     catalogo,
     clientes,
+    jogos_administrativos,
     pedidos,
     reservas,
     saude,
@@ -67,6 +68,7 @@ def criar_app(config: Configuracoes | None = None) -> FastAPI:
     app.include_router(clientes.router)
     app.include_router(autenticacao.router)
     app.include_router(administracao.router)
+    app.include_router(jogos_administrativos.router)
     app.include_router(carrinho.router)
     app.include_router(reservas.router)
     app.include_router(pedidos.router)
