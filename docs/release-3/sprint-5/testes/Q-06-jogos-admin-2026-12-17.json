@@ -1,0 +1,62 @@
+{
+  "site": "http://127.0.0.1:5175",
+  "data": "2026-12-18T01:04:05.331Z",
+  "casos": [
+    {
+      "cenario": "listagem sem conexão; 'Tentar novamente' recarrega",
+      "mensagem": "Não foi possível conectar ao servidor. Tente novamente. | Tentar novamente",
+      "aprovado": true,
+      "recarregou": true
+    },
+    {
+      "cenario": "listagem com 503 da API",
+      "mensagem": "Administração de jogos indisponível. Tente novamente. | Tentar novamente",
+      "aprovado": true
+    },
+    {
+      "cenario": "categorias sem conexão; 'Tentar novamente' abre o formulário",
+      "mensagem": "Não foi possível conectar ao servidor. Tente novamente.",
+      "aprovado": true,
+      "recarregou": true
+    },
+    {
+      "cenario": "cadastro sem conexão",
+      "mensagem": "Não foi possível conectar ao servidor. Tente novamente.",
+      "aprovado": true,
+      "camposPreservados": true,
+      "ok": true
+    },
+    {
+      "cenario": "cadastro com 503 da API",
+      "mensagem": "Administração de jogos indisponível. Tente novamente.",
+      "aprovado": true,
+      "camposPreservados": true,
+      "ok": true
+    },
+    {
+      "cenario": "cadastro com 422 da API (formato do FastAPI)",
+      "mensagem": "Revise os dados informados.",
+      "aprovado": true,
+      "camposPreservados": true,
+      "ok": true
+    },
+    {
+      "cenario": "desativação com 503 da API (jogo segue ativo)",
+      "mensagem": "Administração de jogos indisponível. Tente novamente.",
+      "aprovado": true
+    },
+    {
+      "cenario": "perfil rebaixado ao salvar (403)",
+      "mensagem": "Acesso restrito | Esta área é exclusiva de administradores. | Voltar à minha conta",
+      "aprovado": true
+    },
+    {
+      "cenario": "sessão vencida ao salvar (401)",
+      "mensagem": "Sua sessão expirou. Entre novamente para continuar.",
+      "aprovado": true,
+      "url": "/login?expirada=1&retorno=%2Fadministracao"
+    }
+  ],
+  "aprovados": 9,
+  "total": 9
+}

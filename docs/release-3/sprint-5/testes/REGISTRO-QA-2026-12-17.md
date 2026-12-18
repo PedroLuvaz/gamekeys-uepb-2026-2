@@ -111,6 +111,24 @@ Evidência: [GK-199-tela-2026-12-17.json](GK-199-tela-2026-12-17.json). As captu
 
 **Situação da GK-200:** cenários 1 e 2 aprovados na API (`main`) e na tela (PR #108, local). Faltam o merge do #108 e a conferência dos fluxos de administrador na homologação.
 
+## 9\. Q-06: mensagens da tela de administração de jogos com a API falhando (22h)
+
+As falhas foram simuladas no navegador, interceptando as chamadas da tela. O banco não foi alterado. Ambiente: o mesmo da seção 8 (PR #108 integrado à `main`, local). Roteiro: [qa/qa_q06_jogos_admin.cjs](qa/qa_q06_jogos_admin.cjs). **9 de 9 aprovadas:** todas as mensagens estão em português, sem texto técnico, e dizem o que fazer.
+
+| Situação | Mensagem na tela | Comportamento |
+|---|---|---|
+| Listagem sem conexão | "Não foi possível conectar ao servidor. Tente novamente." | "Tentar novamente" recarrega a lista |
+| Listagem com o banco fora (503) | "Administração de jogos indisponível. Tente novamente." | Botão para tentar de novo |
+| Categorias sem conexão ao abrir o formulário | "Não foi possível conectar ao servidor. Tente novamente." | "Tentar novamente" abre o formulário |
+| Cadastro sem conexão | "Não foi possível conectar ao servidor. Tente novamente." | Campos preenchidos são mantidos |
+| Cadastro com 503 | "Administração de jogos indisponível. Tente novamente." | Campos mantidos |
+| Cadastro com 422 da API | "Revise os dados informados." | Campos mantidos. A mensagem não diz o campo (ver O-1) |
+| Desativação com 503 | "Administração de jogos indisponível. Tente novamente." | O jogo segue ativo |
+| Perfil rebaixado ao salvar (403) | "Esta área é exclusiva de administradores." | Tela de acesso restrito |
+| Sessão vencida ao salvar (401) | "Sua sessão expirou. Entre novamente para continuar." | Volta ao login com retorno para `/administracao` |
+
+Evidência: [Q-06-jogos-admin-2026-12-17.json](Q-06-jogos-admin-2026-12-17.json). Junto com a O-4, a Q-06 da tela de jogos fica atendida, com duas ressalvas de baixa severidade: a mensagem genérica para erro de campo vindo da API e a mensagem do navegador com o formulário vazio. A tela do lote (GK-22) é do Pedro e a conferência dela é do Wagner (GK-204).
+
 ## Indicadores parciais (17/12)
 
 - **Q-08:** 8 de 20 casos da Sprint 5 executados pelo QA (QA-R3-035 a 041 e 050). Os casos 035 a 041 foram repetidos na `main` `fa040e3` à noite (7/7), e a tela do 035 ao 038 foi validada no PR #108.
