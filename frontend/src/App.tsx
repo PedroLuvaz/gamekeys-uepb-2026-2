@@ -801,6 +801,29 @@ function Cadastro() {
   );
 }
 
+/** Vídeo de motion design da marca, sem som, na coluna de apresentação do login. */
+function VideoMotion() {
+  // Quem pede menos movimento vê o primeiro quadro e decide se quer assistir.
+  const reduzirMovimento =
+    typeof window !== "undefined" &&
+    window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  return (
+    <video
+      className="video-motion"
+      src="/motion/gamekeys-motion.mp4"
+      poster="/motion/gamekeys-motion.webp"
+      muted
+      loop
+      playsInline
+      preload="metadata"
+      autoPlay={!reduzirMovimento}
+      controls={reduzirMovimento}
+      aria-label="Apresentação animada da GameKeys: catálogo, chave única e compra em poucos passos"
+      data-cy="video-motion"
+    />
+  );
+}
+
 type EstadoLogin =
   | { tipo: "inicial" }
   | { tipo: "enviando" }
@@ -848,6 +871,7 @@ function Login({ aoEntrar }: { aoEntrar: (sessao: SessaoLocal) => void }) {
           Continue sua próxima <em>aventura.</em>
         </h1>
         <p>Entre com sua conta para acessar sua área protegida.</p>
+        <VideoMotion />
         <Link href="/" className="voltar-catalogo-acesso">
           ← Continuar explorando o catálogo
         </Link>
