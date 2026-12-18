@@ -19,6 +19,9 @@ export default function Administracao({
 }) {
   const [estado, setEstado] = useState<Estado>({ tipo: "carregando" });
   const [tentativa, setTentativa] = useState(0);
+  // Lote e gestão de jogos dividem a tela: um avisa o outro quando estoque ou catálogo mudam.
+  const [versaoDoEstoque, setVersaoDoEstoque] = useState(0);
+  const [versaoDoCatalogo, setVersaoDoCatalogo] = useState(0);
   useEffect(() => {
     document.title = "Administração | GameKeys";
   }, []);
@@ -103,7 +106,12 @@ export default function Administracao({
             <h2>Olá, {estado.usuario.nome}</h2>
             <p>Você está na área administrativa do GameKeys.</p>
           </div>
-          <CadastroDeChaves sessao={sessao} aoExpirar={aoExpirar} />
+          <CadastroDeChaves
+            sessao={sessao}
+            aoExpirar={aoExpirar}
+            atualizacaoDoCatalogo={versaoDoCatalogo}
+            aoCadastrar={() => setVersaoDoEstoque((n) => n + 1)}
+          />
         </>
       )}
       {estado.tipo === "pronto" && (
@@ -111,6 +119,8 @@ export default function Administracao({
           token={sessao.token}
           aoExpirar={aoExpirar}
           aoNegar={() => setEstado({ tipo: "negado" })}
+          atualizacaoDoEstoque={versaoDoEstoque}
+          aoAlterarCatalogo={() => setVersaoDoCatalogo((n) => n + 1)}
         />
       )}
     </section>

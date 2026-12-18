@@ -26,9 +26,15 @@ const PROBLEMAS_VISIVEIS = 20;
 export default function CadastroDeChaves({
   sessao,
   aoExpirar,
+  atualizacaoDoCatalogo = 0,
+  aoCadastrar,
 }: {
   sessao: SessaoLocal;
   aoExpirar: () => void;
+  /** Muda quando a gestão de jogos altera o catálogo, para recarregar a lista de jogos. */
+  atualizacaoDoCatalogo?: number;
+  /** Avisa a tela que o estoque mudou, para a listagem de jogos se atualizar. */
+  aoCadastrar?: () => void;
 }) {
   const [jogos, setJogos] = useState<Jogos>({ tipo: "carregando" });
   const [tentativa, setTentativa] = useState(0);
@@ -55,7 +61,7 @@ export default function CadastroDeChaves({
         });
       });
     return () => controle.abort();
-  }, [tentativa]);
+  }, [tentativa, atualizacaoDoCatalogo]);
 
   const quantidade = useMemo(
     () => codigos.split(/\r?\n/).filter((linha) => linha.trim() !== "").length,
@@ -98,6 +104,7 @@ export default function CadastroDeChaves({
         jogo: nome,
       });
       setCodigos("");
+      aoCadastrar?.();
     } catch (erro) {
       if (erro instanceof ErroDaApi && erro.status === 401) {
         aoExpirar();
