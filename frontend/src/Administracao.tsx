@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import CadastroDeChaves from "./CadastroDeChaves";
 import { consultarAdministracao, ErroDaApi } from "./api";
 import type { ClienteCadastrado, SessaoLocal } from "./api";
+import GestaoDeJogos from "./GestaoDeJogos";
 
 type Estado =
   | { tipo: "carregando" }
@@ -52,7 +53,7 @@ export default function Administracao({
 
   return (
     <section
-      className="carrinho-pagina"
+      className="carrinho-pagina administracao-pagina"
       aria-labelledby="administracao-titulo"
       aria-busy={estado.tipo === "carregando"}
     >
@@ -104,6 +105,13 @@ export default function Administracao({
           </div>
           <CadastroDeChaves sessao={sessao} aoExpirar={aoExpirar} />
         </>
+      )}
+      {estado.tipo === "pronto" && (
+        <GestaoDeJogos
+          token={sessao.token}
+          aoExpirar={aoExpirar}
+          aoNegar={() => setEstado({ tipo: "negado" })}
+        />
       )}
     </section>
   );
