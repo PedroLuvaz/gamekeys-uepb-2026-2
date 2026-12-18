@@ -1,0 +1,173 @@
+{
+  "site": "http://127.0.0.1:5175",
+  "data": "2026-12-18T00:32:59.631Z",
+  "casos": {
+    "035": [
+      {
+        "verificacao": "listagem administrativa carrega com estoque e situação",
+        "aprovado": true,
+        "detalhe": {
+          "linhas": 20,
+          "primeira": "AAA QA Pedido 287524 |  | PC · R$ 39,90 |  | Ativo | 2 chaves | Editar | Desativar"
+        }
+      },
+      {
+        "verificacao": "cadastro pela tela: mensagem e linha nova",
+        "aprovado": true,
+        "detalhe": "AAA QA Tela 287524 |  | PC · R$ 59,90 |  | Ativo | 0 chaves | Editar | Desativar"
+      },
+      {
+        "verificacao": "aparece no catálogo público com preço, plataforma e classificação",
+        "aprovado": true,
+        "detalhe": {
+          "id": 27,
+          "slug": "aaa-qa-tela-287524",
+          "nome": "AAA QA Tela 287524",
+          "capa_url": null,
+          "preco": "59.90",
+          "disponibilidade": "Esgotado",
+          "descricao": "Jogo cadastrado pelo QA na tela da GK-199.",
+          "genero": "Aventura",
+          "plataforma": "PC",
+          "classificacao": "14"
+        }
+      },
+      {
+        "verificacao": "página pública do jogo abre",
+        "aprovado": true,
+        "detalhe": {
+          "url": "/jogos/27"
+        }
+      },
+      {
+        "verificacao": "celular 360 px: listagem e formulário sem rolagem horizontal",
+        "aprovado": true
+      }
+    ],
+    "036": [
+      {
+        "verificacao": "vazio: envio barrado sem chamar a API (validação nativa do navegador)",
+        "aprovado": true,
+        "detalhe": {
+          "post_na_api": 0,
+          "foco": "nome",
+          "mensagem": "do navegador (no Chromium de teste: \"Please fill out this field.\")",
+          "observacao": "O-4: o formulário não usa noValidate, então a mensagem própria \"Preencha os campos obrigatórios.\" não aparece e o texto depende do idioma do navegador"
+        }
+      },
+      {
+        "verificacao": "slug inválido",
+        "aprovado": true,
+        "detalhe": "Use letras minúsculas sem acento, números e hífens no endereço do jogo."
+      },
+      {
+        "verificacao": "preço negativo",
+        "aprovado": true,
+        "detalhe": "Informe um preço válido, com até duas casas decimais."
+      },
+      {
+        "verificacao": "preço com 3 casas",
+        "aprovado": true,
+        "detalhe": "Informe um preço válido, com até duas casas decimais."
+      },
+      {
+        "verificacao": "capa sem http",
+        "aprovado": true,
+        "detalhe": "Informe um endereço de capa que comece com http:// ou https://."
+      },
+      {
+        "verificacao": "nome limitado a 150 caracteres no campo (O-1 não aparece na tela)",
+        "aprovado": true,
+        "detalhe": {
+          "maxlength": "150"
+        }
+      },
+      {
+        "verificacao": "slug repetido (409): mensagem e campos mantidos",
+        "aprovado": true,
+        "detalhe": {
+          "alerta": "Já existe um jogo com esse slug.",
+          "nomeMantido": "AAA QA Tela 287524"
+        }
+      },
+      {
+        "verificacao": "nada gravado pelos envios inválidos",
+        "aprovado": true,
+        "detalhe": {
+          "encontrados": 0
+        }
+      }
+    ],
+    "037": [
+      {
+        "verificacao": "edição de preço refletida na listagem e no catálogo",
+        "aprovado": true,
+        "detalhe": {
+          "precoCarregado": "59,90",
+          "linhaEditada": "AAA QA Tela 287524 |  | PC · R$ 79,90 |  | Ativo | 0 chaves | Editar | Desativar",
+          "precoPublico": "79.90"
+        }
+      }
+    ],
+    "038": [
+      {
+        "verificacao": "cancelar a confirmação não desativa",
+        "aprovado": true,
+        "detalhe": {
+          "painel": "Desativar jogo |  | O jogo AAA QA Pedido 287524 sairá do catálogo público. Os pedidos e as chaves serão preservados. |  | Confirmar desativação | Cancelar"
+        }
+      },
+      {
+        "verificacao": "fica Inativo na administração, sem botão de desativar, e sai do catálogo (404)",
+        "aprovado": true,
+        "detalhe": {
+          "textoInativa": "AAA QA Pedido 287524 |  | PC · R$ 39,90 |  | Inativo | 2 chaves | Editar",
+          "publico": 404
+        }
+      },
+      {
+        "verificacao": "biblioteca do comprador mantém a chave do jogo desativado",
+        "aprovado": true,
+        "detalhe": {
+          "chave": "visível"
+        }
+      },
+      {
+        "verificacao": "pedido do comprador continua com o jogo",
+        "aprovado": true
+      }
+    ],
+    "040": [
+      {
+        "verificacao": "cliente vê acesso negado na tela",
+        "aprovado": true,
+        "detalhe": "Acesso restrito |  | Esta área é exclusiva de administradores. |  | Voltar à minha conta"
+      }
+    ],
+    "039": [
+      {
+        "verificacao": "token adulterado leva de volta ao login",
+        "aprovado": true,
+        "detalhe": {
+          "url": "/login?expirada=1&retorno=%2Fadministracao"
+        }
+      }
+    ],
+    "geral": [
+      {
+        "verificacao": "sem erros de JavaScript na página",
+        "aprovado": true,
+        "detalhe": []
+      }
+    ]
+  },
+  "aprovados": 21,
+  "total": 21,
+  "ambiente": {
+    "codigo": "PR #108 4cc075c integrado localmente à main fa040e3 (2025f8f)",
+    "api": "uvicorn local",
+    "banco": "PostgreSQL 16 local isolado, migrações 0001-0009 e carga de demonstração",
+    "site": "Vite local",
+    "navegador": "Chromium (Playwright) 1366x900 e 360x800"
+  }
+}
