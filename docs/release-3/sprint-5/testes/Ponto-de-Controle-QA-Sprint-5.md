@@ -54,7 +54,7 @@ O cronograma do [Plano de QA da Sprint 5](Plano-QA-Sprint-5.md), seção 8, marc
 | O-3: o carrinho não avisa antes que um jogo foi desativado | Baixa | A reserva recusa com mensagem clara | PO decide |
 | O-4: formulário de jogo sem `noValidate` (mensagem do navegador quando vazio) | Baixa | Na tela | Wagner |
 
-Nenhuma observação bloqueia os critérios de aceite. A O-1 e a O-4 podem virar cards de Bug se a equipe preferir acompanhar pelo Jira.
+Nenhuma observação bloqueia os critérios de aceite. **Decisão de 18/12:** a O-1 e a O-4 ficam como observações, sem card de Bug. Se forem corrigidas até 22/12, entram como resolvidas. Se não, entram no relatório final como melhoria para a próxima release.
 
 ## 5\. Riscos
 
@@ -75,7 +75,7 @@ Nenhuma observação bloqueia os critérios de aceite. A O-1 e a O-4 podem virar
 | Medir a GK-74 (GK-207) depois do #104 na `main` | Rodrigo | O QA confere em seguida com o roteiro pronto (GK-208) |
 | Ativar a integração Jira–GitHub (GK-197) | Rodrigo | Caso 053. Hoje o campo "Desenvolvimento" está vazio |
 | Ajustar a GK-189 | Rodrigo | Caso 051 e risco RQ-05 |
-| Decidir sobre o comentário de 16/12 na GK-51 (outra implementação local) | Equipe | O card saiu de "Em revisão", mas a implementação em revisão é a do #104 |
+| ~~Decidir sobre o comentário de 16/12 na GK-51~~ | Pedro | **Resolvido em 18/12:** a GK-51 voltou para "Em revisão" com o PR #104 |
 | Revisar os PRs abertos (#101 a #105 e #107) | Equipe | Q-11 e fechamento da Sprint 4 |
 
 ## 7\. Próximos passos do QA
