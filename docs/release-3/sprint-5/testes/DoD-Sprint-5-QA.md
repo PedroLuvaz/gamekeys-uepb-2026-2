@@ -10,14 +10,14 @@ O QA confere cada item da DoD das entregas de produto e drivers da Sprint 5, com
 
 Legenda: **OK** comprovado; **PARCIAL** comprovado fora da versão integrada; **FALTA** não atendido no corte; **N/A** não se aplica.
 
-**Versão de aceite:** ainda não existe. A `main` está em `245b133` desde 09/12, e nenhum PR da Sprint 5 foi mesclado até 17/12 (9h).
+**Versão de aceite:** ainda não definida. A `main` está em `8a0f516` desde 17/12 às 22h09 (#106 e #108 mesclados), com CI e homologação verdes.
 
-## Resumo (17/12)
+## Resumo (17/12, 22h20)
 
 | Chave | Pts | Jira (17/12) | PR revisado e integrado | Critérios validados | Testes | CI | Homologação | Documentação | Aceite PO | DoD da entrega |
 |---|---|---|---|---|---|---|---|---|---|---|
-| [GK-21 Jogos](https://pedrolucas0721.atlassian.net/browse/GK-21) | 5 | Em andamento | PARCIAL: [#106](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/pull/106) aprovado pelo Pedro em 17/12, não mesclado | PARCIAL: QA-R3-035 a 038 na API, 4/4. Falta a interface (GK-199) | OK no PR | OK no PR ([run 49919051761](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/actions/runs/49919051761)) | FALTA | OK no PR (contrato GK-21/GK-50) | FALTA | Não atendida |
-| [GK-50 Rotas admin](https://pedrolucas0721.atlassian.net/browse/GK-50) | 2 | Em andamento | PARCIAL: mesmo #106 | PARCIAL: QA-R3-039 a 041, 3/3, no PR e integrado ao #104 | OK no PR | OK no PR | FALTA | OK no PR | FALTA | Não atendida |
+| [GK-21 Jogos](https://pedrolucas0721.atlassian.net/browse/GK-21) | 5 | Em andamento | OK: [#106](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/pull/106) e [#108](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/pull/108) aprovados pelo Pedro e mesclados (`8a0f516`) | PARCIAL: QA-R3-035 a 038 aprovados na API e na tela. Faltam os fluxos de administrador na homologação | OK (423/423 local; Cypress no CI) | OK ([run 50198677184](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/actions/runs/50198677184)) | PARCIAL: `8a0f516` publicada; só leitura conferida | OK (contrato GK-21/GK-50) | FALTA | Não atendida (faltam homologação do administrador e aceite) |
+| [GK-50 Rotas admin](https://pedrolucas0721.atlassian.net/browse/GK-50) | 2 | Em andamento | OK: [#106](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/pull/106) aprovado e mesclado | OK: QA-R3-039 a 041 na `main` (3/3) | OK | OK | PARCIAL: 401 conferido em `8a0f516`; faltam o 403 do cliente e o administrador | OK | FALTA | Não atendida (falta aceite) |
 | [GK-22 Interface do lote](https://pedrolucas0721.atlassian.net/browse/GK-22) | 3 | Em revisão | FALTA: [#104](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/pull/104) sem revisão | FALTA: validação do Wagner (GK-204) | OK no PR (Cypress 5/5) | OK no PR ([run 49701780195](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/actions/runs/49701780195)) | FALTA | OK no PR (contrato GK-22/GK-51, README) | FALTA | Não atendida |
 | [GK-51 Lote atômico](https://pedrolucas0721.atlassian.net/browse/GK-51) | 3 | Em andamento (ver nota) | FALTA: mesmo #104 | FALTA: validação do Wagner (GK-206) | OK no PR (17 testes novos, 428/428) | OK no PR | FALTA | OK no PR | FALTA | Não atendida |
 | [GK-74 Driver do lote](https://pedrolucas0721.atlassian.net/browse/GK-74) | 3 | Em andamento | N/A (medição) | FALTA: medição do Rodrigo (GK-207) e revisão do Pedro (GK-208) | N/A | N/A | FALTA | FALTA (protocolo sem resultado) | FALTA | Não atendida |

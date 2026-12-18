@@ -129,9 +129,32 @@ As falhas foram simuladas no navegador, interceptando as chamadas da tela. O ban
 
 Evidência: [Q-06-jogos-admin-2026-12-17.json](Q-06-jogos-admin-2026-12-17.json). Junto com a O-4, a Q-06 da tela de jogos fica atendida, com duas ressalvas de baixa severidade: a mensagem genérica para erro de campo vindo da API e a mensagem do navegador com o formulário vazio. A tela do lote (GK-22) é do Pedro e a conferência dela é do Wagner (GK-204).
 
+## 10\. PR #108 na `main` e pré-regressão (22h20)
+
+**Merge:** às 22h09, o Wagner mesclou o PR #108 (aprovado pelo QA às 21h41). A `main` passou a `8a0f516`, com [CI verde](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/actions/runs/50198677184) (backend, frontend com Cypress e imagens Docker) e [homologação publicada](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/actions/runs/50199053545).
+
+**Mesma árvore:** `git diff 2025f8f 8a0f516 -- backend frontend` volta vazio. Por isso, as 21/21 verificações da tela (seção 8) e as 9/9 da Q-06 (seção 9), feitas na integração local, valem para a `main`.
+
+**Pré-regressão (prévia do QA-R3-054) em `8a0f516`, local:**
+
+- Ruff sem erros, formatação ok.
+- 423 de 423 no backend. Isso inclui os protocolos GK-70 (isolamento), GK-129 (100×20), GK-128 (duplicidade), GK-110 (concorrência), o inventário GK-49 e os 7 casos do QA.
+- Build do frontend ok.
+- O Cypress não roda neste ambiente: o job "frontend" do CI da `main` passou.
+- Os relatórios do CI não puderam ser baixados daqui (rede bloqueada), então as contagens do CI não estão neste registro.
+
+**Homologação em `8a0f516` (só leitura):**
+
+- `/saude/versao` e `versao.json` estão no mesmo commit, e o banco responde.
+- `/administracao`, `/administracao/jogos` e `/administracao/categorias` sem token: 401.
+- O catálogo público tem 23 jogos ativos.
+- Na tela, o visitante que abre `/administracao` vai para `/login?retorno=%2Fadministracao`. O catálogo carrega sem rolagem horizontal.
+
+**Ainda falta na homologação:** os fluxos de administrador (cadastrar, editar e desativar) e o 403 do cliente. Isso depende de uma conta de administrador de teste.
+
 ## Indicadores parciais (17/12)
 
 - **Q-08:** 8 de 20 casos da Sprint 5 executados pelo QA (QA-R3-035 a 041 e 050). Os casos 035 a 041 foram repetidos na `main` `fa040e3` à noite (7/7), e a tela do 035 ao 038 foi validada no PR #108.
 - **Q-02:** as 5 rotas novas da GK-21 e GK-50 estão no inventário GK-49 do PR #106, e a do lote está no PR #104. Nenhuma está na `main` ainda.
 - **Q-07:** 0 bugs críticos ou altos. A O-1 é de baixa severidade.
-- **Q-11 e Q-12:** 1 de 1. O PR #106 foi mesclado às 9h57, com aprovação do QA, e a CI da `main` `fa040e3` passou.
+- **Q-11 e Q-12:** 2 de 2. Os PRs #106 (9h57) e #108 (22h09) foram mesclados com aprovação do QA, e a CI da `main` passou em `fa040e3` e em `8a0f516`.
