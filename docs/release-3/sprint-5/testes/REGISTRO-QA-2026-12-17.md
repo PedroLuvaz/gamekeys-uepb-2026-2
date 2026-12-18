@@ -152,6 +152,16 @@ Evidência: [Q-06-jogos-admin-2026-12-17.json](Q-06-jogos-admin-2026-12-17.json)
 
 **Ainda falta na homologação:** os fluxos de administrador (cadastrar, editar e desativar) e o 403 do cliente. Isso depende de uma conta de administrador de teste.
 
+## 11\. Roteiro do smoke final QA-R3-052 pronto (23h59)
+
+O roteiro [qa/qa_r3_052_smoke.py](qa/qa_r3_052_smoke.py) é o smoke da homologação para 21/12. Ele parte do smoke da Sprint 4 (QA-R3-033), com o mesmo cuidado no ambiente compartilhado: contas descartáveis, 1 cancelamento e 1 compra paga do jogo mais barato. O que ele acrescenta:
+
+- **Rotas de administração da Sprint 5:** 401 sem token e 403 para cliente. Com cliente, só leituras.
+- **Com `ADMIN_EMAIL` e `ADMIN_SENHA`:** o fluxo da GK-21 num jogo próprio do QA, que é cadastrado, editado, protegido contra o cliente e desativado no fim.
+- **Lote:** se a rota já estiver publicada, um lote de 3 chaves sintéticas no jogo de teste e a recusa de uma repetida.
+
+**Ensaio local**, com o branch do #104 (`5180eba`, que contém a `main` `8a0f516`), PostgreSQL isolado e conta de administrador local: **24 de 24**. Evidência: [QA-R3-052-ensaio-local-2026-12-17.json](QA-R3-052-ensaio-local-2026-12-17.json). O ensaio não é o caso 052. A execução oficial é na homologação, na versão final.
+
 ## Indicadores parciais (17/12)
 
 - **Q-08:** 8 de 20 casos da Sprint 5 executados pelo QA (QA-R3-035 a 041 e 050). Os casos 035 a 041 foram repetidos na `main` `fa040e3` à noite (7/7), e a tela do 035 ao 038 foi validada no PR #108.
