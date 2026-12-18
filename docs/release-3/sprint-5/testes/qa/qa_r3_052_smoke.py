@@ -7,18 +7,20 @@ Base: o smoke QA-R3-033 da Sprint 4, com o mesmo cuidado no ambiente compartilha
 - Com cliente, as rotas de administração da Sprint 5 só recebem leituras (GET): nada é gravado.
 
 Com ADMIN_EMAIL e ADMIN_SENHA (conta de administrador de teste fornecida pelo PO/DevOps), o
-roteiro também roda o fluxo da GK-21 num jogo próprio do QA: cadastrar, editar o preço e
-conferir no catálogo. Se a rota do lote (GK-22/GK-51) estiver publicada, cadastra 3 chaves
+roteiro roda o fluxo da GK-21 num jogo próprio do QA: cadastrar, editar o preço e
+conferir no catálogo. Com a rota do lote (GK-22/GK-51) publicada, cadastra 3 chaves
 sintéticas nesse jogo e confere a recusa de uma repetida. No fim, o jogo de teste é desativado.
 O jogo de teste fica inativo, com nome "QA Smoke S5 ...", e nenhum outro jogo é alterado.
 
 Uso:
     python qa_r3_052_smoke.py
-Variáveis opcionais: API, COMMIT_ESPERADO, ADMIN_EMAIL, ADMIN_SENHA e SAIDA.
+Variáveis obrigatórias: COMMIT_ESPERADO, ADMIN_EMAIL e ADMIN_SENHA.
+Variáveis opcionais: API e SAIDA.
 """
 
 import json
 import os
+import secrets
 import sys
 import uuid
 
@@ -27,10 +29,13 @@ import httpx
 API = os.environ.get("API", "https://gamekeys-api.vercel.app")
 COMMIT = os.environ.get("COMMIT_ESPERADO", "")
 ADMIN = (os.environ.get("ADMIN_EMAIL"), os.environ.get("ADMIN_SENHA"))
-SENHA = "SenhaForte#2026"
+SENHA = secrets.token_urlsafe(24)
 NEGADO = "Esta área é exclusiva de administradores."
 ROTA_DO_LOTE = "/administracao/jogos/{jogo_id}/chaves/lote"
 res = []
+
+if not COMMIT or not all(ADMIN):
+    sys.exit("Defina COMMIT_ESPERADO, ADMIN_EMAIL e ADMIN_SENHA antes do smoke.")
 
 
 def ok(nome, cond, det=""):
@@ -83,12 +88,12 @@ def disponivel(jogo):
 v = c.get("/saude/versao").json()
 ok(
     "Versão publicada (/saude/versao)",
-    "commit" in v and (not COMMIT or v["commit"] == COMMIT),
+    v.get("commit") == COMMIT,
     v.get("commit", ""),
 )
 b = c.get("/saude/banco")
 ok(
-    "Banco de homologação responde (/saude/banco)",
+    "Banco da API responde (/saude/banco)",
     b.status_code == 200 and b.json().get("status") == "ok",
     b.json().get("banco", ""),
 )
@@ -96,9 +101,11 @@ rotas = set(c.get("/openapi.json").json()["paths"])
 tem_lote = ROTA_DO_LOTE in rotas
 ok(
     "Rotas da Sprint 5 publicadas (jogos e categorias de administração)",
-    {"/administracao/jogos", "/administracao/categorias"} <= rotas,
+    {"/administracao/jogos", "/administracao/categorias", ROTA_DO_LOTE} <= rotas,
     "lote publicado" if tem_lote else "lote ainda não publicado",
 )
+if not all(item["ok"] for item in res):
+    sys.exit("Pré-condições do smoke não atendidas; nenhum dado de teste foi criado.")
 
 # 2. Catálogo (regressão da Sprint 4).
 cat = c.get("/jogos").json()
