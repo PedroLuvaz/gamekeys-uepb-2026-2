@@ -1,5 +1,11 @@
 # Relatório do Pipeline R3
 
+## Consolidação da Sprint 4
+
+O [CI da main](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/actions/runs/48306405451) e a [homologação](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/actions/runs/48306998721) aprovaram `245b1333` em 09/12, após o PR #100. A homologação de `222456d6` pertence ao corte de produto de 08/12. O smoke independente de 25/25 foi executado em `ad76e77`. O [relatório do Drive](https://docs.google.com/document/d/13KxG-uAs2i4-YQUP_LTSt563xYzDFdg1sOwfpxu6Uro/edit) reúne as execuções e as evidências.
+
+## Histórico dos cortes
+
 ## Projeto GameKeys · Gerência de Projeto · UEPB · 2026.2
 
 Equipe na Release 3: Wagner Tiburcio da Silva Junior (Scrum Master), Rodrigo Almeida Gomes (PO e DevOps) e Pedro Lucas Vaz de Andrade (QA).

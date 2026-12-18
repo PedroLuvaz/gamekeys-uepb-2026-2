@@ -12,7 +12,7 @@
       "path": "docs/release-3/Plano-da-Release-3.docx",
       "driveUrl": "https://docs.google.com/document/d/1UIElHLsm6CaOhSQMNL3ZmI_nx5MZmNiZEdSxKgUqCdA/edit?usp=drivesdk",
       "sourceTemplateId": "1TBzpeiyrZG81ur2l_uoBKzavjskJAV71tsItetSN9JM",
-      "state": "modelo para preenchimento"
+      "state": "consolidado em 10/12; Sprint 5 em refinamento"
     },
     {
       "ref": "metrics",
@@ -22,7 +22,7 @@
       "path": "docs/release-3/Relatorio-de-Metricas-R3.docx",
       "driveUrl": "https://docs.google.com/document/d/1Pvz3QL33Nh5OqpxwA-Qte-b-u_0nWsn2vCcnTabvQ5M/edit?usp=drivesdk",
       "sourceTemplateId": "1IyVjX6vxpduGJTnIEaqRWyqQ4TeakPdtwjvTaTtG8oQ",
-      "state": "modelo para preenchimento"
+      "state": "consolidado em 10/12; 32/32 SP entregues na Sprint 4"
     },
     {
       "ref": "pipeline",
@@ -33,7 +33,7 @@
       "workingCopy": "docs/release-3/Relatorio-do-Pipeline-R3.md",
       "driveUrl": "https://docs.google.com/document/d/13KxG-uAs2i4-YQUP_LTSt563xYzDFdg1sOwfpxu6Uro/edit?usp=drivesdk",
       "sourceTemplateId": "1ytrAHueI3WjsGOLkoqxo27KSbnhg9-GlQYWEpLBQHkk",
-      "state": "preenchido no Drive (corte de 05/12/2026; Pedro assumiu em 05/12)"
+      "state": "consolidado em 10/12; CI e homologação de 09/12 registrados"
     },
     {
       "ref": "notes",
@@ -43,7 +43,7 @@
       "path": "docs/release-3/Release-Notes-R3.docx",
       "driveUrl": "https://docs.google.com/document/d/1xd4v3hmXJ2OCNQcrdhCmwT7RU27_6cxx6TQTsbkOBEY/edit?usp=drivesdk",
       "sourceTemplateId": "1UdJmrl6cJJKUHXRpbsmcUC_vVgT0bjTRhU-fs1Y4Oi8",
-      "state": "modelo para preenchimento"
+      "state": "recorte consolidado da Sprint 4; Release 3 em andamento"
     },
     {
       "ref": "qa",
@@ -53,7 +53,7 @@
       "path": "docs/release-3/Plano-de-Qualidade-e-Testes-Release-3.docx",
       "driveUrl": "https://docs.google.com/document/d/1mDdxtrJHCuWBl0R0OGmVV3VwQGZiLs9ScUxhb2EYeUE/edit?usp=drivesdk",
       "sourceTemplateId": "1IFobma41GfA1SwybH1yJDNPN8vf76YyoLbZQ1Cg2DC4",
-      "state": "preenchido no Drive (versão 0.4, corte de 05/12/2026)",
+      "state": "plano e evidências consolidados em 10/12; 34/34 na matriz",
       "workingCopy": "docs/release-3/Plano-de-Qualidade-e-Testes-Release-3.md"
     },
     {
@@ -64,7 +64,7 @@
       "path": "docs/release-3/sprint-4/Ata-Planning-Sprint-4.docx",
       "driveUrl": "https://docs.google.com/document/d/1vZ-HyL7qzG56UF7XCr4tA6-eM93trsfefqhOebwr5os/edit?usp=drivesdk",
       "sourceTemplateId": "138YLvywoY2VsDsh4ILc8HddrOjphJnpN5sYQk1F8xnQ",
-      "state": "modelo para preenchimento"
+      "state": "planejamento confirmado em 02/12; escopo de 32 SP"
     },
     {
       "ref": "results",
@@ -74,7 +74,7 @@
       "path": "docs/release-3/sprint-4/Acompanhamento-e-Resultados-Sprint-4.docx",
       "driveUrl": "https://docs.google.com/document/d/1dnJtUIsGdtrfEzQE59f_-gBvbER_oQbhG32hsmRUJ7w/edit?usp=drivesdk",
       "sourceTemplateId": "1whd2f6HFlZUfOG_1D6iozZtAJcmGTjUKn-_iZsxDC7I",
-      "state": "modelo para preenchimento"
+      "state": "preenchido no Drive; sincronização das correções no PR #101"
     },
     {
       "ref": "review",
@@ -84,7 +84,7 @@
       "path": "docs/release-3/sprint-4/Ata-Review-Sprint-4.docx",
       "driveUrl": "https://docs.google.com/document/d/1j5K4CcgdHeL0Xgp8rvVXoY77CSl5wf__Ncpmj5iIbVM/edit?usp=drivesdk",
       "sourceTemplateId": "1XMyS5UIxRc5ZUx4lp36kWLxwnIF3v-alP_lwutjP-4k",
-      "state": "modelo para preenchimento"
+      "state": "realizada em 09/12 às 7h; ata revisada em 10/12"
     },
     {
       "ref": "retro",
@@ -94,7 +94,7 @@
       "path": "docs/release-3/sprint-4/Ata-Retrospectiva-Sprint-4.docx",
       "driveUrl": "https://docs.google.com/document/d/1Ta9MnN6QKAApfRMMHa7BCLmUwliqkNRF6SvET61Ja4E/edit?usp=drivesdk",
       "sourceTemplateId": "1bb2QoZqK2gICaA3sgv0O6bkjFgrjSicQrlgVzDwDs8M",
-      "state": "modelo para preenchimento"
+      "state": "realizada em 09/12 às 7h; sincronização das correções no PR #101"
     },
     {
       "ref": "script",
@@ -104,7 +104,7 @@
       "path": "docs/release-3/sprint-4/Roteiro-Review-Sprint-4.docx",
       "driveUrl": "https://docs.google.com/document/d/1DT7ss9_fVprXL3v23BJZlK7h-BSvVQxbKojfJZ7ZrXY/edit?usp=drivesdk",
       "sourceTemplateId": "1avYpaniGPN7ELNlpHsxl4jVFfXBYvjzpd8WlsQKdNQc",
-      "state": "modelo para preenchimento"
+      "state": "roteiro revisado com referência à Review de 09/12"
     },
     {
       "ref": "qaSheet",
@@ -114,7 +114,7 @@
       "path": "docs/release-3/Acompanhamento-QA-R3.xlsx",
       "driveUrl": "https://docs.google.com/spreadsheets/d/14KzBixl4VSOzBkbSITEfVc2ihrQ2HK34rmzvcPPHFSg/edit?usp=drivesdk",
       "sourceTemplateId": "1ZJsomiV2_mLoEhCEVhpdOIKnlsPTkwyq43jIpFViLOQ",
-      "state": "preenchida no Drive (corte de 05/12/2026)"
+      "state": "matriz da Sprint 4 com 34/34 casos aprovados; métricas identificadas por recorte"
     },
     {
       "ref": "qaRecord0312",
@@ -169,6 +169,26 @@
       "path": "docs/release-3/sprint-4/testes/GK-18-GK-20-roteiros.md",
       "driveUrl": null,
       "state": "no repositório (07/12/2026); execução aguarda os PRs"
+    },
+    {
+      "ref": "qaPreReport",
+      "title": "GameKeys - QA da Sprint 4 — pré-relatório e consolidação",
+      "owner": "Pedro",
+      "card": "GK-155",
+      "path": "docs/release-3/sprint-4/testes/Pre-Relatorio-QA-Sprint-4.docx",
+      "workingCopy": "docs/release-3/sprint-4/testes/Pre-Relatorio-QA-Sprint-4.md",
+      "driveUrl": "https://docs.google.com/document/d/1F70VIrlUh0ppbFLz5rhlrTt87jBwwUU5yyhOI2yDK5s/edit",
+      "state": "pré-relatório histórico e consolidação de 10/12"
+    },
+    {
+      "ref": "definitionOfDone",
+      "title": "GameKeys - DoD Sprint e Release",
+      "owner": "Equipe",
+      "card": "GK-151",
+      "path": "docs/qualidade/DoD-Sprint-e-Release.xlsx",
+      "driveUrl": "https://docs.google.com/spreadsheets/d/1Mr-6oT0po8POyaRGD75hCEQjqA-TzI4Q/edit",
+      "state": "Sprint 4 com 21 Sim, 1 Não e 1 N/A"
     }
-  ]
+  ],
+  "updatedAt": "2026-12-10"
 }

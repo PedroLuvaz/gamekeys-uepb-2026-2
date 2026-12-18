@@ -1,8 +1,24 @@
 # Plano de Qualidade e Testes — Release 3
 
-## GameKeys \| Release 3 \| Sprint 4 (recorte desta versão) e Sprint 5 \| QA: Pedro Lucas Vaz de Andrade \| Versão 0.6 — 08/12/2026
+## GameKeys \| Release 3 \| Sprint 4 (recorte desta versão) e Sprint 5 \| QA: Pedro Lucas Vaz de Andrade \| Versão 0.7 — 11/12/2026
 
-Situação: **em execução. A Sprint 4 começou em 01/12/2026 e o último corte é de 08/12/2026.** Os resultados parciais estão na seção 7 e no pré-relatório. Resultados, aceites do PO e marcações da DoD só entram com evidência (data, commit, ambiente, link). Resultados da R2 aparecem apenas como linha de base e não contam como entrega da R3. A versão oficial deste plano é o documento do Drive [GameKeys - Plano de Qualidade e Testes da Release 3](https://docs.google.com/document/d/1mDdxtrJHCuWBl0R0OGmVV3VwQGZiLs9ScUxhb2EYeUE/edit); esta cópia segue as mesmas nove seções do modelo. Card: [GK-155](https://pedrolucas0721.atlassian.net/browse/GK-155) (subtarefas GK-187 e GK-188).
+Situação: **Sprint 4 encerrada em 10/12/2026; Sprint 5 a planejar.**
+
+O resultado final da Sprint 4 está no [Relatório de QA da Sprint 4](sprint-4/testes/Pre-Relatorio-QA-Sprint-4.md), de 11/12/2026:
+
+- [matriz de QA](https://docs.google.com/spreadsheets/d/14KzBixl4VSOzBkbSITEfVc2ihrQ2HK34rmzvcPPHFSg/edit) com 34/34 casos aprovados;
+- smoke da homologação com 25/25 em `ad76e77` (o mesmo código de produto da versão final `245b133`);
+- GK-75 com 4/5 sessões na meta, conforme o registro do aplicador;
+- 0 bugs críticos ou altos. A [GK-189](https://pedrolucas0721.atlassian.net/browse/GK-189), de prioridade média, está no backlog.
+
+Indicadores: Q-01 a Q-08 e Q-10 a Q-14 atingidos; Q-09 em 6/8 e Q-15 em 4/5. A seção 7 traz o fechamento. As seções 1 a 6 e 8 continuam como o plano da sprint, para auditoria.
+
+Regras que continuam valendo:
+
+- Resultados, aceites do PO e marcações da DoD só entram com evidência (data, commit, ambiente e link).
+- Resultados da R2 aparecem apenas como linha de base e não contam como entrega da R3.
+
+A versão oficial deste plano é o documento do Drive [GameKeys - Plano de Qualidade e Testes da Release 3](https://docs.google.com/document/d/1mDdxtrJHCuWBl0R0OGmVV3VwQGZiLs9ScUxhb2EYeUE/edit). Esta cópia segue as mesmas nove seções do modelo, e a [cópia em Word](Plano-de-Qualidade-e-Testes-Release-3.docx) preserva a estrutura e a paginação do Drive. Card: [GK-155](https://pedrolucas0721.atlassian.net/browse/GK-155) (subtarefas GK-187 e GK-188).
 
 # 1\. Objetivo, papéis e escopo
 
@@ -104,9 +120,28 @@ DoD de referência: [DoD Sprint e Release](https://docs.google.com/spreadsheets/
 
 **Parecer no Jira:** "GK-NN: casos QA-R3-xxx a yyy executados no commit `abc1234` em [ambiente]; [n/n] aprovados; evidência [link]. Pendente: [...]." O aceite de negócio é do PO e fica em comentário separado.
 
-# 7\. Evidências e pendências (corte de 08/12/2026)
+# 7\. Evidências e pendências (fechamento da Sprint 4 em 10/12/2026)
 
-**Executado:**
+**Fechamento (11/12/2026):**
+
+- **Versão final e encerramento:** versão final `main` [`245b133`](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/commit/245b1333bef7b266f3907eb1c374055aa54d68c5), com CI verde ([run 48306405451](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/actions/runs/48306405451)) e homologação publicada no mesmo commit ([run 48306998721](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/actions/runs/48306998721)). O código de produto é idêntico ao `ad76e77` validado em 08/12. Review e Retrospectiva aconteceram em 09/12, e a sprint foi encerrada no Jira em 10/12, às 21h23, com 14/14 cards e 32/32 SP.
+- **Entregas:** as oito entregas (GK-17, GK-18, GK-19, GK-20, GK-23, GK-49, GK-70 e GK-75) foram aceitas formalmente pelo PO em 08/12.
+- **Indicadores:**
+  - Q-08: 34/34;
+  - Q-11: 17/17 PRs com aprovação de outro integrante;
+  - Q-12: 18/18 execuções do CI verdes;
+  - Q-10 e Q-13: 0%;
+  - Q-07: 0 bugs críticos ou altos;
+  - Q-09: 6/8, porque o Gherkin da GK-18 e o da GK-20 não incorporaram as decisões de 07/12;
+  - Q-15: 4/5, porque falta subir no Drive os xlsx gerais atualizados.
+- **Riscos:**
+  - RQ-01 e RQ-03: mitigados;
+  - RQ-02: mitigado na área admin, e as rotas de cadastro ficam para a Sprint 5;
+  - RQ-04: Sprint 5;
+  - RQ-05: conforme a GK-75, com a GK-189 aberta.
+- **Parecer de QA** e limitações: [Relatório de QA da Sprint 4](sprint-4/testes/Pre-Relatorio-QA-Sprint-4.md), seção 7.
+
+**Executado (registro dos cortes):**
 
 - **GK-19 (PR #83, `7f55989`):** QA-R3-017 a 021 executados pelo QA, 5 de 5 aprovados. O QA-R3-021 foi executado nas duas partes: API no PR e tela na `main` `34124eb`, com 7 de 7 cenários aprovados. Inclui tokens adulterados, assinados com outra chave, com `alg: none` e expirados, e o perfil relido do banco a cada requisição.
 - **GK-23 (PR #84, `ab0cdd7`):** QA-R3-006 a 009 executados pelo QA, 4 de 4 aprovados, mais um caso extra de paginação também aprovado. Inclui os ids de outro cliente na URL e o 404 igual ao de pedido inexistente.
@@ -114,17 +149,17 @@ DoD de referência: [DoD Sprint e Release](https://docs.google.com/spreadsheets/
 - **GK-70 (GK-163, `main` `225d61d`):** o QA executou o protocolo completo na versão integrada: 20 controles, 4/4 recusas 404 (100%) e 0 vazamentos. A medida do driver foi atendida; a revisão das evidências fica com o Wagner. Também aprovados: QA-R3-023 (tela), 031 (regressão: 384 testes locais, CI 385/164/21) e 032 (duplicidade 0).
 - **Ponto de controle de 07/12 (`main` `46a8b83`, PR #88):** CI verde ([run 47893754719](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/actions/runs/47893754719)) com 385/164/21, protocolo GK-70 com 0 falhas e Q-03 com 0 duplicidades em 2.000 tentativas. DoD conferida por história: 13 de 24 pontos de produto na `main` com critérios validados, nenhum com aceite do PO ([DoD da Sprint 4](sprint-4/testes/DoD-Sprint-4-QA.md)).
 - **GK-18 e GK-20 (PRs #92 e #91, `main` `ad76e77`, 08/12):** o QA validou com roteiros próprios ([Registro de QA de 08/12](sprint-4/testes/REGISTRO-QA-2026-12-08.md)): QA-R3-010 a 016 e 025 a 029, com 27 de 27 verificações na API e 12 de 12 na tela. Inclui rollback do cancelamento com falha injetada, 20 rodadas pagar × cancelar sem inconsistência, bordas de preço inclusivas e curingas tratados como texto. QA-R3-034 completo (12 de 12 mensagens). Regressão verde: 404 testes e GK-70 com 6/6 recusas, já com o cancelamento.
-- CI da `main` com 10 de 10 execuções verdes desde 01/12. Nenhum bug aberto no Jira. Q-08: 34 de 34 casos executados e aprovados, com o QA-R3-030 (sessões da GK-75) em 08/12; Q-11: 9 de 9 PRs com aprovação de outro integrante.
+- No corte de 08/12: CI da `main` com 10 de 10 execuções verdes desde 01/12 (no fechamento, 18/18) e nenhum bug aberto no Jira (a GK-189, de prioridade média, foi aberta em 08/12). Q-08: 34 de 34 casos executados e aprovados, com o QA-R3-030 (sessões da GK-75) em 08/12; Q-11: 9 de 9 PRs com aprovação de outro integrante.
 - Evidências: [Registro de QA de 03/12](sprint-4/testes/REGISTRO-QA-2026-12-03.md), [Registro de QA de 05/12](sprint-4/testes/REGISTRO-QA-2026-12-05.md), [Registro de QA de 07/12](sprint-4/testes/REGISTRO-QA-2026-12-07.md), [Registro de QA de 08/12](sprint-4/testes/REGISTRO-QA-2026-12-08.md), [Registro de homologação de 08/12](sprint-4/testes/REGISTRO-QA-2026-12-08-homologacao.md) e [pré-relatório da Sprint 4](sprint-4/testes/Pre-Relatorio-QA-Sprint-4.md).
 
-**Pendências:**
+**Pendências do corte de 08/12 e como fecharam:**
 
-- **Homologação:** ficou bloqueada de 05/12 a 07/12 por "migrações divergentes". Na noite de 07/12 (22h56, Fortaleza) o DevOps aplicou a `0008` e a `0009`, e o `ad76e77` foi publicado ([run 47951442743](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/actions/runs/47951442743)). Na manhã de 08/12, o QA executou o smoke QA-R3-033 com 25 de 25 ([Registro de homologação de 08/12](sprint-4/testes/REGISTRO-QA-2026-12-08-homologacao.md)). Ficam liberadas as sessões da GK-75. Detalhes no [Relatório do Pipeline R3](Relatorio-do-Pipeline-R3.md).
-- **Aceites do PO:** nenhuma história da Sprint 4 tem aceite formal registrado até 08/12. O PO registrou no Jira uma validação funcional da versão publicada, limitada a quatro itens, e condicionou o aceite aos critérios restantes. GK-17, GK-18, GK-19, GK-20, GK-23 e GK-49 dependem só do aceite. O aceite é do Rodrigo, no card de cada história.
+- **Homologação:** ficou bloqueada de 05/12 a 07/12 por "migrações divergentes". Na noite de 07/12 (22h56, Fortaleza) o DevOps aplicou a `0008` e a `0009`, e o `ad76e77` foi publicado ([run 47951442743](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/actions/runs/47951442743)). Na manhã de 08/12, o QA executou o smoke QA-R3-033 com 25 de 25 ([Registro de homologação de 08/12](sprint-4/testes/REGISTRO-QA-2026-12-08-homologacao.md)). Ficam liberadas as sessões da GK-75. Detalhes no [Relatório do Pipeline R3](Relatorio-do-Pipeline-R3.md). **Fechado:** a homologação publica sem falha desde 08/12, e a versão final é `245b133`.
+- **Aceites do PO:** nenhuma história da Sprint 4 tem aceite formal registrado até 08/12. O PO registrou no Jira uma validação funcional da versão publicada, limitada a quatro itens, e condicionou o aceite aos critérios restantes. GK-17, GK-18, GK-19, GK-20, GK-23 e GK-49 dependem só do aceite. O aceite é do Rodrigo, no card de cada história. **Fechado:** aceites formais das oito entregas em 08/12 ([DoD da Sprint 4](sprint-4/testes/DoD-Sprint-4-QA.md)).
 - **Plano oficial no Drive:** o acesso de edição foi liberado e o [documento oficial](https://docs.google.com/document/d/1mDdxtrJHCuWBl0R0OGmVV3VwQGZiLs9ScUxhb2EYeUE/edit) foi preenchido em 03/12 com esta versão. A [planilha oficial de acompanhamento](https://docs.google.com/spreadsheets/d/14KzBixl4VSOzBkbSITEfVc2ihrQ2HK34rmzvcPPHFSg/edit) também foi preenchida no mesmo dia.
-- **Decisões de DoR:** a Ata da Planning de 02/12 não registrou os pontos de DoR da seção 8. O PO registrou as decisões no Jira em 07/12 (GK-18: repetição = 409; GK-20: gênero, plataforma e preço inclusivo, com interseção). QA-R3-013 e QA-R3-027 voltaram a PLANEJADO. Falta levar os cenários para o Gherkin das descrições.
-- **GK-18 e GK-20:** validadas pelo QA e publicadas em homologação na noite de 07/12; falta o aceite. Na demonstração, o filtro de plataforma não separa nada, porque a carga de demonstração só tem jogos `PC`.
-- **GK-75:** o prazo de 07/12 venceu com a homologação bloqueada. Depois da publicação da noite de 07/12, as cinco sessões foram feitas em 08/12 na homologação: **4 de 5 sem ajuda em até 300 s, média 224,2 s**, conforme a [planilha de registro](https://docs.google.com/spreadsheets/d/1ZHFqitLCXtjkV2IGQPM3QdWpAq-RBD5tiEBKEGYqMTw/edit). A meta foi atingida. O travamento da S3 (pagamento no celular) vira Bug, ainda a abrir. O Rodrigo consolidou na GK-176 e registrou o aceite do PO ([Protocolo GK-75](sprint-4/testes/GK-75-usabilidade.md)).
+- **Decisões de DoR:** a Ata da Planning de 02/12 não registrou os pontos de DoR da seção 8. O PO registrou as decisões no Jira em 07/12 (GK-18: repetição = 409; GK-20: gênero, plataforma e preço inclusivo, com interseção). QA-R3-013 e QA-R3-027 voltaram a PLANEJADO. Falta levar os cenários para o Gherkin das descrições. **No fechamento:** continua pendente (Q-09 em 6/8), como ação para a Planning da Sprint 5.
+- **GK-18 e GK-20:** validadas pelo QA e publicadas em homologação na noite de 07/12; falta o aceite. Na demonstração, o filtro de plataforma não separa nada, porque a carga de demonstração só tem jogos `PC`. **Fechado:** aceitas em 08/12.
+- **GK-75:** o prazo de 07/12 venceu com a homologação bloqueada. Depois da publicação da noite de 07/12, as cinco sessões foram feitas em 08/12 na homologação: **4 de 5 sem ajuda em até 300 s, média 224,2 s**, conforme a [planilha de registro](https://docs.google.com/spreadsheets/d/1ZHFqitLCXtjkV2IGQPM3QdWpAq-RBD5tiEBKEGYqMTw/edit). A meta foi atingida. O travamento da S3 (pagamento no celular) foi registrado como Bug de prioridade média na [GK-189](https://pedrolucas0721.atlassian.net/browse/GK-189), no backlog da Sprint 5. O Rodrigo consolidou na GK-176 e registrou o aceite do PO ([Protocolo GK-75](sprint-4/testes/GK-75-usabilidade.md)).
 
 # 8\. Cronograma de trabalho e ponto de controle
 
@@ -137,6 +172,13 @@ DoD de referência: [DoD Sprint e Release](https://docs.google.com/spreadsheets/
 | 08/12 (ter) | Sessões GK-75 (cinco participantes novos); acesso cruzado GK-163 na versão integrada |
 | 09/12 (qua) | Regressão completa, consolidação dos indicadores, transformar o pré-relatório em relatório da Sprint 4 |
 | 10/12 (qui) — Review | Parecer de QA, evidências e pendências reais; nada declarado sem prova |
+
+**Como foi na prática:**
+
+- A homologação ficou bloqueada até a noite de 07/12. Por isso, o smoke e as sessões da GK-75 foram para 08/12.
+- A GK-18 e a GK-20 chegaram à `main` em 07/12 e foram validadas em 08/12.
+- A Review e a Retrospectiva foram antecipadas para 09/12, às 7h.
+- O encerramento no Jira foi em 10/12.
 
 **Pontos de DoR para a Planning (QA):**
 
@@ -151,7 +193,7 @@ DoD de referência: [DoD Sprint e Release](https://docs.google.com/spreadsheets/
 
 - Plano de Qualidade e Testes R3 (Drive, oficial): https://docs.google.com/document/d/1mDdxtrJHCuWBl0R0OGmVV3VwQGZiLs9ScUxhb2EYeUE/edit
 - Acompanhamento QA R3 (Drive): https://docs.google.com/spreadsheets/d/14KzBixl4VSOzBkbSITEfVc2ihrQ2HK34rmzvcPPHFSg/edit — espelho no Git: [Acompanhamento-QA-R3.xlsx](Acompanhamento-QA-R3.xlsx)
-- Pré-relatório de QA da Sprint 4: [sprint-4/testes/Pre-Relatorio-QA-Sprint-4.md](sprint-4/testes/Pre-Relatorio-QA-Sprint-4.md)
+- Relatório de QA da Sprint 4 (final, 11/12/2026): [sprint-4/testes/Pre-Relatorio-QA-Sprint-4.md](sprint-4/testes/Pre-Relatorio-QA-Sprint-4.md). Drive: https://docs.google.com/document/d/1F70VIrlUh0ppbFLz5rhlrTt87jBwwUU5yyhOI2yDK5s/edit
 - Plano da Release 3 (Drive): https://docs.google.com/document/d/1UIElHLsm6CaOhSQMNL3ZmI_nx5MZmNiZEdSxKgUqCdA/edit
 - Plano de Qualidade (Q-01 a Q-15): https://docs.google.com/spreadsheets/d/1oFIoArPRYugK9tnwQFsLC75rlv7r4TiK/edit
 - Análise de Riscos baseada em defeitos: https://docs.google.com/spreadsheets/d/1-V-hE9YR3ZEPaU3jr15yCcHHMzlV64ej/edit
