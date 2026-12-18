@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { consultarAdministracao, ErroDaApi } from "./api";
 import type { ClienteCadastrado, SessaoLocal } from "./api";
+import GestaoDeJogos from "./GestaoDeJogos";
 
 type Estado =
   | { tipo: "carregando" }
@@ -51,7 +52,7 @@ export default function Administracao({
 
   return (
     <section
-      className="carrinho-pagina"
+      className="carrinho-pagina administracao-pagina"
       aria-labelledby="administracao-titulo"
       aria-busy={estado.tipo === "carregando"}
     >
@@ -100,6 +101,13 @@ export default function Administracao({
           <h2>Olá, {estado.usuario.nome}</h2>
           <p>Você está na área administrativa do GameKeys.</p>
         </div>
+      )}
+      {estado.tipo === "pronto" && (
+        <GestaoDeJogos
+          token={sessao.token}
+          aoExpirar={aoExpirar}
+          aoNegar={() => setEstado({ tipo: "negado" })}
+        />
       )}
     </section>
   );

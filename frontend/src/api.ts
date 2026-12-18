@@ -308,12 +308,18 @@ async function consultarRecursoAutenticado(
   caminho: string,
   falha: string,
   signal?: AbortSignal,
+  opcoes?: Pick<RequestInit, "method" | "body">,
+  statusEsperado?: number,
 ): Promise<unknown> {
   let resposta: Response;
   try {
     resposta = await fetch(`${baseDaApi}${caminho}`, {
+      ...opcoes,
       signal,
-      headers: { Authorization: `Bearer ${token}` },
+      headers: {
+        Authorization: `Bearer ${token}`,
+        ...(opcoes?.body ? { "Content-Type": "application/json" } : {}),
+      },
       cache: "no-store",
     });
   } catch {
@@ -325,6 +331,11 @@ async function consultarRecursoAutenticado(
   const corpo = (await resposta.json().catch(() => null)) as unknown;
   if (!resposta.ok)
     throw new ErroDaApi(mensagemDaApi(corpo) || falha, resposta.status);
+  if (statusEsperado !== undefined && resposta.status !== statusEsperado)
+    throw new ErroDaApi(
+      "O servidor retornou uma resposta inesperada. Atualize a lista antes de tentar novamente.",
+      0,
+    );
   return corpo;
 }
 
@@ -344,6 +355,145 @@ export async function consultarAdministracao(
       0,
     );
   return corpo;
+}
+
+export type ClassificacaoAdministrativa =
+  "L" | "10" | "12" | "14" | "16" | "18";
+
+export interface DadosDeJogoAdministrativo {
+  categoria_id: number;
+  slug: string;
+  nome: string;
+  descricao: string;
+  preco: string;
+  plataforma: string;
+  classificacao: ClassificacaoAdministrativa;
+  capa_url: string | null;
+}
+
+export interface JogoAdministrativo extends DadosDeJogoAdministrativo {
+  id: number;
+  ativo: boolean;
+  chaves_disponiveis: number;
+}
+
+export interface CategoriaAdministrativa {
+  id: number;
+  nome: string;
+}
+
+export interface PaginaDeJogosAdministrativos extends Omit<
+  PaginaDeJogos,
+  "itens"
+> {
+  itens: JogoAdministrativo[];
+}
+
+function jogoAdministrativoValido(valor: unknown): valor is JogoAdministrativo {
+  if (!valor || typeof valor !== "object") return false;
+  const jogo = valor as Record<string, unknown>;
+  return (
+    Number.isSafeInteger(jogo.id) &&
+    Number.isSafeInteger(jogo.categoria_id) &&
+    typeof jogo.slug === "string" &&
+    typeof jogo.nome === "string" &&
+    typeof jogo.descricao === "string" &&
+    typeof jogo.preco === "string" &&
+    typeof jogo.plataforma === "string" &&
+    typeof jogo.classificacao === "string" &&
+    ["L", "10", "12", "14", "16", "18"].includes(jogo.classificacao) &&
+    (jogo.capa_url === null || typeof jogo.capa_url === "string") &&
+    typeof jogo.ativo === "boolean" &&
+    Number.isSafeInteger(jogo.chaves_disponiveis)
+  );
+}
+
+export async function listarJogosAdministrativos(
+  token: string,
+  pagina: number,
+  signal?: AbortSignal,
+): Promise<PaginaDeJogosAdministrativos> {
+  const dados = (await consultarRecursoAutenticado(
+    token,
+    "/administracao/jogos?pagina=" + pagina,
+    "Não foi possível carregar os jogos.",
+    signal,
+  )) as Partial<PaginaDeJogosAdministrativos> | null;
+  if (
+    !dados ||
+    dados.pagina !== pagina ||
+    !Number.isSafeInteger(dados.por_pagina) ||
+    !Number.isSafeInteger(dados.total) ||
+    !Number.isSafeInteger(dados.total_paginas) ||
+    !Array.isArray(dados.itens) ||
+    !dados.itens.every(jogoAdministrativoValido)
+  ) {
+    throw new ErroDaApi("O servidor retornou uma lista de jogos inválida.", 0);
+  }
+  return dados as PaginaDeJogosAdministrativos;
+}
+
+export async function listarCategoriasAdministrativas(
+  token: string,
+  signal?: AbortSignal,
+): Promise<CategoriaAdministrativa[]> {
+  const dados = await consultarRecursoAutenticado(
+    token,
+    "/administracao/categorias",
+    "Não foi possível carregar as categorias.",
+    signal,
+  );
+  if (
+    !Array.isArray(dados) ||
+    !dados.every(
+      (categoria: CategoriaAdministrativa | null) =>
+        categoria &&
+        Number.isSafeInteger(categoria.id) &&
+        typeof categoria.nome === "string",
+    )
+  ) {
+    throw new ErroDaApi(
+      "O servidor retornou uma lista de categorias inválida.",
+      0,
+    );
+  }
+  return dados;
+}
+
+export async function salvarJogoAdministrativo(
+  token: string,
+  dados: DadosDeJogoAdministrativo,
+  jogoId?: number,
+): Promise<void> {
+  const caminho =
+    jogoId === undefined
+      ? "/administracao/jogos"
+      : "/administracao/jogos/" + jogoId;
+  await consultarRecursoAutenticado(
+    token,
+    caminho,
+    "Não foi possível salvar o jogo.",
+    undefined,
+    {
+      method: jogoId === undefined ? "POST" : "PUT",
+      body: JSON.stringify(dados),
+    },
+    jogoId === undefined ? 201 : 200,
+  );
+}
+
+export async function desativarJogoAdministrativo(
+  token: string,
+  jogoId: number,
+): Promise<void> {
+  await consultarRecursoAutenticado(
+    token,
+    "/administracao/jogos/" + jogoId,
+    "Não foi possível desativar o jogo.",
+    undefined,
+    { method: "DELETE" },
+    204,
+  );
 }
 
 export async function adicionarAoCarrinho(
