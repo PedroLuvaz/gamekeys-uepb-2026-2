@@ -601,6 +601,15 @@ O [protocolo de isolamento GK-70/GK-162](docs/tecnico/qa/GK-70-protocolo-isolame
 exercita duas contas e pedidos pagos no banco local. O CI publica seu relatório
 de pedidos; a verificação completa também exige a biblioteca integrada.
 
+## Chaves em lote (GK-22 e GK-51)
+
+Administradores cadastram chaves em **Administração** (`/administracao`): escolhem
+o jogo, colam uma chave por linha e enviam. A API
+`POST /administracao/jogos/{jogo_id}/chaves/lote` grava o lote inteiro ou nada. Se
+uma chave estiver repetida no lote ou já existir, nenhuma é gravada e a resposta
+aponta a linha. O estoque vem do gatilho das chaves. Não há migração nova. Veja o
+[contrato da GK-22 e GK-51](docs/tecnico/api/GK-22-GK-51-chaves-em-lote.md).
+
 ## Commits e branches
 
 - Branch: `<tipo>/GK-<número>-descricao-curta` (ex.: `feature/GK-12-carrinho-alterar-itens`)

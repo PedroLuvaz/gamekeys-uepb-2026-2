@@ -173,6 +173,7 @@ const mensagensDeValidacaoPorCampo: Record<string, string> = {
   chave_idempotencia: "Informe um identificador de reserva válido.",
   metodo: "Escolha cartão, Pix ou boleto.",
   pedido_id: "Informe um pedido válido.",
+  codigos: "Cole as chaves do lote, uma por linha.",
 };
 
 function traduzirErroDeValidacao(erro: ErroDeValidacao) {
@@ -882,6 +883,114 @@ export function cancelarPedido(token: string, pedidoId: number) {
     "Não foi possível cancelar o pedido.",
     { method: "POST" },
   );
+}
+
+// GK-22 / GK-51: cadastro de chaves em lote, tudo ou nada.
+export interface ProblemaNoLote {
+  linha: number;
+  motivo: string;
+}
+
+export interface LoteCadastrado {
+  jogo_id: number;
+  cadastradas: number;
+  chaves_disponiveis: number;
+}
+
+export class LoteRecusado extends ErroDaApi {
+  constructor(
+    mensagem: string,
+    status: number,
+    readonly problemas: ProblemaNoLote[],
+  ) {
+    super(mensagem, status);
+  }
+}
+
+function problemasDoLote(corpo: unknown): ProblemaNoLote[] {
+  if (!corpo || typeof corpo !== "object" || !("problemas" in corpo)) return [];
+  const lista = corpo.problemas;
+  if (!Array.isArray(lista)) return [];
+  return lista.filter(
+    (p): p is ProblemaNoLote =>
+      !!p &&
+      typeof p === "object" &&
+      typeof p.linha === "number" &&
+      typeof p.motivo === "string",
+  );
+}
+
+export async function cadastrarChavesEmLote(
+  token: string,
+  jogoId: number,
+  codigos: string,
+): Promise<LoteCadastrado> {
+  let resposta: Response;
+  try {
+    resposta = await fetch(
+      `${baseDaApi}/administracao/jogos/${jogoId}/chaves/lote`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ codigos }),
+      },
+    );
+  } catch {
+    throw new ErroDaApi(
+      "Não foi possível conectar ao servidor. Verifique sua conexão e tente novamente. Nenhuma chave foi gravada.",
+      0,
+    );
+  }
+  const corpo = (await resposta.json().catch(() => null)) as unknown;
+  if (!resposta.ok)
+    throw new LoteRecusado(
+      mensagemDaApi(corpo) ||
+        "Não foi possível cadastrar o lote. Nenhuma chave foi gravada.",
+      resposta.status,
+      problemasDoLote(corpo),
+    );
+  if (
+    !corpo ||
+    typeof corpo !== "object" ||
+    !("cadastradas" in corpo) ||
+    typeof corpo.cadastradas !== "number" ||
+    !("chaves_disponiveis" in corpo) ||
+    typeof corpo.chaves_disponiveis !== "number"
+  )
+    throw new ErroDaApi(
+      "O servidor retornou uma resposta inválida. Confira o estoque antes de reenviar.",
+      0,
+    );
+  return corpo as LoteCadastrado;
+}
+
+export async function listarJogosParaLote(
+  signal?: AbortSignal,
+): Promise<Jogo[]> {
+  const jogos: Jogo[] = [];
+  for (let pagina = 1; pagina <= 20; pagina++) {
+    let resposta: Response;
+    try {
+      resposta = await fetch(`${baseDaApi}/jogos?pagina=${pagina}`, { signal });
+    } catch {
+      throw new ErroDaApi(
+        "Não foi possível carregar os jogos. Tente novamente.",
+        0,
+      );
+    }
+    const corpo = (await resposta.json().catch(() => null)) as PaginaDeJogos;
+    if (!resposta.ok || !corpo || !Array.isArray(corpo.itens))
+      throw new ErroDaApi(
+        "Não foi possível carregar os jogos. Tente novamente.",
+        resposta.status,
+      );
+    jogos.push(...corpo.itens);
+    if (pagina >= corpo.total_paginas) break;
+  }
+  return jogos;
 }
 
 export function guardarSessao(sessao: SessaoCriada): SessaoLocal {

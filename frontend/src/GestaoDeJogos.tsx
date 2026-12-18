@@ -30,10 +30,16 @@ export default function GestaoDeJogos({
   token,
   aoExpirar,
   aoNegar,
+  atualizacaoDoEstoque = 0,
+  aoAlterarCatalogo,
 }: {
   token: string;
   aoExpirar: () => void;
   aoNegar: () => void;
+  /** Muda quando um lote de chaves é cadastrado, para a listagem mostrar o estoque novo. */
+  atualizacaoDoEstoque?: number;
+  /** Avisa a tela que o catálogo mudou (cadastro, edição ou desativação). */
+  aoAlterarCatalogo?: () => void;
 }) {
   const [pagina, setPagina] = useState(1);
   const [atualizacao, setAtualizacao] = useState(0);
@@ -83,7 +89,7 @@ export default function GestaoDeJogos({
         if (mensagem) setJogos({ tipo: "erro", mensagem });
       });
     return () => controle.abort();
-  }, [token, pagina, atualizacao, tratarErro]);
+  }, [token, pagina, atualizacao, atualizacaoDoEstoque, tratarErro]);
 
   useEffect(() => {
     if (!abriuFormulario) return;
@@ -134,6 +140,7 @@ export default function GestaoDeJogos({
       fechar();
       if (voltarAoInicio) setPagina(1);
       setAtualizacao((n) => n + 1);
+      aoAlterarCatalogo?.();
     } catch (erro) {
       const mensagem = tratarErro(erro);
       if (mensagem) setErroAcao(mensagem);
