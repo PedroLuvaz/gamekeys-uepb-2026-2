@@ -1,0 +1,293 @@
+{
+  "caso": "QA-R3-035 a 041 repetidos na main",
+  "commit": "fa040e3618ae1259389b6c7a511665153d7621b1",
+  "data": "2026-12-17 (noite, Fortaleza)",
+  "resultado": "7/7 aprovados; suíte completa 423/423 (416 do backend + 7 do QA)",
+  "ambiente": "PostgreSQL 16 local (banco de teste), TestClient",
+  "evidencia": {
+    "035": {
+      "cadastro": {
+        "status": 201,
+        "jogo": {
+          "id": 25,
+          "categoria_id": 2,
+          "slug": "qa-r3-e0aec2fcb4f34307",
+          "nome": "Jogo QA 205316ea",
+          "descricao": "Jogo cadastrado pelo QA para validar a GK-21.",
+          "preco": "59.90",
+          "plataforma": "PC",
+          "classificacao": "14",
+          "capa_url": "https://exemplo.com/capa-qa.png",
+          "ativo": true,
+          "chaves_disponiveis": 0
+        }
+      },
+      "catalogo_publico": {
+        "id": 25,
+        "slug": "qa-r3-e0aec2fcb4f34307",
+        "nome": "Jogo QA 205316ea",
+        "capa_url": "https://exemplo.com/capa-qa.png",
+        "preco": "59.90",
+        "disponibilidade": "Esgotado",
+        "descricao": "Jogo cadastrado pelo QA para validar a GK-21.",
+        "genero": "Aventura",
+        "plataforma": "PC",
+        "classificacao": "14"
+      }
+    },
+    "036": {
+      "respostas": {
+        "nome vazio": {
+          "status": 422,
+          "mensagens": [
+            "Informe um nome entre 2 e 120 caracteres."
+          ]
+        },
+        "nome só com espaços": {
+          "status": 422,
+          "mensagens": [
+            "Informe um nome entre 2 e 120 caracteres."
+          ]
+        },
+        "nome com 151 caracteres": {
+          "status": 422,
+          "mensagens": [
+            "Informe um nome entre 2 e 120 caracteres."
+          ]
+        },
+        "preço negativo": {
+          "status": 422,
+          "mensagens": [
+            "Revise os dados informados."
+          ]
+        },
+        "preço com 3 casas": {
+          "status": 422,
+          "mensagens": [
+            "Revise os dados informados."
+          ]
+        },
+        "classificação fora da lista": {
+          "status": 422,
+          "mensagens": [
+            "Revise os dados informados."
+          ]
+        },
+        "slug com maiúscula e espaço": {
+          "status": 422,
+          "mensagens": [
+            "Revise os dados informados."
+          ]
+        },
+        "capa que não é URL": {
+          "status": 422,
+          "mensagens": [
+            "Revise os dados informados."
+          ]
+        },
+        "descrição ausente": {
+          "status": 422,
+          "mensagens": [
+            "Preencha os campos obrigatórios."
+          ]
+        },
+        "campo extra (ativo)": {
+          "status": 422,
+          "mensagens": [
+            "Este campo não é aceito."
+          ]
+        },
+        "campo extra (chaves_disponiveis)": {
+          "status": 422,
+          "mensagens": [
+            "Este campo não é aceito."
+          ]
+        },
+        "categoria inexistente": {
+          "status": 422,
+          "mensagens": [
+            "Selecione uma categoria existente."
+          ]
+        },
+        "slug repetido": {
+          "status": 409,
+          "mensagens": [
+            "Já existe um jogo com esse slug."
+          ]
+        }
+      }
+    },
+    "037": {
+      "edicao": {
+        "id": 29,
+        "categoria_id": 11,
+        "slug": "jogo-7144c81abd7d44edba8041248028ef0e",
+        "nome": "Nome editado QA 5246c5",
+        "descricao": "Descrição editada pelo QA.",
+        "preco": "79.90",
+        "plataforma": "PC",
+        "classificacao": "L",
+        "capa_url": null,
+        "ativo": true,
+        "chaves_disponiveis": 2
+      },
+      "nome_no_pedido_antigo": {
+        "antes": "Jogo Carrinho",
+        "depois": "Nome editado QA 5246c5"
+      },
+      "pedido_antigo": {
+        "valor_total": "49.90",
+        "preco_unitario": "49.90"
+      },
+      "recusas": {
+        "preço negativo": [
+          422,
+          [
+            "Revise os dados informados."
+          ]
+        ],
+        "slug de outro jogo": [
+          409,
+          [
+            "Já existe um jogo com esse slug."
+          ]
+        ],
+        "jogo inexistente": [
+          404,
+          [
+            "Jogo não encontrado."
+          ]
+        ]
+      }
+    },
+    "038": {
+      "resultado": {
+        "delete": 204,
+        "publico_detalhe": 404,
+        "banco": {
+          "ativo": false,
+          "chaves_disponiveis": 3,
+          "chaves_do_jogo": 4
+        },
+        "pedido_e_biblioteca_do_comprador": "preservados",
+        "carrinho_novo_item": [
+          404,
+          [
+            "Jogo não encontrado."
+          ]
+        ],
+        "carrinho_com_jogo_ja_adicionado": [
+          200,
+          {
+            "itens": [
+              {
+                "jogo_id": 31,
+                "slug": "jogo-aa76f38069734519a6373fa70f9660fb",
+                "nome": "Jogo Carrinho",
+                "capa_url": null,
+                "quantidade": 1,
+                "estoque_disponivel": 3,
+                "preco_unitario": "39.90",
+                "subtotal": "39.90"
+              }
+            ],
+            "total": "39.90"
+          }
+        ],
+        "reserva_do_carrinho": [
+          404,
+          [
+            "Um dos jogos não está disponível."
+          ]
+        ]
+      }
+    },
+    "039": {
+      "matriz": {
+        "sem token | GET /administracao/jogos": 401,
+        "sem token | GET /administracao/categorias": 401,
+        "sem token | POST /administracao/jogos": 401,
+        "sem token | PUT /administracao/jogos/32": 401,
+        "sem token | DELETE /administracao/jogos/32": 401,
+        "esquema Basic | GET /administracao/jogos": 401,
+        "esquema Basic | GET /administracao/categorias": 401,
+        "esquema Basic | POST /administracao/jogos": 401,
+        "esquema Basic | PUT /administracao/jogos/32": 401,
+        "esquema Basic | DELETE /administracao/jogos/32": 401,
+        "assinatura adulterada | GET /administracao/jogos": 401,
+        "assinatura adulterada | GET /administracao/categorias": 401,
+        "assinatura adulterada | POST /administracao/jogos": 401,
+        "assinatura adulterada | PUT /administracao/jogos/32": 401,
+        "assinatura adulterada | DELETE /administracao/jogos/32": 401,
+        "outra chave | GET /administracao/jogos": 401,
+        "outra chave | GET /administracao/categorias": 401,
+        "outra chave | POST /administracao/jogos": 401,
+        "outra chave | PUT /administracao/jogos/32": 401,
+        "outra chave | DELETE /administracao/jogos/32": 401,
+        "alg none | GET /administracao/jogos": 401,
+        "alg none | GET /administracao/categorias": 401,
+        "alg none | POST /administracao/jogos": 401,
+        "alg none | PUT /administracao/jogos/32": 401,
+        "alg none | DELETE /administracao/jogos/32": 401,
+        "vencido | GET /administracao/jogos": 401,
+        "vencido | GET /administracao/categorias": 401,
+        "vencido | POST /administracao/jogos": 401,
+        "vencido | PUT /administracao/jogos/32": 401,
+        "vencido | DELETE /administracao/jogos/32": 401
+      }
+    },
+    "040": {
+      "matriz": {
+        "GET /administracao/jogos": [
+          403,
+          {
+            "detail": "Esta área é exclusiva de administradores."
+          }
+        ],
+        "GET /administracao/categorias": [
+          403,
+          {
+            "detail": "Esta área é exclusiva de administradores."
+          }
+        ],
+        "POST /administracao/jogos": [
+          403,
+          {
+            "detail": "Esta área é exclusiva de administradores."
+          }
+        ],
+        "PUT /administracao/jogos/33": [
+          403,
+          {
+            "detail": "Esta área é exclusiva de administradores."
+          }
+        ],
+        "DELETE /administracao/jogos/33": [
+          403,
+          {
+            "detail": "Esta área é exclusiva de administradores."
+          }
+        ]
+      }
+    },
+    "041": {
+      "matriz": {
+        "administrador | GET /administracao/jogos": 200,
+        "administrador | GET /administracao/categorias": 200,
+        "administrador | POST /administracao/jogos": 201,
+        "administrador | PUT /administracao/jogos/34": 200,
+        "administrador | DELETE /administracao/jogos/34": 204,
+        "rebaixado | GET /administracao/jogos": 403,
+        "rebaixado | GET /administracao/categorias": 403,
+        "rebaixado | POST /administracao/jogos": 403,
+        "rebaixado | PUT /administracao/jogos/36": 403,
+        "rebaixado | DELETE /administracao/jogos/36": 403,
+        "desativado | GET /administracao/jogos": 401,
+        "desativado | GET /administracao/categorias": 401,
+        "desativado | POST /administracao/jogos": 401,
+        "desativado | PUT /administracao/jogos/36": 401,
+        "desativado | DELETE /administracao/jogos/36": 401
+      }
+    }
+  }
+}

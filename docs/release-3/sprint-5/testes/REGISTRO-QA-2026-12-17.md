@@ -87,9 +87,33 @@ Evidência: [GK-208-ensaio-do-roteiro-2026-12-17.json](GK-208-ensaio-do-roteiro-
 
 **Isto não é a medição do driver nem a validação independente da GK-51.** O código medido é do próprio Pedro, e o ensaio só comprova que o roteiro funciona. A medição oficial é do Rodrigo (GK-207), na versão integrada. A GK-208 roda este roteiro no mesmo commit e no mesmo tipo de ambiente da medição e compara os números. O roteiro nunca deve ser rodado na homologação nem em produção.
 
+## 8\. Noite de 17/12: GK-21 na `main` e interface do PR #108 (GK-199)
+
+**Contexto:** às 9h57, o PR #106 entrou na `main` (`fa040e3`), aprovado pelo QA. A [CI](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/actions/runs/50058234082) e a [homologação](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/actions/runs/50058819228) desse commit passaram. Às 9h59, o Wagner abriu o [PR #108](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/pull/108) (`4cc075c`, GK-199), com a tela de administração de jogos.
+
+**Casos 035 a 041 na `main`:** o roteiro do QA foi repetido em `fa040e3`. Os 7 de 7 casos passaram, e a suíte completa deu 423/423 (416 do backend mais os 7 do QA). Evidência: [GK-200-GK-202-main-fa040e3-2026-12-17.json](GK-200-GK-202-main-fa040e3-2026-12-17.json).
+
+**Homologação (`/saude/versao` = `fa040e3`):** as 5 rotas novas sem token respondem 401. O QA não gravou nada na homologação. O sucesso do administrador e o 403 do cliente ficam para o smoke final (QA-R3-052), com uma conta de administrador de teste que precisa ser fornecida pelo PO/DevOps.
+
+**Interface (PR #108):** o PR #108 foi integrado localmente à `main` (`2025f8f`), com API e site locais, PostgreSQL isolado e a carga de demonstração. O roteiro [qa/qa_gk199_tela.cjs](qa/qa_gk199_tela.cjs) usa os dados de [qa/qa_gk199_preparar.py](qa/qa_gk199_preparar.py): um administrador, um cliente e um jogo com pedido pago. **21 de 21 verificações passaram:**
+
+| Caso | Na tela |
+|---|---|
+| 035 | A listagem mostra situação (Ativo ou Inativo) e estoque. O cadastro pela tela mostra "Jogo cadastrado." e a linha nova. O jogo aparece na busca e na página pública `/jogos/{id}`, com preço, plataforma e classificação corretos. No celular (360 px), não há rolagem horizontal |
+| 036 | A tela avisa sem chamar a API: slug inválido, preço negativo ou com 3 casas e capa sem http(s). Com slug repetido (409), aparece "Já existe um jogo com esse slug." e os campos ficam preenchidos. Nada é gravado. O nome é limitado a 150 caracteres no campo, então a O-1 não aparece pela tela |
+| 037 | A edição carrega o preço atual (59,90). Ao salvar 79,90, aparece "Alterações salvas.", e a listagem e o catálogo mostram o preço novo |
+| 038 | Desativar abre uma confirmação que avisa que pedidos e chaves são preservados. Cancelar não desativa. Confirmar mostra "Jogo desativado.": o jogo fica Inativo, sem o botão Desativar, e some do catálogo (404). O comprador continua vendo a chave na biblioteca e o jogo no pedido |
+| 039 e 040 | O cliente vê "Esta área é exclusiva de administradores.". Com token adulterado, a tela volta para `/login?expirada=1` |
+
+Evidência: [GK-199-tela-2026-12-17.json](GK-199-tela-2026-12-17.json). As capturas ficam com o QA.
+
+**O-4 (mensagem, baixa, Q-06):** o formulário de jogo usa `required` sem `noValidate`. Com o formulário vazio, o próprio navegador barra o envio (0 chamadas à API, foco no Nome) e mostra a mensagem dele, que depende do idioma do navegador. A mensagem própria "Preencha os campos obrigatórios." não chega a aparecer. O login e o cadastro usam `noValidate`, com mensagens próprias em português. **Sugestão:** acrescentar `noValidate` ao formulário.
+
+**Situação da GK-200:** cenários 1 e 2 aprovados na API (`main`) e na tela (PR #108, local). Faltam o merge do #108 e a conferência dos fluxos de administrador na homologação.
+
 ## Indicadores parciais (17/12)
 
-- **Q-08:** 8 de 20 casos da Sprint 5 executados pelo QA (QA-R3-035 a 041 e 050). Os casos 035 a 041 serão repetidos na versão integrada.
+- **Q-08:** 8 de 20 casos da Sprint 5 executados pelo QA (QA-R3-035 a 041 e 050). Os casos 035 a 041 foram repetidos na `main` `fa040e3` à noite (7/7), e a tela do 035 ao 038 foi validada no PR #108.
 - **Q-02:** as 5 rotas novas da GK-21 e GK-50 estão no inventário GK-49 do PR #106, e a do lote está no PR #104. Nenhuma está na `main` ainda.
 - **Q-07:** 0 bugs críticos ou altos. A O-1 é de baixa severidade.
-- **Q-11 e Q-12:** nenhum PR da Sprint 5 mesclado até as 9h de 17/12.
+- **Q-11 e Q-12:** 1 de 1. O PR #106 foi mesclado às 9h57, com aprovação do QA, e a CI da `main` `fa040e3` passou.
