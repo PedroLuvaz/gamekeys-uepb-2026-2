@@ -29,7 +29,7 @@ Registro da tarde de 20/12 (Fortaleza). Cobre a conta de administrador de teste 
 
 ## 3\. Integração Jira–GitHub (GK-197, QA-R3-053)
 
-O app GitHub for Atlassian foi instalado no Jira e conectado ao repositório `PedroLuvaz/gamekeys-uepb-2026-2` em 20/12. Leitura do campo "Desenvolvimento" pela API do Jira, às 14h55:
+O app GitHub for Atlassian foi instalado no Jira e conectado ao repositório `PedroLuvaz/gamekeys-uepb-2026-2` em 20/12. Leitura do campo "Desenvolvimento" pela API do Jira, às 14h51:
 
 | Card | Painel Desenvolvimento |
 |---|---|
@@ -43,9 +43,9 @@ O app GitHub for Atlassian foi instalado no Jira e conectado ao repositório `Pe
 
 ## 4\. Resultado do teste ao vivo
 
-- O [PR #112](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/pull/112) foi aberto às 14h51. Às 14h55, o campo "Desenvolvimento" da GK-197 já mostrava **1 PR aberto**, vindo da instância GitHub.
+- O [PR #112](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/pull/112) foi aberto às 14h51. Às 14h53, o campo "Desenvolvimento" da GK-197 já mostrava **1 PR aberto**, vindo da instância GitHub.
 - **QA-R3-053: aprovado para PR.** Uma chave no título, na branch e no commit liga o PR ao card sem nenhum passo manual.
 - O resumo do campo mostra só o item mais avançado, que é o PR. A branch e o commit são conferidos na tela do card.
-- A GK-22, a GK-51 e a GK-196 seguiam vazias às 14h55, mesmo com a chave no PR #104 e na branch `docs/GK-196-relatorio-final-r3`. Isso depende da sincronização do histórico e será conferido de novo antes do fechamento.
+- A GK-22, a GK-51 e a GK-196 seguiam vazias às 14h53, mesmo com a chave no PR #104 e na branch `docs/GK-196-relatorio-final-r3`. Isso depende da sincronização do histórico e será conferido de novo antes do fechamento.
 
 **Pendente:** confirmar se o Rodrigo tem a permissão View Development Tools no projeto GK. Sem ela, ele não vê o painel.
