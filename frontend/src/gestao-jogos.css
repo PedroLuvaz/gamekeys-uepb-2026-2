@@ -1,0 +1,299 @@
+.administracao-pagina [data-cy="administracao-autorizada"] {
+  margin-bottom: 18px;
+  text-align: left;
+  padding: 17px 24px;
+  background: #f0ebfc;
+  border-color: #e7dff9;
+}
+
+.administracao-pagina [data-cy="administracao-autorizada"] .sobretitulo,
+.administracao-pagina [data-cy="administracao-autorizada"] p {
+  display: none;
+}
+
+.administracao-pagina [data-cy="administracao-autorizada"] h2 {
+  font-size: 19px;
+  letter-spacing: -0.35px;
+}
+
+.gestao-jogos {
+  margin-bottom: 48px;
+}
+
+.gestao-jogos-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 19px 0;
+}
+
+.gestao-jogos h2,
+.gestao-jogos-painel h3 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 25px;
+  letter-spacing: -0.7px;
+}
+
+.gestao-jogos-topo p,
+.gestao-jogos-identidade p,
+.gestao-jogos-estoque,
+.gestao-jogos-paginacao,
+.gestao-jogos-painel > p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.gestao-jogos-topo p {
+  margin-top: 4px;
+}
+
+.gestao-jogos-corpo {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.gestao-jogos-listagem,
+.gestao-jogos-painel {
+  border: 1px solid var(--linha);
+  border-radius: 14px;
+  background: #fff;
+  min-width: 0;
+}
+
+.gestao-jogos-listagem {
+  flex: 1;
+}
+
+.gestao-jogos-lista {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.gestao-jogos-linha {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  justify-content: space-between;
+  padding: 15px 19px;
+}
+
+.gestao-jogos-linha + .gestao-jogos-linha,
+.gestao-jogos-paginacao {
+  border-top: 1px solid var(--linha);
+}
+
+.gestao-jogos-identidade {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.gestao-jogos-identidade h3 {
+  font-size: 16px;
+}
+
+.gestao-jogos-identidade p {
+  margin-top: 3px;
+}
+
+.gestao-jogos-capa {
+  flex: 0 0 62px;
+  width: 62px;
+}
+
+.gestao-jogos-capa .arte-jogo {
+  width: 100%;
+  height: 44px;
+  aspect-ratio: auto;
+  border-radius: 7px;
+}
+
+.gestao-jogos-capa .arte-legenda {
+  display: none;
+}
+
+.gestao-jogos-estoque {
+  display: grid;
+  gap: 4px;
+  min-width: 76px;
+}
+
+.gestao-jogos-ativo,
+.gestao-jogos-inativo {
+  justify-self: start;
+  border-radius: 999px;
+  padding: 3px 9px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.gestao-jogos-ativo {
+  background: #e9f8dd;
+  color: #3b6025;
+}
+
+.gestao-jogos-inativo {
+  background: #eeedf2;
+  color: #595566;
+}
+
+.gestao-jogos-painel {
+  flex: 0 1 400px;
+  max-width: 45%;
+  display: grid;
+  gap: 15px;
+  padding: 22px;
+}
+
+.gestao-jogos-painel > p {
+  line-height: 1.55;
+}
+
+.gestao-jogos-painel form,
+.gestao-jogos-painel fieldset {
+  display: grid;
+  gap: 14px;
+}
+
+.gestao-jogos-painel fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+.gestao-jogos-painel label {
+  display: grid;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.gestao-jogos-painel :is(input, textarea, select) {
+  width: 100%;
+  border: 1px solid #d7d6df;
+  border-radius: 8px;
+  padding: 9px 10px;
+  color: inherit;
+  background: #fbfbfc;
+  font: inherit;
+  font-weight: 400;
+}
+
+.gestao-jogos-painel textarea {
+  resize: vertical;
+}
+
+.gestao-jogos-painel :is(input, textarea, select):focus-visible {
+  outline: 2px solid var(--roxo);
+  outline-offset: 2px;
+}
+
+.gestao-jogos-campos {
+  display: grid;
+  gap: 14px 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.gestao-jogos-acoes,
+.gestao-jogos-paginacao {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.gestao-jogos-paginacao {
+  justify-content: center;
+  padding: 13px 10px;
+  gap: 12px;
+}
+
+.gestao-jogos .gestao-jogos-secundario,
+.gestao-jogos .gestao-jogos-texto-perigo {
+  color: #4d385f;
+  background: #f3eff8;
+}
+
+.gestao-jogos .gestao-jogos-secundario:hover {
+  background: #e9e0f4;
+}
+
+.gestao-jogos .gestao-jogos-texto-perigo {
+  color: #913447;
+  background: #fcf0f2;
+}
+
+.gestao-jogos .gestao-jogos-texto-perigo:hover {
+  background: #f9e2e6;
+}
+
+.gestao-jogos .gestao-jogos-perigo {
+  background: #913447;
+}
+
+.gestao-jogos .gestao-jogos-perigo:hover {
+  background: #792a3a;
+}
+
+.gestao-jogos-estado {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 32px 18px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.gestao-jogos-sucesso {
+  border-radius: 8px;
+  padding: 11px 15px;
+  margin-bottom: 15px;
+  background: #e9f8dd;
+  color: #3b6025;
+}
+
+@media (max-width: 960px) {
+  .gestao-jogos-corpo {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .gestao-jogos-painel {
+    flex: initial;
+    max-width: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .gestao-jogos-linha {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
+    padding: 13px 12px;
+  }
+
+  .gestao-jogos-linha .gestao-jogos-acoes {
+    grid-column: 1 / -1;
+  }
+
+  .gestao-jogos-capa {
+    flex-basis: 46px;
+    width: 46px;
+  }
+}
+
+@media (max-width: 340px) {
+  .gestao-jogos-campos {
+    grid-template-columns: 1fr;
+  }
+}

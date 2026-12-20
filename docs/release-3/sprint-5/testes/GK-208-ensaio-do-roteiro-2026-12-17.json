@@ -1,0 +1,177 @@
+{
+  "roteiro": "qa_gk74_conferencia.py (GK-208)",
+  "data_utc": "2026-12-17T12:18:56+00:00",
+  "api": "http://127.0.0.1:8106",
+  "versao_api": {
+    "commit": "desenvolvimento"
+  },
+  "commit_local": "76021ed",
+  "metodo_de_tempo": "time.perf_counter em volta da chamada HTTP (ponta a ponta no cliente)",
+  "casos": {
+    "A_controle_valido": {
+      "linhas_enviadas": 500,
+      "status_http": 201,
+      "status_esperado": 201,
+      "duracao_s": 0.046,
+      "chaves_do_jogo_antes_depois": [
+        0,
+        500
+      ],
+      "estoque_antes_depois": [
+        0,
+        500
+      ],
+      "inseridas": 500,
+      "outros_jogos_inalterados": true,
+      "problemas": null,
+      "mensagem": null,
+      "aprovado": true
+    },
+    "B_chave_existente_linha_250": {
+      "linhas_enviadas": 500,
+      "status_http": 409,
+      "status_esperado": 409,
+      "duracao_s": 0.009,
+      "chaves_do_jogo_antes_depois": [
+        500,
+        500
+      ],
+      "estoque_antes_depois": [
+        500,
+        500
+      ],
+      "inseridas": 0,
+      "outros_jogos_inalterados": true,
+      "problemas": [
+        {
+          "linha": 250,
+          "motivo": "Chave já cadastrada no sistema."
+        }
+      ],
+      "mensagem": "Lote recusado: problema na linha 250. Nenhuma chave foi gravada.",
+      "aprovado": true
+    },
+    "C_duplicidade_interna_linha_400": {
+      "linhas_enviadas": 500,
+      "status_http": 409,
+      "status_esperado": 409,
+      "duracao_s": 0.007,
+      "chaves_do_jogo_antes_depois": [
+        500,
+        500
+      ],
+      "estoque_antes_depois": [
+        500,
+        500
+      ],
+      "inseridas": 0,
+      "outros_jogos_inalterados": true,
+      "problemas": [
+        {
+          "linha": 400,
+          "motivo": "Chave repetida no próprio lote (igual à linha 100)."
+        }
+      ],
+      "mensagem": "Lote recusado: problema na linha 400. Nenhuma chave foi gravada.",
+      "aprovado": true
+    },
+    "D_falha_antes_do_commit_linha_300": {
+      "linhas_enviadas": 500,
+      "status_http": 503,
+      "status_esperado": 503,
+      "duracao_s": 0.009,
+      "chaves_do_jogo_antes_depois": [
+        500,
+        500
+      ],
+      "estoque_antes_depois": [
+        500,
+        500
+      ],
+      "inseridas": 0,
+      "outros_jogos_inalterados": true,
+      "problemas": null,
+      "mensagem": "Cadastro de chaves temporariamente indisponível. Nenhuma chave foi gravada.",
+      "aprovado": true
+    },
+    "D2_reenvio_sem_falha": {
+      "linhas_enviadas": 500,
+      "status_http": 201,
+      "status_esperado": 201,
+      "duracao_s": 0.032,
+      "chaves_do_jogo_antes_depois": [
+        500,
+        1000
+      ],
+      "estoque_antes_depois": [
+        500,
+        1000
+      ],
+      "inseridas": 500,
+      "outros_jogos_inalterados": true,
+      "problemas": null,
+      "mensagem": null,
+      "aprovado": true
+    },
+    "E1_repete_B": {
+      "linhas_enviadas": 500,
+      "status_http": 409,
+      "status_esperado": 409,
+      "duracao_s": 0.007,
+      "chaves_do_jogo_antes_depois": [
+        1000,
+        1000
+      ],
+      "estoque_antes_depois": [
+        1000,
+        1000
+      ],
+      "inseridas": 0,
+      "outros_jogos_inalterados": true,
+      "problemas": [
+        {
+          "linha": 250,
+          "motivo": "Chave já cadastrada no sistema."
+        }
+      ],
+      "mensagem": "Lote recusado: problema na linha 250. Nenhuma chave foi gravada.",
+      "aprovado": true
+    },
+    "E2_repete_C": {
+      "linhas_enviadas": 500,
+      "status_http": 409,
+      "status_esperado": 409,
+      "duracao_s": 0.005,
+      "chaves_do_jogo_antes_depois": [
+        1000,
+        1000
+      ],
+      "estoque_antes_depois": [
+        1000,
+        1000
+      ],
+      "inseridas": 0,
+      "outros_jogos_inalterados": true,
+      "problemas": [
+        {
+          "linha": 400,
+          "motivo": "Chave repetida no próprio lote (igual à linha 100)."
+        }
+      ],
+      "mensagem": "Lote recusado: problema na linha 400. Nenhuma chave foi gravada.",
+      "aprovado": true
+    }
+  },
+  "migracoes": [
+    "0001_core_e_catalogo.sql",
+    "0002_permissoes_equipe.sql",
+    "0003_carrinho.sql",
+    "0004_reserva_chaves.sql",
+    "0005_pagamento_e_entrega.sql",
+    "0006_historico_status_pedido.sql",
+    "0007_leitura_registro_migracoes.sql",
+    "0008_historico_pedidos.sql",
+    "0009_cancelamento_pedido.sql"
+  ],
+  "todos_aprovados": true
+}

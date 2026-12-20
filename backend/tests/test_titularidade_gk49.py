@@ -27,6 +27,10 @@ from app.servicos import historico_pedidos
 INVENTARIO = {
     ("GET", "/auth/me"): "Devolve só a conta do token.",
     ("GET", "/administracao"): "Exige perfil administrador lido do banco (GK-19).",
+    (
+        "POST",
+        "/administracao/jogos/{jogo_id}/chaves/lote",
+    ): "Exige perfil administrador (GK-19/GK-50); cliente recebe 403 e nada é gravado.",
     ("GET", "/carrinho"): "Carrinho do dono do token; não aceita identificador de cliente.",
     ("POST", "/carrinho/itens"): "Inclui no carrinho do token; campos extras são recusados.",
     ("PATCH", "/carrinho/itens/{jogo_id}"): "jogo_id é do catálogo; altera só o carrinho do token.",
@@ -40,6 +44,11 @@ INVENTARIO = {
     ("POST", "/pedidos/{pedido_id}/pagamento"): "Pedido de outro cliente responde 404 sem pagar.",
     ("POST", "/pedidos/{pedido_id}/cancelamento"): "Pedido alheio responde 404 sem cancelar.",
     ("GET", "/biblioteca"): "Chaves só dos pedidos do token; IDs na URL são ignorados.",
+    ("GET", "/administracao/jogos"): "Listagem completa restrita a administradores.",
+    ("GET", "/administracao/categorias"): "Lista administrativa restrita por perfil.",
+    ("POST", "/administracao/jogos"): "Cadastro restrito a administradores.",
+    ("PUT", "/administracao/jogos/{jogo_id}"): "Edição restrita a administradores.",
+    ("DELETE", "/administracao/jogos/{jogo_id}"): "Desativação restrita por perfil.",
 }
 
 
@@ -95,6 +104,14 @@ def test_cliente_a_nao_ve_nem_altera_dados_do_cliente_b(acervo, monkeypatch):  #
     r = chamar("GET", "/auth/me", headers_a, params=identidade_b)
     assert r.status_code == 200 and r.json()["id"] == cliente_a.id and sem_dados_de_b(r)
     r = chamar("GET", "/administracao", headers_a, params=identidade_b)
+    assert r.status_code == 403 and sem_dados_de_b(r)
+    r = chamar(
+        "POST",
+        "/administracao/jogos/{jogo_id}/chaves/lote",
+        headers_a,
+        parametros={"jogo_id": jogo_b},
+        json={"codigos": "QA-GK49-" + uuid4().hex},
+    )
     assert r.status_code == 403 and sem_dados_de_b(r)
 
     # Carrinho: A não vê o carrinho de B nem mexe nele pelo jogo que B colocou.
@@ -181,6 +198,19 @@ def test_cliente_a_nao_ve_nem_altera_dados_do_cliente_b(acervo, monkeypatch):  #
             ).fetchone()[0]
             == 0
         )
+
+    # Catálogo administrativo: cliente não lê, cadastra, edita ou desativa jogos.
+    for metodo, modelo in (
+        ("GET", "/administracao/jogos"),
+        ("GET", "/administracao/categorias"),
+        ("POST", "/administracao/jogos"),
+        ("PUT", "/administracao/jogos/{jogo_id}"),
+        ("DELETE", "/administracao/jogos/{jogo_id}"),
+    ):
+        corpo = {"json": {}} if metodo in ("POST", "PUT") else {}
+        parametros = {"jogo_id": jogo_b} if "{jogo_id}" in modelo else {}
+        r = chamar(metodo, modelo, headers_a, parametros=parametros, **corpo)
+        assert r.status_code == 403 and sem_dados_de_b(r)
 
     # Toda rota do inventário foi chamada pelo cliente errado.
     assert exercitadas == set(INVENTARIO)

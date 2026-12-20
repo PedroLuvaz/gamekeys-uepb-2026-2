@@ -1,0 +1,57 @@
+{
+  "ambiente": "https://gamekeys-web.vercel.app",
+  "executado_em_utc": "2026-12-16T02:36:41.770Z",
+  "resultados": [
+    {
+      "aparelho": "Android 360x800",
+      "viewport": "360x800",
+      "botao_texto": "Confirmar pagamento",
+      "botao_altura_px": 41,
+      "botao_largura_px": 270,
+      "botao_topo_px": 760,
+      "visivel_sem_rolar": false,
+      "rolagem_necessaria_px": 1,
+      "opcoes_de_pagamento": 3,
+      "rolagem_horizontal": false,
+      "cores": {
+        "fundo": "rgb(184, 245, 106)",
+        "texto": "rgb(32, 27, 56)"
+      },
+      "pedido_cancelado": true
+    },
+    {
+      "aparelho": "Pixel 7",
+      "viewport": "412x839",
+      "botao_texto": "Confirmar pagamento",
+      "botao_altura_px": 41,
+      "botao_largura_px": 322,
+      "botao_topo_px": 760,
+      "visivel_sem_rolar": true,
+      "rolagem_necessaria_px": 0,
+      "opcoes_de_pagamento": 3,
+      "rolagem_horizontal": false,
+      "cores": {
+        "fundo": "rgb(184, 245, 106)",
+        "texto": "rgb(32, 27, 56)"
+      },
+      "pedido_cancelado": true
+    },
+    {
+      "aparelho": "iPhone 13",
+      "viewport": "390x664",
+      "botao_texto": "Confirmar pagamento",
+      "botao_altura_px": 41,
+      "botao_largura_px": 300,
+      "botao_topo_px": 760,
+      "visivel_sem_rolar": false,
+      "rolagem_necessaria_px": 137,
+      "opcoes_de_pagamento": 3,
+      "rolagem_horizontal": false,
+      "cores": {
+        "fundo": "rgb(184, 245, 106)",
+        "texto": "rgb(32, 27, 56)"
+      },
+      "pedido_cancelado": true
+    }
+  ]
+}

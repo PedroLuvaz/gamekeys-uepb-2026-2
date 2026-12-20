@@ -12,6 +12,7 @@ MENSAGENS_POR_CAMPO = {
     "chave_idempotencia": "Informe um identificador de reserva válido.",
     "metodo": "Escolha cartão, Pix ou boleto.",
     "pedido_id": "Informe um pedido válido.",
+    "codigos": "Cole as chaves do lote, uma por linha.",
 }
 
 
