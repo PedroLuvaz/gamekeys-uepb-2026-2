@@ -49,7 +49,7 @@ Legenda: **OK** comprovado; **PARCIAL** comprovado fora da versão integrada; **
 4. **Evidências a completar:** anexar a saída do smoke (052).
 5. **Limpeza da homologação:** desativar a conta de administrador de teste e conferir as contas descartáveis do smoke.
 
-O aceite de cada história e do driver é do PO, na Review. O QA não move cards para Concluído.
+O aceite de cada história e do driver é do PO, na Review. O QA não move histórias nem o driver para Concluído; só a própria subtarefa de revisão (GK-208).
 
 **Nota sobre a GK-51:** em 16/12 às 15h56, um comentário feito na conta do Pedro descreve outra implementação: branch `feature/GK-51-cadastro-chaves-lote-tudo-ou-nada`, commit `4ec3ca3`, "ainda local, sem PR", rota `POST /administracao/jogos/{jogo_id}/chaves`. O mesmo comentário moveu o card de "Em revisão" para "Em andamento". Esse branch não existe no GitHub em 17/12. A implementação em revisão é a do PR #104 (`/chaves/lote`). Este documento considera só o #104, até a equipe decidir. **Atualização de 18/12:** por decisão do Pedro, a GK-51 voltou para "Em revisão". A implementação válida é a do PR #104, e o branch local de 16/12 não segue.
 
