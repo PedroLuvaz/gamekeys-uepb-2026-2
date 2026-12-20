@@ -14,7 +14,8 @@ Pré-condições, conferidas só com leituras antes de criar qualquer dado de te
 - COMMIT_ESPERADO, ADMIN_EMAIL e ADMIN_SENHA definidas;
 - a API publicada no commit esperado (SHA completo ou prefixo de 7 ou mais caracteres);
 - o banco respondendo;
-- as rotas de administração e de lote publicadas;
+- as rotas de administração e de lote publicadas e protegidas (401 sem token; a homologação não
+  expõe /openapi.json, então cada rota é sondada sem token, o que não grava nada);
 - o login do administrador funcionando, com acesso à área administrativa.
 Se alguma falhar, o roteiro para com código 2 e diz o motivo, sem criar nada.
 
@@ -40,13 +41,18 @@ SAIDA = os.environ.get("SAIDA", "qa_r3_052_resultado.json")
 OBRIGATORIAS = ("COMMIT_ESPERADO", "ADMIN_EMAIL", "ADMIN_SENHA")
 NEGADO = "Esta área é exclusiva de administradores."
 ROTA_DO_LOTE = "/administracao/jogos/{jogo_id}/chaves/lote"
-ROTAS_EXIGIDAS = {
-    "/administracao",
-    "/administracao/jogos",
-    "/administracao/categorias",
-    "/administracao/jogos/{jogo_id}",
-    ROTA_DO_LOTE,
-}
+# A homologação roda em modo produção, sem /openapi.json. Por isso cada rota é sondada sem
+# token: 401 mostra que ela existe e está protegida; 404 ou 405 mostram que não foi publicada.
+# Sem token, a API recusa antes de ler o corpo, então nada é gravado.
+ROTAS_EXIGIDAS = (
+    ("GET", "/administracao"),
+    ("GET", "/administracao/jogos"),
+    ("GET", "/administracao/categorias"),
+    ("POST", "/administracao/jogos"),
+    ("PUT", "/administracao/jogos/1"),
+    ("DELETE", "/administracao/jogos/1"),
+    ("POST", ROTA_DO_LOTE.format(jogo_id=1)),
+)
 res = []
 resumo = {"api": API, "commit_publicado": None, "precondicoes": [], "verificacoes": res}
 
@@ -157,13 +163,17 @@ def precondicoes(commit, admin_email, admin_senha):
         else str(banco.status_code),
     ):
         motivos.append("O banco não respondeu em /saude/banco.")
-    faltam = sorted(ROTAS_EXIGIDAS - set(c.get("/openapi.json").json()["paths"]))
+    faltam = []
+    for metodo, rota in ROTAS_EXIGIDAS:
+        status = c.request(metodo, rota).status_code
+        if status != 401:
+            faltam.append(f"{metodo} {rota} ({status})")
     if not ok(
         "Rotas de administração e de lote publicadas",
         not faltam,
-        f"faltam {faltam}" if faltam else "todas publicadas",
+        f"sem 401: {faltam}" if faltam else "todas respondem 401 sem token",
     ):
-        motivos.append(f"Rotas não publicadas: {', '.join(faltam)}.")
+        motivos.append(f"Rotas não publicadas ou sem proteção: {', '.join(faltam)}.")
     adm = entrar(admin_email, admin_senha)
     perfil = c.get("/administracao", headers=adm) if adm else None
     if not ok(
