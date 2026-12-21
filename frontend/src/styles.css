@@ -972,6 +972,12 @@ p {
   .carrinho-grade {
     grid-template-columns: 1fr;
   }
+  .pedido-pagina .resumo-carrinho {
+    grid-row: 1;
+  }
+  .pedido-pagina .pedido-conteudo {
+    grid-row: 2;
+  }
   .resumo-carrinho {
     position: static;
   }
@@ -1683,6 +1689,10 @@ p {
   opacity: 0.7;
 }
 @media (max-width: 640px) {
+  .pedido-pagina [data-cy="confirmar-pagamento"] {
+    width: 100%;
+    min-height: 48px;
+  }
   .itens-pedido {
     table-layout: fixed;
     font-size: 12px;
