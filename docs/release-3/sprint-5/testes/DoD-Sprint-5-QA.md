@@ -47,7 +47,7 @@ Legenda: **OK** comprovado; **PARCIAL** comprovado fora da versão integrada; **
 2. **QA-R3-053:** os vínculos novos entre Jira e GitHub funcionam, mas a GK-22, a GK-51 e a GK-196 não mostram o histórico. Basta reiniciar a sincronização do histórico no app.
 3. **Observações O-1 e O-4:** de baixa severidade, mantidas sem card por decisão registrada em 18/12.
 4. **Evidências a completar:** anexar a saída do smoke (052).
-5. **Limpeza da homologação:** desativar a conta de administrador de teste e conferir as contas descartáveis do smoke.
+5. **Limpeza da homologação:** concluída em 20/12. A conta de administrador de teste e as contas do smoke foram desativadas, e o login da conta de teste responde 401. Os jogos de teste ficaram inativos.
 
 O aceite de cada história e do driver é do PO, na Review. O QA não move histórias nem o driver para Concluído; só a própria subtarefa de revisão (GK-208).
 
@@ -63,6 +63,5 @@ O aceite de cada história e do driver é do PO, na Review. O QA não move hist�
 
 ## Próximos passos
 
-- **Banco da homologação:** desativar a conta de administrador de teste e conferir as contas do smoke.
 - **Se a GK-189 for ajustada antes da Review:** executar o QA-R3-051 e refazer este corte.
 - **22/12:** Review e aceite do PO. Depois, fechar o Relatório Final de Qualidade R3 ([GK-196](https://pedrolucas0721.atlassian.net/browse/GK-196)).

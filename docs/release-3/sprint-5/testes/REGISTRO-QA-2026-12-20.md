@@ -132,9 +132,12 @@ Em todos os casos, os outros jogos ficaram iguais.
   - 74 (smoke);
   - 75 (GK-74).
 - **Limpeza:** os jogos de teste estão desativados, não apagados. É a regra da desativação lógica (RQ-06). Os códigos são sintéticos.
-- **Pendente no banco:**
-  - desativar a conta de administrador de teste (id 29);
-  - conferir as contas descartáveis do smoke (`qa-smoke-s5-…@example.com`) e os pedidos delas.
+- **Limpeza no banco (20/12, noite):** o Pedro desativou no Neon (branch de homologação, sem apagar nada) a conta de administrador de teste (id 29) e as contas descartáveis do smoke (`qa-smoke-s5-…@example.com`).
+- **Conferência do QA às 22h50, pela API:**
+  - o login da conta 29 agora responde 401, e `/administracao` com ela também;
+  - o catálogo público continua com 23 jogos;
+  - a homologação segue em `a9d397f`.
+- A senha da conta de teste foi apagada do ambiente do QA.
 
 ## 11\. Matriz da Sprint 5 (QA-R3-035 a 054)
 
