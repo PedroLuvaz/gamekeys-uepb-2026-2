@@ -16,11 +16,11 @@ O GameKeys controla o estoque de chaves, os pedidos e a entrega, mantendo separa
 
 ## Equipe
 
-| Integrante | Papel na Release 1 (até 29/10) | Papel na Release 2 (03/11 a 26/11) | Papel na Release 3 (27/11 a 22/12) |
-|---|---|---|---|
-| Pedro Lucas Vaz de Andrade | Product Owner e DevOps | Scrum Master | QA |
-| Wagner Tiburcio da Silva Junior | QA | Product Owner e DevOps | Scrum Master |
-| Rodrigo Almeida Gomes | Scrum Master | QA | Product Owner e DevOps |
+| Integrante | Papel na Release 1 (até 29/10) | Papel na Release 2 (03/11 a 26/11) | Papel na Release 3 (27/11 a 22/12) | Papel planejado para a Release 4 |
+|---|---|---|---|---|
+| Pedro Lucas Vaz de Andrade | Product Owner e DevOps | Scrum Master | QA | Product Owner e DevOps |
+| Wagner Tiburcio da Silva Junior | QA | Product Owner e DevOps | Scrum Master | QA |
+| Rodrigo Almeida Gomes | Scrum Master | QA | Product Owner e DevOps | Scrum Master |
 
 Os papéis mudam ao fim de cada release. Quem é PO também é DevOps.
 
