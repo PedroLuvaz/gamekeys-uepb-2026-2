@@ -183,7 +183,10 @@ export default function Pedido({
   const pedido = estado.tipo === "pronto" ? estado.pedido : null;
 
   return (
-    <section className="carrinho-pagina" aria-labelledby="pedido-titulo">
+    <section
+      className="carrinho-pagina pedido-pagina"
+      aria-labelledby="pedido-titulo"
+    >
       <header className="carrinho-cabecalho">
         <div>
           <span className="sobretitulo pequeno">SEU PEDIDO</span>
