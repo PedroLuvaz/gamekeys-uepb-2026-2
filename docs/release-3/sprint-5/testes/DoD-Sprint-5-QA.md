@@ -1,6 +1,6 @@
 # Verificação da DoD pelo QA — Sprint 5
 
-## GameKeys \| Release 3 \| Sprint 5 \| QA: Pedro Lucas Vaz de Andrade \| Cards GK-195 (GK-222) e GK-196 (GK-223) \| Corte parcial de 19/12/2026
+## GameKeys \| Release 3 \| Sprint 5 \| QA: Pedro Lucas Vaz de Andrade \| Cards GK-195 (GK-222) e GK-196 (GK-223) \| Corte de 20/12/2026 (parecer do QA)
 
 O QA confere cada item da DoD das entregas de produto e drivers da Sprint 5, com a evidência que o comprova. Segue a regra do [Plano de QA da Sprint 5](Plano-QA-Sprint-5.md), seção 5: nada é marcado por promessa ou com resultado de outra versão.
 
@@ -10,38 +10,58 @@ O QA confere cada item da DoD das entregas de produto e drivers da Sprint 5, com
 
 Legenda: **OK** comprovado; **PARCIAL** comprovado fora da versão integrada; **FALTA** não atendido no corte; **N/A** não se aplica.
 
-**Versão de aceite (candidata):** `main` em `22d798a`, com todos os PRs de produto da sprint mesclados em 18/12 e com CI e [homologação](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/actions/runs/50387717006) verdes nesse commit. A versão final é definida no fechamento.
+**Versão de aceite (candidata):** `main` em `a9d397f`, com CI [#545](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/actions/runs/50684199266) e homologação [#43](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/actions/runs/50684534819) verdes. O código do produto é o mesmo de `22d798a` (18/12); depois disso só entraram documentação e roteiros de QA. Se o código do produto mudar antes da Review, este corte precisa ser refeito.
 
-## Resumo (19/12, 21h50)
+## Resumo (20/12, 20h)
 
-| Chave | Pts | Jira (19/12) | PR revisado e integrado | Critérios validados | Testes | CI | Homologação | Documentação | Aceite PO | DoD da entrega |
+| Chave | Pts | Jira (20/12) | PR revisado e integrado | Critérios validados | Testes | CI | Homologação | Documentação | Aceite PO | DoD da entrega |
 |---|---|---|---|---|---|---|---|---|---|---|
-| [GK-21 Jogos](https://pedrolucas0721.atlassian.net/browse/GK-21) | 5 | Em revisão | OK: [#106](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/pull/106) e [#108](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/pull/108), aprovados pelo Pedro | PARCIAL: QA-R3-035 a 038 aprovados na API e na tela (`main`). Faltam os fluxos de administrador na homologação | OK (437/437 local; Cypress no CI) | OK ([run 50387161651](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/actions/runs/50387161651)) | PARCIAL: `22d798a` publicada; só leitura conferida | OK (contrato GK-21/GK-50) | FALTA | Não atendida (faltam homologação do administrador e aceite) |
-| [GK-50 Rotas admin](https://pedrolucas0721.atlassian.net/browse/GK-50) | 2 | Em andamento | OK: [#106](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/pull/106) | OK: QA-R3-039 a 041 na `main` `22d798a` (3/3, com a rota do lote) | OK | OK | PARCIAL: 401 conferido em `22d798a`; faltam o 403 do cliente e o administrador (smoke) | OK | FALTA | Não atendida (faltam smoke e aceite) |
-| [GK-22 Interface do lote](https://pedrolucas0721.atlassian.net/browse/GK-22) | 3 | Em revisão | OK: [#104](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/pull/104), aprovado pelo Wagner | OK: QA-R3-042 e 043 validados pelo Wagner ([GK-204](https://pedrolucas0721.atlassian.net/browse/GK-204), concluída) | OK (Cypress 5/5) | OK ([run 50387161651](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/actions/runs/50387161651)) | PARCIAL: `22d798a` publicada; o lote na homologação depende da conta de administrador | OK (contrato e README) | FALTA | Não atendida (faltam homologação do lote e aceite) |
-| [GK-51 Lote atômico](https://pedrolucas0721.atlassian.net/browse/GK-51) | 3 | Em revisão | OK: [#104](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/pull/104) | OK: QA-R3-044 a 047 validados pelo Wagner ([GK-206](https://pedrolucas0721.atlassian.net/browse/GK-206), concluída) | OK (19/19 na regressão focada do Wagner; 437/437 local) | OK | PARCIAL: idem | OK | FALTA | Não atendida (faltam homologação e aceite) |
-| [GK-74 Driver do lote](https://pedrolucas0721.atlassian.net/browse/GK-74) | 3 | Em andamento | N/A (medição) | FALTA: medição oficial do Rodrigo (GK-207) na homologação, que espera a conta de administrador, e revisão do Pedro (GK-208) | N/A | N/A | FALTA | PARCIAL: ensaio local do Rodrigo em `22d798a` (500 válidas em 0,069 s; linha 250 em 0,031 s, 0 inserções), que não substitui a medição | FALTA | Não atendida |
-| [GK-189 Pagamento no celular](https://pedrolucas0721.atlassian.net/browse/GK-189) | 2 | Pronto para a Sprint | FALTA: sem PR | PARCIAL: QA-R3-050 reproduzido em 15/12. O reteste (051) depende de ajuste | FALTA | N/A | FALTA | OK ([registro 15/12](REGISTRO-QA-2026-12-15.md)) | FALTA | Não atendida |
+| [GK-21 Jogos](https://pedrolucas0721.atlassian.net/browse/GK-21) | 5 | Em revisão | OK: [#106](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/pull/106) e [#108](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/pull/108), aprovados pelo Pedro | OK: QA-R3-035 a 038 na `main`; fluxo de administrador na homologação pelo smoke (052) | OK (437/437 em `a9d397f`; Cypress no CI) | OK ([#545](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/actions/runs/50684199266)) | OK: smoke 24/24 em `53e3fc9` | OK (contrato GK-21/GK-50) | FALTA | Atendida pelo QA; falta o aceite |
+| [GK-50 Rotas admin](https://pedrolucas0721.atlassian.net/browse/GK-50) | 2 | Em revisão | OK: [#106](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/pull/106) | OK: QA-R3-039 a 041 (3/3, com a rota do lote) | OK | OK | OK: 401, 403 e administrador no smoke | OK | FALTA | Atendida pelo QA; falta o aceite |
+| [GK-22 Interface do lote](https://pedrolucas0721.atlassian.net/browse/GK-22) | 3 | Em revisão | OK: [#104](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/pull/104), aprovado pelo Wagner | OK: QA-R3-042 e 043 validados pelo Wagner ([GK-204](https://pedrolucas0721.atlassian.net/browse/GK-204)) | OK (Cypress 5/5) | OK | OK: lote de 3 chaves no smoke e medição da GK-74 | OK (contrato e README) | FALTA | Atendida pela validação independente; falta o aceite |
+| [GK-51 Lote atômico](https://pedrolucas0721.atlassian.net/browse/GK-51) | 3 | Em revisão | OK: [#104](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/pull/104) | OK: QA-R3-044 a 047 validados pelo Wagner ([GK-206](https://pedrolucas0721.atlassian.net/browse/GK-206)) | OK (19/19 do Wagner; 437/437) | OK | OK: casos A e B da GK-74 | OK | FALTA | Atendida pela validação independente; falta o aceite |
+| [GK-74 Driver do lote](https://pedrolucas0721.atlassian.net/browse/GK-74) | 3 | Em andamento | N/A (medição) | OK: medição do Rodrigo ([GK-207](https://pedrolucas0721.atlassian.net/browse/GK-207)) em `53e3fc9` na homologação, revisada pelo Pedro ([GK-208](https://pedrolucas0721.atlassian.net/browse/GK-208)): 048 e 049 aprovados; C, D e E repetidos em ambiente isolado (7/7) | N/A | N/A | OK | OK ([protocolo](https://docs.google.com/document/d/1B996g5vDRLbsYpT43BOx8P3Rt90QYOFNH1TP_t4kifM/edit), [revisão](GK-208-conferencia-53e3fc9-2026-12-20.json)) | FALTA | Atendida pelo QA; falta o aceite |
+| [GK-189 Pagamento no celular](https://pedrolucas0721.atlassian.net/browse/GK-189) | 2 | Pronto para a Sprint | FALTA: sem PR | PARCIAL: QA-R3-050 reproduzido em 15/12. Reteste (051) não executado | FALTA | N/A | FALTA | OK ([registro 15/12](REGISTRO-QA-2026-12-15.md)) | FALTA | Não atendida |
 
-**Leitura em 19/12:** as quatro histórias de produto (GK-21, GK-50, GK-22 e GK-51, 13 pontos) estão integradas e publicadas em `22d798a`, com PR aprovado, testes, CI e validação independente. Para fechar a DoD, faltam:
+**Leitura em 20/12:**
+- As quatro histórias de produto (GK-21, GK-50, GK-22 e GK-51, 13 pontos) e o driver GK-74 cumprem, pelo QA, todos os itens da DoD até a homologação. Falta só o aceite do PO.
+- A GK-189 não foi ajustada.
+- Evidências: [Registro de QA 20/12](REGISTRO-QA-2026-12-20.md), seções 5 a 11.
 
-- os fluxos de administrador na homologação, que dependem da conta de administrador de teste;
-- o aceite do PO.
+## Parecer de QA (20/12/2026, 20h, Fortaleza)
 
-O driver GK-74 espera a medição oficial, e a GK-189 espera o ajuste. Evidências: [Registro de QA 19/12](REGISTRO-QA-2026-12-19.md).
+**Parecer: APROVADO COM RESSALVAS para a Review da Sprint 5, na versão `a9d397f`.**
+
+**Fundamentos:**
+- **Matriz:** 19 de 20 casos executados. São 17 aprovados, 1 aprovado com ressalva (053) e 1 que reproduziu um problema (050). Só o 051 não foi executado.
+- **Driver GK-74:** atendido, com revisão independente (GK-208).
+- **Smoke da homologação:** 24 de 24.
+- **Regressão final:** 437 de 437, com build e CI verdes.
+- **Indicadores:**
+  - Q-07: 0 defeitos críticos ou altos abertos;
+  - Q-11: 11 de 11 PRs revisados por outro integrante;
+  - Q-12: 10 de 10 commits da `main` com CI verde.
+
+**Ressalvas (nenhuma bloqueia as histórias da sprint):**
+1. **GK-189 (prioridade média, usabilidade):** sem ajuste. O pagamento funciona, mas o botão fica abaixo da dobra em telas baixas. O QA-R3-051 não foi executado. Cabe ao PO decidir se a release sai com o problema conhecido ou se ele vai para a próxima.
+2. **QA-R3-053:** os vínculos novos entre Jira e GitHub funcionam, mas a GK-22, a GK-51 e a GK-196 não mostram o histórico. Basta reiniciar a sincronização do histórico no app.
+3. **Observações O-1 e O-4:** de baixa severidade, mantidas sem card por decisão registrada em 18/12.
+4. **Evidências a completar:** anexar a saída do smoke (052).
+5. **Limpeza da homologação:** concluída em 20/12. A conta de administrador de teste e as contas do smoke foram desativadas, e o login da conta de teste responde 401. Os jogos de teste ficaram inativos.
+
+O aceite de cada história e do driver é do PO, na Review. O QA não move histórias nem o driver para Concluído; só a própria subtarefa de revisão (GK-208).
 
 **Nota sobre a GK-51:** em 16/12 às 15h56, um comentário feito na conta do Pedro descreve outra implementação: branch `feature/GK-51-cadastro-chaves-lote-tudo-ou-nada`, commit `4ec3ca3`, "ainda local, sem PR", rota `POST /administracao/jogos/{jogo_id}/chaves`. O mesmo comentário moveu o card de "Em revisão" para "Em andamento". Esse branch não existe no GitHub em 17/12. A implementação em revisão é a do PR #104 (`/chaves/lote`). Este documento considera só o #104, até a equipe decidir. **Atualização de 18/12:** por decisão do Pedro, a GK-51 voltou para "Em revisão". A implementação válida é a do PR #104, e o branch local de 16/12 não segue.
 
 ## Itens fora das histórias
 
-| Item | Situação em 19/12 | Evidência |
+| Item | Situação em 20/12 | Evidência |
 |---|---|---|
-| Rastreabilidade Jira–GitHub ([GK-197](https://pedrolucas0721.atlassian.net/browse/GK-197)) | FALTA. Em 18/12, o painel "Desenvolvimento" continuava vazio. O Rodrigo vinculou o #104 e o #105 como links externos, mas a sincronização ainda não está configurada | [Registro de QA 19/12](REGISTRO-QA-2026-12-19.md) e comentários da GK-197 |
-| Release Notes R3 no Jira ([GK-193](https://pedrolucas0721.atlassian.net/browse/GK-193)) | A versão "Release 3" existe, com data de 22/12 e link para o rascunho no Drive. Ainda não foi liberada | Campo `fixVersions` das histórias |
-| Pipeline e homologação ([GK-194](https://pedrolucas0721.atlassian.net/browse/GK-194)) | Homologação em `22d798a`, a mesma versão da `main`. O CI da `main` passou em 7/7 na sprint. O smoke final (052) fica para 21/12 | `/saude/versao` e `versao.json` em 19/12; [Registro de QA 19/12](REGISTRO-QA-2026-12-19.md) |
+| Rastreabilidade Jira–GitHub ([GK-197](https://pedrolucas0721.atlassian.net/browse/GK-197)) | OK com ressalva: o GitHub for Atlassian foi instalado em 20/12, e o PR #112 apareceu na GK-197 em 2 minutos. A GK-22, a GK-51 e a GK-196 continuam sem o histórico | [Registro de QA 20/12](REGISTRO-QA-2026-12-20.md), seções 3, 4 e 9 |
+| Release Notes R3 no Jira ([GK-193](https://pedrolucas0721.atlassian.net/browse/GK-193)) | A versão "Release 3" existe, com data de 22/12. Ainda não foi liberada | Campo `fixVersions` das histórias |
+| Pipeline e homologação ([GK-194](https://pedrolucas0721.atlassian.net/browse/GK-194)) | OK: a homologação está em `a9d397f`, a mesma versão da `main`. CI da `main` 10/10 na sprint. Smoke 24/24 em `53e3fc9` | [Registro de QA 20/12](REGISTRO-QA-2026-12-20.md), seções 5, 7 e 10 |
 
-## Próximos cortes
+## Próximos passos
 
-- Depois de cada merge: repetir os casos do QA na `main` e registrar o commit.
-- 21/12: regressão completa (QA-R3-054) e smoke da homologação (QA-R3-052).
-- 22/12: conferência final para a Review e o Relatório Final de Qualidade R3 (GK-196).
+- **Se a GK-189 for ajustada antes da Review:** executar o QA-R3-051 e refazer este corte.
+- **22/12:** Review e aceite do PO. Depois, fechar o Relatório Final de Qualidade R3 ([GK-196](https://pedrolucas0721.atlassian.net/browse/GK-196)).
