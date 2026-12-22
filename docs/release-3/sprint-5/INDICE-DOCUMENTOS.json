@@ -1,0 +1,453 @@
+{
+  "preparedAt": "2026-12-13",
+  "release": "Release 3",
+  "sprint": "Sprint 5",
+  "sprintId": 40,
+  "period": {
+    "start": "2026-12-15",
+    "end": "2026-12-22",
+    "status": "entregas concluídas em 21/12; sprint ativa até encerramento manual"
+  },
+  "points": 33,
+  "owners": {
+    "Wagner": 10,
+    "Pedro": 10,
+    "Rodrigo": 13
+  },
+  "driveFolder": "https://drive.google.com/drive/folders/1oVCDWW1cuWwKn5j5KKDoTU6oa6TpCbiJ",
+  "qualityFolder": "https://drive.google.com/drive/folders/1OEVGUu4Tjdq-UWKTOui0KSgXJL6hVrgf",
+  "documents": [
+    {
+      "ref": "planning",
+      "title": "GameKeys - Ata da Planning - Sprint 5",
+      "owner": "Wagner",
+      "cards": [
+        "GK-190",
+        "GK-211"
+      ],
+      "path": "docs/release-3/sprint-5/Ata-Planning-Sprint-5.docx",
+      "readableCopy": "docs/release-3/sprint-5/Ata-Planning-Sprint-5.md",
+      "driveUrl": "https://docs.google.com/document/d/1WtYuP-_Crt2UGvPRpkPoPot29jLxJpwNhJuB1nxfjW0/edit?usp=drivesdk",
+      "sourceTemplateId": "1vZ-HyL7qzG56UF7XCr4tA6-eM93trsfefqhOebwr5os",
+      "state": "confirmado / consolidado em 21/12; consultar a fonte e o card",
+      "domainEditor": "gsuite.uepb.edu.br"
+    },
+    {
+      "ref": "results",
+      "title": "GameKeys - Acompanhamento e Resultados - Sprint 5",
+      "owner": "Wagner",
+      "cards": [
+        "GK-191",
+        "GK-213",
+        "GK-215",
+        "GK-216"
+      ],
+      "path": "docs/release-3/sprint-5/Acompanhamento-e-Resultados-Sprint-5.docx",
+      "readableCopy": "docs/release-3/sprint-5/Acompanhamento-e-Resultados-Sprint-5.md",
+      "driveUrl": "https://docs.google.com/document/d/1-stKNAXT62geVKOiGOXzQV8vlLp-YTHgjFFnAYg0ryU/edit?usp=drivesdk",
+      "sourceTemplateId": "1dnJtUIsGdtrfEzQE59f_-gBvbER_oQbhG32hsmRUJ7w",
+      "state": "confirmado / consolidado em 21/12; consultar a fonte e o card",
+      "domainEditor": "gsuite.uepb.edu.br"
+    },
+    {
+      "ref": "review",
+      "title": "GameKeys - Ata da Review - Sprint 5",
+      "owner": "Wagner",
+      "cards": [
+        "GK-190",
+        "GK-212"
+      ],
+      "path": "docs/release-3/sprint-5/Ata-Review-Sprint-5.docx",
+      "readableCopy": "docs/release-3/sprint-5/Ata-Review-Sprint-5.md",
+      "driveUrl": "https://docs.google.com/document/d/19Ep9Qp9Bv-SrutXuVQcnJSYsFftIN8qoZCYO7_4AFro/edit?usp=drivesdk",
+      "sourceTemplateId": "1j5K4CcgdHeL0Xgp8rvVXoY77CSl5wf__Ncpmj5iIbVM",
+      "state": "confirmado / consolidado em 21/12; consultar a fonte e o card",
+      "domainEditor": "gsuite.uepb.edu.br"
+    },
+    {
+      "ref": "retro",
+      "title": "GameKeys - Ata da Retrospectiva - Sprint 5",
+      "owner": "Wagner",
+      "cards": [
+        "GK-192",
+        "GK-190",
+        "GK-212"
+      ],
+      "path": "docs/release-3/sprint-5/Ata-Retrospectiva-Sprint-5.docx",
+      "readableCopy": "docs/release-3/sprint-5/Ata-Retrospectiva-Sprint-5.md",
+      "driveUrl": "https://docs.google.com/document/d/1qMvA38xHSiahqObI-RYLcQQfwSrGV8lCzy3j8x5D6Xo/edit?usp=drivesdk",
+      "sourceTemplateId": "1Ta9MnN6QKAApfRMMHa7BCLmUwliqkNRF6SvET61Ja4E",
+      "state": "confirmado / consolidado em 21/12; consultar a fonte e o card",
+      "domainEditor": "gsuite.uepb.edu.br"
+    },
+    {
+      "ref": "script",
+      "title": "GameKeys - Roteiro da Review - Sprint 5",
+      "owner": "Wagner",
+      "cards": [
+        "GK-190",
+        "GK-212"
+      ],
+      "path": "docs/release-3/sprint-5/Roteiro-Review-Sprint-5.docx",
+      "readableCopy": "docs/release-3/sprint-5/Roteiro-Review-Sprint-5.md",
+      "driveUrl": "https://docs.google.com/document/d/1vGaL2AQ2UguggF1OSKoXnQM4KwtfYEF-Fn9gjK8CLFM/edit?usp=drivesdk",
+      "sourceTemplateId": "1DT7ss9_fVprXL3v23BJZlK7h-BSvVQxbKojfJZ7ZrXY",
+      "state": "confirmado / consolidado em 21/12; consultar a fonte e o card",
+      "domainEditor": "gsuite.uepb.edu.br"
+    },
+    {
+      "ref": "qaPlan",
+      "title": "GameKeys - Plano de Qualidade e Testes - Sprint 5",
+      "owner": "Pedro",
+      "cards": [
+        "GK-195",
+        "GK-21",
+        "GK-50",
+        "GK-22",
+        "GK-51",
+        "GK-189",
+        "GK-201",
+        "GK-204",
+        "GK-206"
+      ],
+      "path": "docs/release-3/sprint-5/testes/Plano-de-Qualidade-e-Testes-Sprint-5.docx",
+      "readableCopy": "docs/release-3/sprint-5/testes/Plano-de-Qualidade-e-Testes-Sprint-5.md",
+      "driveUrl": "https://docs.google.com/document/d/1_zLFxqTxFJkimlQasha9gq07ka9gVvY3Zn1Geyss2cY/edit?usp=drivesdk",
+      "sourceTemplateId": "1mDdxtrJHCuWBl0R0OGmVV3VwQGZiLs9ScUxhb2EYeUE",
+      "state": "confirmado / consolidado em 21/12; consultar a fonte e o card",
+      "domainEditor": "gsuite.uepb.edu.br"
+    },
+    {
+      "ref": "qaReport",
+      "title": "GameKeys - Relatório Final de Qualidade - Release 3",
+      "owner": "Pedro",
+      "cards": [
+        "GK-196"
+      ],
+      "path": "docs/release-3/Relatorio-Final-de-Qualidade-R3.md",
+      "readableCopy": "docs/release-3/Relatorio-Final-de-Qualidade-R3.md",
+      "driveUrl": "https://docs.google.com/document/d/1AijEOQyVUvwiC8FRqtbWKpK47e4KmJFb8jdroDj5x-4/edit?usp=drivesdk",
+      "sourceTemplateId": "1F70VIrlUh0ppbFLz5rhlrTt87jBwwUU5yyhOI2yDK5s",
+      "state": "confirmado / consolidado em 21/12; consultar a fonte e o card",
+      "domainEditor": "gsuite.uepb.edu.br"
+    },
+    {
+      "ref": "lotProtocol",
+      "title": "GameKeys - GK-74 - Protocolo de Lote Atômico R3",
+      "owner": "Rodrigo",
+      "cards": [
+        "GK-74"
+      ],
+      "driveUrl": "https://docs.google.com/document/d/1B996g5vDRLbsYpT43BOx8P3Rt90QYOFNH1TP_t4kifM/edit?usp=drivesdk",
+      "sourceTemplateId": "1_tQObHYLsSilWjSeOMpKWz76DX1piYDsLs-RPOlJOU4",
+      "state": "confirmado / consolidado em 21/12; consultar a fonte e o card",
+      "domainEditor": "gsuite.uepb.edu.br",
+      "evidencePath": "docs/release-3/sprint-5/testes/"
+    },
+    {
+      "ref": "integration",
+      "title": "GameKeys - Integração Jira-GitHub e Release Notes - Sprint 5",
+      "owner": "Rodrigo",
+      "cards": [
+        "GK-197"
+      ],
+      "driveUrl": "https://docs.google.com/document/d/1vOzJxP7OM_aqfJU4Bw9akssqumnaUDCInyyb-9I80rA/edit?usp=drivesdk",
+      "sourceTemplateId": null,
+      "state": "confirmado / consolidado em 21/12; consultar a fonte e o card",
+      "domainEditor": "gsuite.uepb.edu.br",
+      "evidencePath": "docs/release-3/sprint-5/testes/"
+    },
+    {
+      "ref": "releasePlan",
+      "title": "GameKeys - Plano da Release 3",
+      "owner": "Rodrigo",
+      "cards": [
+        "GK-193"
+      ],
+      "path": "docs/release-3/Plano-da-Release-3.docx",
+      "driveUrl": "https://docs.google.com/document/d/1UIElHLsm6CaOhSQMNL3ZmI_nx5MZmNiZEdSxKgUqCdA/edit",
+      "sourceTemplateId": null,
+      "state": "confirmado / consolidado em 21/12; consultar a fonte e o card",
+      "domainEditor": "gsuite.uepb.edu.br"
+    },
+    {
+      "ref": "metricsR3",
+      "title": "GameKeys - Relatório de Métricas R3",
+      "owner": "Wagner",
+      "cards": [
+        "GK-191",
+        "GK-214"
+      ],
+      "path": "docs/release-3/Relatorio-de-Metricas-R3.docx",
+      "readableCopy": "docs/release-3/Relatorio-de-Metricas-R3.md",
+      "driveUrl": "https://docs.google.com/document/d/1Pvz3QL33Nh5OqpxwA-Qte-b-u_0nWsn2vCcnTabvQ5M/edit",
+      "state": "65/65 SP no corte de 21/12"
+    }
+  ],
+  "parents": [
+    {
+      "key": "GK-21",
+      "points": 5,
+      "owner": "W"
+    },
+    {
+      "key": "GK-50",
+      "points": 2,
+      "owner": "W"
+    },
+    {
+      "key": "GK-22",
+      "points": 3,
+      "owner": "P"
+    },
+    {
+      "key": "GK-51",
+      "points": 3,
+      "owner": "P"
+    },
+    {
+      "key": "GK-74",
+      "points": 3,
+      "owner": "R"
+    },
+    {
+      "key": "GK-189",
+      "points": 2,
+      "owner": "R"
+    },
+    {
+      "key": "GK-190",
+      "points": 1,
+      "owner": "W",
+      "title": "Reunião da Equipe - Sprint 5"
+    },
+    {
+      "key": "GK-191",
+      "points": 1,
+      "owner": "W",
+      "title": "Resultados e métricas da Sprint 5"
+    },
+    {
+      "key": "GK-192",
+      "points": 1,
+      "owner": "W",
+      "title": "Impedimentos e ações da Retrospectiva - Sprint 5"
+    },
+    {
+      "key": "GK-193",
+      "points": 3,
+      "owner": "R",
+      "title": "Fechamento e Release Notes da Release 3"
+    },
+    {
+      "key": "GK-194",
+      "points": 2,
+      "owner": "R",
+      "title": "Pipeline e homologação - Sprint 5"
+    },
+    {
+      "key": "GK-195",
+      "points": 2,
+      "owner": "P",
+      "title": "Planejamento e execução de QA - Sprint 5"
+    },
+    {
+      "key": "GK-196",
+      "points": 2,
+      "owner": "P",
+      "title": "Relatório final de qualidade e DoD - Release 3"
+    },
+    {
+      "key": "GK-197",
+      "points": 3,
+      "owner": "R",
+      "title": "Integração Jira-GitHub e publicação das Release Notes"
+    }
+  ],
+  "subtasks": [
+    {
+      "key": "GK-198",
+      "parent": "GK-21",
+      "owner": "W",
+      "points": null
+    },
+    {
+      "key": "GK-199",
+      "parent": "GK-21",
+      "owner": "W",
+      "points": null
+    },
+    {
+      "key": "GK-200",
+      "parent": "GK-21",
+      "owner": "P",
+      "points": null
+    },
+    {
+      "key": "GK-201",
+      "parent": "GK-50",
+      "owner": "W",
+      "points": null
+    },
+    {
+      "key": "GK-202",
+      "parent": "GK-50",
+      "owner": "P",
+      "points": null
+    },
+    {
+      "key": "GK-203",
+      "parent": "GK-22",
+      "owner": "P",
+      "points": null
+    },
+    {
+      "key": "GK-204",
+      "parent": "GK-22",
+      "owner": "W",
+      "points": null
+    },
+    {
+      "key": "GK-205",
+      "parent": "GK-51",
+      "owner": "P",
+      "points": null
+    },
+    {
+      "key": "GK-206",
+      "parent": "GK-51",
+      "owner": "W",
+      "points": null
+    },
+    {
+      "key": "GK-207",
+      "parent": "GK-74",
+      "owner": "R",
+      "points": null
+    },
+    {
+      "key": "GK-208",
+      "parent": "GK-74",
+      "owner": "P",
+      "points": null
+    },
+    {
+      "key": "GK-209",
+      "parent": "GK-189",
+      "owner": "R",
+      "points": null
+    },
+    {
+      "key": "GK-210",
+      "parent": "GK-189",
+      "owner": "P",
+      "points": null
+    },
+    {
+      "key": "GK-211",
+      "parent": "GK-190",
+      "owner": "W",
+      "points": null
+    },
+    {
+      "key": "GK-212",
+      "parent": "GK-190",
+      "owner": "W",
+      "points": null
+    },
+    {
+      "key": "GK-213",
+      "parent": "GK-191",
+      "owner": "W",
+      "points": null
+    },
+    {
+      "key": "GK-214",
+      "parent": "GK-191",
+      "owner": "W",
+      "points": null
+    },
+    {
+      "key": "GK-215",
+      "parent": "GK-192",
+      "owner": "W",
+      "points": null
+    },
+    {
+      "key": "GK-216",
+      "parent": "GK-192",
+      "owner": "W",
+      "points": null
+    },
+    {
+      "key": "GK-217",
+      "parent": "GK-193",
+      "owner": "R",
+      "points": null
+    },
+    {
+      "key": "GK-218",
+      "parent": "GK-193",
+      "owner": "R",
+      "points": null
+    },
+    {
+      "key": "GK-219",
+      "parent": "GK-194",
+      "owner": "R",
+      "points": null
+    },
+    {
+      "key": "GK-220",
+      "parent": "GK-194",
+      "owner": "P",
+      "points": null
+    },
+    {
+      "key": "GK-221",
+      "parent": "GK-195",
+      "owner": "P",
+      "points": null
+    },
+    {
+      "key": "GK-222",
+      "parent": "GK-195",
+      "owner": "P",
+      "points": null
+    },
+    {
+      "key": "GK-223",
+      "parent": "GK-196",
+      "owner": "P",
+      "points": null
+    },
+    {
+      "key": "GK-224",
+      "parent": "GK-196",
+      "owner": "P",
+      "points": null
+    },
+    {
+      "key": "GK-225",
+      "parent": "GK-197",
+      "owner": "R",
+      "points": null
+    },
+    {
+      "key": "GK-226",
+      "parent": "GK-197",
+      "owner": "R",
+      "points": null
+    },
+    {
+      "key": "GK-227",
+      "parent": "GK-197",
+      "owner": "P",
+      "points": null
+    }
+  ],
+  "consolidatedAt": "2026-12-21",
+  "completedPoints": 33,
+  "completedCards": 14,
+  "releaseVersion": "v0.3.0"
+}

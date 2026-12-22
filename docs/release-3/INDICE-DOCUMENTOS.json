@@ -22,7 +22,8 @@
       "path": "docs/release-3/Relatorio-de-Metricas-R3.docx",
       "driveUrl": "https://docs.google.com/document/d/1Pvz3QL33Nh5OqpxwA-Qte-b-u_0nWsn2vCcnTabvQ5M/edit?usp=drivesdk",
       "sourceTemplateId": "1IyVjX6vxpduGJTnIEaqRWyqQ4TeakPdtwjvTaTtG8oQ",
-      "state": "consolidado em 10/12; 32/32 SP entregues na Sprint 4"
+      "state": "consolidado em 21/12: 32/32 SP na Sprint 4, 33/33 SP na Sprint 5 e 65/65 SP na Release 3",
+      "workingCopy": "docs/release-3/Relatorio-de-Metricas-R3.md"
     },
     {
       "ref": "pipeline",
@@ -190,5 +191,6 @@
       "state": "Sprint 4 com 21 Sim, 1 Não e 1 N/A"
     }
   ],
-  "updatedAt": "2026-12-10"
+  "updatedAt": "2026-12-21",
+  "sprint5Index": "docs/release-3/sprint-5/INDICE-DOCUMENTOS.json"
 }

@@ -1,0 +1,197 @@
+{
+  "commit": "22d798a5cb086b81f08596405555bf9f34905d11",
+  "data_utc": "2026-12-18T21:12:05.004712+00:00",
+  "escopo": "Validação definitiva do lote e proteção das rotas na main integrada",
+  "casos": {
+    "QA-R3-042": {
+      "aprovado": true,
+      "antes": [
+        0,
+        0
+      ],
+      "depois": [
+        3,
+        3
+      ],
+      "http": 201,
+      "campo_limpo": true,
+      "listagem_estoque": "0 → 3"
+    },
+    "QA-R3-043": {
+      "aprovado": true,
+      "antes": [
+        0,
+        0
+      ],
+      "depois": [
+        2,
+        2
+      ],
+      "envio_invalido": "bloqueado na interface",
+      "http_apos_corrigir": 201
+    },
+    "QA-R3-044": {
+      "aprovado": true,
+      "antes": [
+        1,
+        1
+      ],
+      "depois": [
+        1,
+        1
+      ],
+      "http": 409,
+      "linha": 4,
+      "texto_preservado": true
+    },
+    "QA-R3-045": {
+      "aprovado": true,
+      "antes": [
+        1,
+        1
+      ],
+      "depois": [
+        1,
+        1
+      ],
+      "http": 409,
+      "linha": 2,
+      "texto_preservado": true,
+      "estoque_outro_jogo_antes": [
+        1,
+        1
+      ],
+      "estoque_outro_jogo_depois": [
+        1,
+        1
+      ]
+    },
+    "QA-R3-046": {
+      "aprovado": true,
+      "http_falha": 503,
+      "antes": [
+        1,
+        1
+      ],
+      "apos_falha": [
+        1,
+        1
+      ],
+      "http_reenvio": 201,
+      "apos_reenvio": [
+        4,
+        4
+      ],
+      "http_repeticao": 409
+    },
+    "QA-R3-047": {
+      "aprovado": true,
+      "lotes": [
+        {
+          "http": 201,
+          "antes": [
+            0,
+            0
+          ],
+          "depois": [
+            3,
+            3
+          ]
+        },
+        {
+          "http": 409,
+          "antes": [
+            0,
+            0
+          ],
+          "depois": [
+            0,
+            0
+          ]
+        }
+      ],
+      "ocorrencias_da_chave_comum": 1
+    }
+  },
+  "banco": "18.7",
+  "cypress_real": {
+    "exit": 0,
+    "casos_aprovados": [
+      "QA-R3-042 grava tres chaves via navegador e atualiza o estoque",
+      "QA-R3-043 bloqueia formulario incompleto e ignora linhas em branco",
+      "QA-R3-044 mostra a linha da duplicidade interna e mantém o texto",
+      "QA-R3-045 recusa chave de outro jogo sem gravar as novas",
+      "INTEGRACAO-GK204 sincroniza o seletor ao cadastrar, editar e desativar"
+    ]
+  },
+  "integracao_tela": {
+    "aprovado": true,
+    "jogo_apos_desativacao": [
+      false,
+      "AAA QA Sync Depois",
+      0
+    ],
+    "estoque_atualizado_na_listagem": true
+  },
+  "autorizacao_gk201": {
+    "sem_token": [
+      401,
+      401,
+      401,
+      401,
+      401,
+      401
+    ],
+    "token_invalido": [
+      401,
+      401,
+      401,
+      401,
+      401,
+      401
+    ],
+    "token_expirado": [
+      401,
+      401,
+      401,
+      401,
+      401,
+      401
+    ],
+    "cliente": [
+      403,
+      403,
+      403,
+      403,
+      403,
+      403
+    ],
+    "negadas_sem_gravacao": true,
+    "administrador": [
+      200,
+      200,
+      201,
+      200,
+      201,
+      204
+    ],
+    "rotas": [
+      "GET /administracao/jogos?pagina=1",
+      "GET /administracao/categorias",
+      "POST /administracao/jogos",
+      "PUT /administracao/jogos/29",
+      "POST /administracao/jogos/29/chaves/lote",
+      "DELETE /administracao/jogos/29"
+    ],
+    "aprovado": true
+  },
+  "regressao_backend": {
+    "escopo": "lote, gestão administrativa e titularidade",
+    "exit": 0,
+    "tests": 19,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "banco_temporario_removido": true
+}
