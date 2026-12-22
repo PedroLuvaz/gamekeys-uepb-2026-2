@@ -1,0 +1,512 @@
+{
+  "date": "2026-12-21",
+  "timezone": "America/Fortaleza",
+  "sprint": 40,
+  "officiallyClosed": false,
+  "scope": {
+    "plannedCards": 14,
+    "plannedPoints": 33,
+    "doneCards": 14,
+    "donePoints": 33,
+    "remainingPoints": 0,
+    "scopeChangePercent": 0,
+    "estimateDeviationPercent": 0,
+    "unplannedIncrement": "PR #107, motion design aceito pelo PO, sem pontos no quadro"
+  },
+  "release3": {
+    "sprint4Points": 32,
+    "sprint5Points": 33,
+    "total": 65,
+    "version": "v0.3.0"
+  },
+  "qa": {
+    "cases": 20,
+    "smoke": 24,
+    "regression": 437,
+    "source": "Parecer R3 v0.6"
+  },
+  "q09": {
+    "stories": 12,
+    "storiesWithGherkin": 12,
+    "driverWithGherkin": true,
+    "bugWithGherkin": true,
+    "source": "descrições registradas no Jira antes do início da sprint"
+  },
+  "burndown": {
+    "idealMethod": "linha linear diária de 33 em 15/12 a 0 em 22/12; arredondamento em duas casas",
+    "days": [
+      {
+        "date": "2026-12-15",
+        "ideal": 33,
+        "real": 33
+      },
+      {
+        "date": "2026-12-16",
+        "ideal": 28.29,
+        "real": 33
+      },
+      {
+        "date": "2026-12-17",
+        "ideal": 23.57,
+        "real": 33
+      },
+      {
+        "date": "2026-12-18",
+        "ideal": 18.86,
+        "real": 33
+      },
+      {
+        "date": "2026-12-19",
+        "ideal": 14.14,
+        "real": 33
+      },
+      {
+        "date": "2026-12-20",
+        "ideal": 9.43,
+        "real": 33
+      },
+      {
+        "date": "2026-12-21",
+        "ideal": 4.71,
+        "real": 0
+      },
+      {
+        "date": "2026-12-22",
+        "ideal": 0,
+        "real": null
+      }
+    ]
+  },
+  "cards": [
+    {
+      "key": "GK-21",
+      "kind": "História",
+      "points": 5,
+      "status": "Concluído",
+      "created": "2026-10-06T18:38:09.221-0300",
+      "priorCriteria": true,
+      "descriptionSource": "histórico anterior à atualização de 2026-12-17T22:17:02.133-0300",
+      "events": [
+        {
+          "at": "2026-12-13T11:42:49.350-0300",
+          "field": "Sprint",
+          "from": "",
+          "to": "Sprint 5"
+        },
+        {
+          "at": "2026-12-16T19:12:27.204-0300",
+          "field": "status",
+          "from": "Backlog",
+          "to": "Em andamento"
+        },
+        {
+          "at": "2026-12-17T22:12:04.786-0300",
+          "field": "status",
+          "from": "Em andamento",
+          "to": "Em revisão"
+        },
+        {
+          "at": "2026-12-21T00:42:55.471-0300",
+          "field": "status",
+          "from": "Em revisão",
+          "to": "Concluído"
+        }
+      ]
+    },
+    {
+      "key": "GK-22",
+      "kind": "História",
+      "points": 3,
+      "status": "Concluído",
+      "created": "2026-10-06T18:38:11.349-0300",
+      "priorCriteria": true,
+      "descriptionSource": "histórico anterior à atualização de 2026-12-20T14:09:08.797-0300",
+      "events": [
+        {
+          "at": "2026-12-13T11:45:52.622-0300",
+          "field": "Sprint",
+          "from": "",
+          "to": "Sprint 5"
+        },
+        {
+          "at": "2026-12-15T23:34:40.881-0300",
+          "field": "status",
+          "from": "Backlog",
+          "to": "Em revisão"
+        },
+        {
+          "at": "2026-12-21T00:42:59.365-0300",
+          "field": "status",
+          "from": "Em revisão",
+          "to": "Concluído"
+        }
+      ]
+    },
+    {
+      "key": "GK-50",
+      "kind": "História",
+      "points": 2,
+      "status": "Concluído",
+      "created": "2026-10-08T08:45:19.061-0300",
+      "priorCriteria": true,
+      "descriptionSource": "histórico anterior à atualização de 2026-12-20T14:10:54.734-0300",
+      "events": [
+        {
+          "at": "2026-12-13T11:44:45.392-0300",
+          "field": "Sprint",
+          "from": "",
+          "to": "Sprint 5"
+        },
+        {
+          "at": "2026-12-13T11:44:58.080-0300",
+          "field": "Story point estimate",
+          "from": null,
+          "to": "2"
+        },
+        {
+          "at": "2026-12-16T19:12:26.340-0300",
+          "field": "status",
+          "from": "Backlog",
+          "to": "Em andamento"
+        },
+        {
+          "at": "2026-12-20T14:13:37.380-0300",
+          "field": "status",
+          "from": "Em andamento",
+          "to": "Em revisão"
+        },
+        {
+          "at": "2026-12-21T00:43:04.244-0300",
+          "field": "status",
+          "from": "Em revisão",
+          "to": "Concluído"
+        },
+        {
+          "at": "2026-12-21T10:53:30.236-0300",
+          "field": "status",
+          "from": "Concluído",
+          "to": "Em revisão"
+        },
+        {
+          "at": "2026-12-21T10:53:39.408-0300",
+          "field": "status",
+          "from": "Em revisão",
+          "to": "Concluído"
+        }
+      ]
+    },
+    {
+      "key": "GK-51",
+      "kind": "História",
+      "points": 3,
+      "status": "Concluído",
+      "created": "2026-10-08T08:45:21.110-0300",
+      "priorCriteria": true,
+      "descriptionSource": "histórico anterior à atualização de 2026-12-20T14:10:56.734-0300",
+      "events": [
+        {
+          "at": "2026-12-13T11:46:47.086-0300",
+          "field": "Sprint",
+          "from": "",
+          "to": "Sprint 5"
+        },
+        {
+          "at": "2026-12-13T11:46:48.030-0300",
+          "field": "Story point estimate",
+          "from": null,
+          "to": "3"
+        },
+        {
+          "at": "2026-12-15T23:34:41.698-0300",
+          "field": "status",
+          "from": "Backlog",
+          "to": "Em revisão"
+        },
+        {
+          "at": "2026-12-16T15:56:09.928-0300",
+          "field": "status",
+          "from": "Em revisão",
+          "to": "Em andamento"
+        },
+        {
+          "at": "2026-12-18T15:43:55.094-0300",
+          "field": "status",
+          "from": "Em andamento",
+          "to": "Em revisão"
+        },
+        {
+          "at": "2026-12-21T00:43:08.115-0300",
+          "field": "status",
+          "from": "Em revisão",
+          "to": "Concluído"
+        }
+      ]
+    },
+    {
+      "key": "GK-74",
+      "kind": "Driver",
+      "points": 3,
+      "status": "Concluído",
+      "created": "2026-10-20T12:24:01.184-0300",
+      "priorCriteria": true,
+      "descriptionSource": "histórico anterior à atualização de 2026-12-20T14:12:41.602-0300",
+      "events": [
+        {
+          "at": "2026-12-13T11:48:06.332-0300",
+          "field": "Sprint",
+          "from": "",
+          "to": "Sprint 5"
+        },
+        {
+          "at": "2026-12-15T23:08:00.790-0300",
+          "field": "status",
+          "from": "Backlog",
+          "to": "Em andamento"
+        },
+        {
+          "at": "2026-12-21T00:43:12.114-0300",
+          "field": "status",
+          "from": "Em andamento",
+          "to": "Concluído"
+        }
+      ]
+    },
+    {
+      "key": "GK-189",
+      "kind": "Bug",
+      "points": 2,
+      "status": "Concluído",
+      "created": "2026-12-08T11:53:21.776-0300",
+      "priorCriteria": true,
+      "descriptionSource": "histórico anterior à atualização de 2026-12-21T00:52:43.176-0300",
+      "events": [
+        {
+          "at": "2026-12-13T11:48:29.148-0300",
+          "field": "Sprint",
+          "from": "",
+          "to": "Sprint 5"
+        },
+        {
+          "at": "2026-12-13T11:48:30.220-0300",
+          "field": "Story point estimate",
+          "from": null,
+          "to": "2"
+        },
+        {
+          "at": "2026-12-15T22:44:44.806-0300",
+          "field": "status",
+          "from": "Backlog",
+          "to": "Em andamento"
+        },
+        {
+          "at": "2026-12-15T22:59:06.970-0300",
+          "field": "status",
+          "from": "Em andamento",
+          "to": "Backlog"
+        },
+        {
+          "at": "2026-12-17T08:56:19.964-0300",
+          "field": "status",
+          "from": "Backlog",
+          "to": "Pronto para a Sprint"
+        },
+        {
+          "at": "2026-12-21T15:17:51.611-0300",
+          "field": "status",
+          "from": "Pronto para a Sprint",
+          "to": "Em revisão"
+        },
+        {
+          "at": "2026-12-21T15:35:25.649-0300",
+          "field": "status",
+          "from": "Em revisão",
+          "to": "Concluído"
+        }
+      ]
+    },
+    {
+      "key": "GK-190",
+      "kind": "História",
+      "points": 1,
+      "status": "Concluído",
+      "created": "2026-12-13T11:35:55.526-0300",
+      "priorCriteria": true,
+      "descriptionSource": "histórico anterior à atualização de 2026-12-20T14:12:25.821-0300",
+      "events": [
+        {
+          "at": "2026-12-16T19:12:31.422-0300",
+          "field": "status",
+          "from": "Backlog",
+          "to": "Em andamento"
+        },
+        {
+          "at": "2026-12-21T19:36:06.280-0300",
+          "field": "status",
+          "from": "Em andamento",
+          "to": "Concluído"
+        }
+      ]
+    },
+    {
+      "key": "GK-191",
+      "kind": "História",
+      "points": 1,
+      "status": "Concluído",
+      "created": "2026-12-13T11:36:27.329-0300",
+      "priorCriteria": true,
+      "descriptionSource": "histórico anterior à atualização de 2026-12-20T14:12:27.910-0300",
+      "events": [
+        {
+          "at": "2026-12-16T19:12:29.523-0300",
+          "field": "status",
+          "from": "Backlog",
+          "to": "Em andamento"
+        },
+        {
+          "at": "2026-12-21T19:36:05.121-0300",
+          "field": "status",
+          "from": "Em andamento",
+          "to": "Concluído"
+        }
+      ]
+    },
+    {
+      "key": "GK-192",
+      "kind": "História",
+      "points": 1,
+      "status": "Concluído",
+      "created": "2026-12-13T11:36:58.673-0300",
+      "priorCriteria": true,
+      "descriptionSource": "histórico anterior à atualização de 2026-12-20T14:12:29.837-0300",
+      "events": [
+        {
+          "at": "2026-12-16T21:38:00.255-0300",
+          "field": "status",
+          "from": "Backlog",
+          "to": "Em andamento"
+        },
+        {
+          "at": "2026-12-21T19:36:03.944-0300",
+          "field": "status",
+          "from": "Em andamento",
+          "to": "Concluído"
+        }
+      ]
+    },
+    {
+      "key": "GK-193",
+      "kind": "História",
+      "points": 3,
+      "status": "Concluído",
+      "created": "2026-12-13T11:38:03.983-0300",
+      "priorCriteria": true,
+      "descriptionSource": "histórico anterior à atualização de 2026-12-20T14:12:31.891-0300",
+      "events": [
+        {
+          "at": "2026-12-15T22:59:04.839-0300",
+          "field": "status",
+          "from": "Backlog",
+          "to": "Em andamento"
+        },
+        {
+          "at": "2026-12-21T19:53:18.958-0300",
+          "field": "status",
+          "from": "Em andamento",
+          "to": "Concluído"
+        }
+      ]
+    },
+    {
+      "key": "GK-194",
+      "kind": "História",
+      "points": 2,
+      "status": "Concluído",
+      "created": "2026-12-13T11:38:46.881-0300",
+      "priorCriteria": true,
+      "descriptionSource": "histórico anterior à atualização de 2026-12-20T14:12:33.849-0300",
+      "events": [
+        {
+          "at": "2026-12-15T22:58:30.713-0300",
+          "field": "status",
+          "from": "Backlog",
+          "to": "Em andamento"
+        },
+        {
+          "at": "2026-12-21T16:37:47.983-0300",
+          "field": "status",
+          "from": "Em andamento",
+          "to": "Concluído"
+        }
+      ]
+    },
+    {
+      "key": "GK-195",
+      "kind": "História",
+      "points": 2,
+      "status": "Concluído",
+      "created": "2026-12-13T11:39:02.845-0300",
+      "priorCriteria": true,
+      "descriptionSource": "histórico anterior à atualização de 2026-12-20T14:12:36.011-0300",
+      "events": [
+        {
+          "at": "2026-12-15T23:34:42.580-0300",
+          "field": "status",
+          "from": "Backlog",
+          "to": "Em andamento"
+        },
+        {
+          "at": "2026-12-21T16:37:49.836-0300",
+          "field": "status",
+          "from": "Em andamento",
+          "to": "Concluído"
+        }
+      ]
+    },
+    {
+      "key": "GK-196",
+      "kind": "História",
+      "points": 2,
+      "status": "Concluído",
+      "created": "2026-12-13T11:39:06.674-0300",
+      "priorCriteria": true,
+      "descriptionSource": "histórico anterior à atualização de 2026-12-20T14:12:38.059-0300",
+      "events": [
+        {
+          "at": "2026-12-15T23:45:29.660-0300",
+          "field": "status",
+          "from": "Backlog",
+          "to": "Em andamento"
+        },
+        {
+          "at": "2026-12-21T16:37:51.886-0300",
+          "field": "status",
+          "from": "Em andamento",
+          "to": "Concluído"
+        }
+      ]
+    },
+    {
+      "key": "GK-197",
+      "kind": "História",
+      "points": 3,
+      "status": "Concluído",
+      "created": "2026-12-13T11:39:13.553-0300",
+      "priorCriteria": true,
+      "descriptionSource": "histórico anterior à atualização de 2026-12-20T14:12:39.802-0300",
+      "events": [
+        {
+          "at": "2026-12-15T22:52:52.387-0300",
+          "field": "status",
+          "from": "Backlog",
+          "to": "Em andamento"
+        },
+        {
+          "at": "2026-12-21T17:29:14.117-0300",
+          "field": "status",
+          "from": "Em andamento",
+          "to": "Concluído"
+        }
+      ]
+    }
+  ]
+}

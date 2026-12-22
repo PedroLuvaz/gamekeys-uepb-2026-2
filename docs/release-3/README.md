@@ -58,7 +58,7 @@ históricas e a matriz de defeitos foram preservadas.
 
 - [Sprint 4 no Drive](https://drive.google.com/drive/folders/1CTLFXpnKXIkTyiJthcUiALhgTT-f4YZD): atas, acompanhamento e roteiro da Review. Período previsto no Jira: 01 a 10/12/2026.
 - [Qualidade da Sprint 4](https://drive.google.com/drive/folders/1ftViNscvFUEe5k_hOoq5rCvycuXxa7DX): protocolos, registros e evidências dos testes, incluindo GK-70 e GK-75.
-- [Sprint 5 no Drive](https://drive.google.com/drive/folders/1oVCDWW1cuWwKn5j5KKDoTU6oa6TpCbiJ): pasta reservada para a próxima sprint; seus documentos serão preparados no planejamento correspondente.
+- [Sprint 5 no Drive](https://drive.google.com/drive/folders/1oVCDWW1cuWwKn5j5KKDoTU6oa6TpCbiJ) e [consolidação da Sprint 5 no Git](sprint-5/README.md): 14/14 cards e 33/33 SP concluídos em 21/12; atas, acompanhamento, métricas e evidências integradas à documentação. Encerramento manual previsto para 22/12.
 - Release 3: término previsto em 22/12/2026.
 
 Papéis na Release 3: Wagner (Scrum Master), Rodrigo (Product Owner e DevOps), Pedro (QA). Todos também participam do desenvolvimento conforme os cards atribuídos no Jira. A equipe confirmou os 32 pontos da Sprint 4 (Wagner 11, Rodrigo 11 e Pedro 10), com execução conforme disponibilidade individual. O [registro da GK-177](sprint-4/Planejamento-GK-177.json) reúne o escopo e a conferência da cópia da ata.
