@@ -64,3 +64,23 @@ O aceite de cada história e do driver é do PO, na Review. O QA não move hist�
 ## Próximos passos
 
 - **22/12:** Review e aceite do PO. Depois, fechar o Relatório Final de Qualidade R3 ([GK-196](https://pedrolucas0721.atlassian.net/browse/GK-196)).
+
+## Consolidação final em 21/12/2026 — Scrum Master
+
+O quadro e os comentários do PO confirmam os aceites efetivos das seis entregas da Sprint 5. A Review e a Retrospectiva ocorreram em 21/12, conforme a ata. Foram preservados o parecer do QA (aprovado com ressalvas) e os cortes anteriores acima.
+
+| Entrega | Critérios e evidências | Aceite PO e situação final |
+|---|---|---|
+| GK-21 | QA-R3-035 a 038, smoke 24/24, PRs #106/#108 | Aceito em 21/12; Concluído |
+| GK-50 | QA-R3-039 a 041, matriz 401/403/administrador | Aceito em 21/12; Concluído |
+| GK-22 | QA-R3-042 e 043, validação independente GK-204 | Aceito em 21/12; Concluído |
+| GK-51 | QA-R3-044 a 047, validação independente GK-206 | Aceito em 21/12; Concluído |
+| GK-74 | 500 chaves, linha 250 recusada em 0,183 s, revisão GK-208 7/7 | Aceito em 21/12; Concluído |
+| GK-189 | QA-R3-051 aprovado em três aparelhos, PR #115 | Aceito após reteste em 21/12; Concluído |
+
+- **Smoke QA-R3-052:** [saída oficial em JSON](QA-R3-052-smoke-2026-12-20.json), 24/24 verificações verdadeiras em `53e3fc9`, conforme [artefato original do Drive](https://drive.google.com/file/d/13pIbdKh1FfY0sUqUFuLVyUnhkrxfErlv/view). Saída anexada e conferida pelo QA em 21/12; conta e dados de teste desativados após execução.
+- **QA-R3-053:** recuperação do histórico de GK-22, GK-51 e GK-196 confirmada pelo QA na planilha em 21/12 às 21h45; eventual cache residual segue acompanhado. Os casos 052 e 053 estão aprovados na planilha integrada pelo [PR #122](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/pull/122).
+- **Métricas:** Q-09 12/12 histórias (100% antes da Planning); Q-10 0% de variação do escopo em pontos/cards; Q-13 0% de desvio (33/33 SP), conforme a [consolidação do SM](../metricas/Corte-Sprint-5-2026-12-21.json) e o [PR #123](https://github.com/PedroLuvaz/gamekeys-uepb-2026-2/pull/123).
+- **Relatório:** [versão 1.0](../../Relatorio-Final-de-Qualidade-R3.md), consolidada após o aceite registrado pelo PO na GK-196. Matriz 20/20, smoke 24/24 e regressão 437/437. Observações de baixa severidade O-1 e O-4 e riscos de processo seguem no acompanhamento.
+
+Release 3 v0.3.0 publicada. A Sprint 5 permanece ativa até o encerramento manual pelo Scrum Master.
